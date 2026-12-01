@@ -11,12 +11,12 @@ class _GeofencingMessengerPigeonCodec extends StandardMessageCodec {
     if (value is int) {
       buffer.putUint8(4);
       buffer.putInt64(value);
-    } else if (value is GeofenceState) {
-      buffer.putUint8(129);
-      writeValue(buffer, value.encode());
     } else if (value is Feature) {
-      buffer.putUint8(130);
+      buffer.putUint8(129);
       writeValue(buffer, value.toJson());
+    } else if (value is GeofenceState) {
+      buffer.putUint8(130);
+      writeValue(buffer, value.encode());
     } else {
       super.writeValue(buffer, value);
     }
@@ -26,11 +26,11 @@ class _GeofencingMessengerPigeonCodec extends StandardMessageCodec {
   Object? readValueOfType(int type, ReadBuffer buffer) {
     switch (type) {
       case 129:
-        return GeofenceState.decode(readValue(buffer)!);
-      case 130:
         return Feature.fromJson(
           (readValue(buffer)! as Map).cast<String, dynamic>(),
         );
+      case 130:
+        return GeofenceState.decode(readValue(buffer)!);
       default:
         return super.readValueOfType(type, buffer);
     }

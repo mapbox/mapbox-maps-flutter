@@ -76,6 +76,11 @@ extension type JSMapOptions._(JSObject _) implements JSObject {
 
   external set language(String value);
   external set worldview(String value);
+  external set crossSourceCollisions(bool value);
+  external set localFontFamily(String value);
+
+  /// A font family string, or `false` to load all glyphs from the server.
+  external set localIdeographFontFamily(JSAny value);
 }
 
 /// GL JS `RequestParameters`, returned from the `transformRequest` option.
@@ -156,6 +161,10 @@ extension type JSMap._(JSObject _) implements JSObject {
 
   /// Stops any current camera animation.
   external void stop();
+
+  /// Whether a camera animation is running.
+  external bool isEasing();
+  external bool getRenderWorldCopies();
 
   /// Returns the map's current center as a LngLat object.
   external JSLngLat getCenter();
@@ -238,6 +247,20 @@ extension type JSMap._(JSObject _) implements JSObject {
 
   /// Recalculates the map's dimensions and re-renders.
   external void resize();
+
+  /// Debug overlay flags. Each flag re-renders the map when set.
+  external bool showTileBoundaries;
+  external bool showParseStatus;
+  external bool showCollisionBoxes;
+  external bool showOverdrawInspector;
+  external bool showTerrainWireframe;
+  external bool showLayers2DWireframe;
+  external bool showLayers3DWireframe;
+  external bool showPadding;
+  external bool showTimestamps;
+  external bool showCameraDebug;
+  external bool showLightDebug;
+  external bool showModelBounds;
 
   /// Cleans up all resources associated with this map instance:
   /// destroys the WebGL context, removes DOM elements, clears event listeners.

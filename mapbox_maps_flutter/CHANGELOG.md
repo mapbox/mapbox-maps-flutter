@@ -1,37 +1,37 @@
 ### main
 
 * [iOS] Add `MapTexture`, a map rendered into a Flutter texture instead of a platform view, so it can be captured and sampled by shaders and backdrop filters.
-* [Web] Add `StyleManager.getImage` support.
-* [Web] Add `StyleManager.updateImageForSource` support.
-* [Web] `onStyleImageMissingListener` now receives events.
-* [iOS] Fix `StyleManager.getImage` returning too dark color values for semi-transparent pixels.
-* [Android][iOS] `StyleManager.updateImageForSource` now throws when the source is not an image source.
-* Fix `StyleManager.addLayer` and `addPersistentLayer` ignoring their `position` argument.
-* Add the experimental Albers equal-area projection, with optional `center` and `parallels`, and the `StyleProjection.mercator` and `StyleProjection.globe` constants. `StyleProjectionName`, the `StyleProjection(name:)` constructor and `StyleProjection.name` are deprecated. Web now supports `getProjection` and `setProjection`.
-  ```dart
-  mapboxMap.setProjection(StyleProjection.globe);
-  mapboxMap.setProjection(
-    StyleProjection.albers(
-      center: Point(coordinates: Position(10, 50)),
-      parallels: (start: 43, end: 62),
-    ),
-  );
-  ```
+
+### 3.37.0-rc.1
+
+### 3.36.0
 
 ### 3.36.0-rc.1
 
 > [!IMPORTANT]
 > * The minimum supported SDK version is now Flutter 3.44.2 / Dart 3.12.0.
 > * [Android] The plugin uses built-in Kotlin and no longer applies the Kotlin Gradle Plugin. This fixes the `Could not find method kotlin()` build error with AGP 9 and `android.builtInKotlin=false` ([#1149](https://github.com/mapbox/mapbox-maps-flutter/issues/1149)).
+> * `TileStore.loadTileRegion`, `TileStore.estimateTileRegion` and `OfflineManager.loadStylePack` now return a `CancelableFuture`. Call `cancel()` on it to stop the operation on Android and iOS. The future then fails with a `PlatformException` with code `CANCELED`. Code that awaits the result or stores it as a `Future` works without change. A class that implements `OfflineManager`, for example a test fake, must change the return type of `loadStylePack` to `CancelableFuture<StylePack>`.
 
+* [Android] Fix `estimateTileRegion`, which did not call the progress listener.
+* Fix the progress listeners of `loadTileRegion`, `estimateTileRegion` and `loadStylePack`, which stayed subscribed after the operation completed. Two operations on the same region or style at the same time now each get their own progress events.
 * Add `MapboxHttpService.instance` to configure the HTTP requests of the Mapbox SDK without a map, so custom headers also apply to the first style request. The settings are process-wide. `MapboxMap.httpService` is deprecated; it returns `MapboxHttpService.instance`.
 * `MapboxHttpService.setMaxRequestsPerHost` clamps the value to the range that the platform supports: 1..255, and 1..127 on Android. Before, Android sent values above 127 as negative numbers, which made HTTP requests fail.
 * [Web] Add support for `MapboxHttpService.setCustomHeadersForHost` and `clearCustomHeaders`. The server must allow the custom headers in CORS, and the Mapbox tile endpoints do not allow them. `setMaxRequestsPerHost` has no effect on web.
 * Add `MapboxMap.getFreeCameraOptions` and `MapboxMap.setFreeCameraOptions` to control the camera position and orientation directly, for example to follow a moving object ([#691](https://github.com/mapbox/mapbox-maps-flutter/issues/691)). The `FreeCameraOptionsGeography` extension adds the `location` and `altitude` getters and the `withLocation`, `withAltitude`, `withPitchBearing` and `lookingAt` helpers. The helpers give the same result on Android, iOS and web.
 * [Web] Add support for `getGeoJsonClusterLeaves`, `getGeoJsonClusterChildren`, and `getGeoJsonClusterExpansionZoom`. Before, these methods threw `UnimplementedError` on web.
 * [Web] Add support for `MapboxMap.startPerformanceStatisticsCollection` and `stopPerformanceStatisticsCollection`.
+* [Web] Add support for `StyleManager.getStyleURI`. It returns the URI of the last style set through `MapWidget.styleUri`, `setStyleURI` or `loadStyleURI`, and an empty string after a JSON style load. Before, it threw `UnsupportedError` on web.
 * [iOS] Fix `MapboxMap.startPerformanceStatisticsCollection` when collection is already active. The second call stopped the collection. Now it starts a new collection.
 * `MapboxMap.startPerformanceStatisticsCollection` throws an `ArgumentError` for a negative sampling duration. Before, the call did nothing.
+* [Web] `MapWidget.mapOptions` sets `crossSourceCollisions` and `glyphsRasterizationOptions` of the GL JS map, and `MapboxMap.getMapOptions` returns them. A null font family uses `sans-serif`. Other map options have no effect on web.
+* [Web] `EasingViewportTransition.curve` takes effect. Before, web used the GL JS default easing.
+* [Web] `DefaultViewportTransition` computes its duration from the camera change, as on Android and iOS, and uses `maxDuration` as the upper limit. Before, the transition always took `maxDuration`.
+* [Web] `CameraViewportState.anchor` and `CameraOptions.anchor` in `MapboxMap.setCamera` take effect. As on mobile, a center takes precedence over the anchor. `FlyViewportTransition` ignores the anchor on web, and `DefaultViewportTransition` ignores it on all platforms.
+* [Web] `OverviewViewportState` follows the curve of an `EasingViewportTransition` and computes the duration of a `DefaultViewportTransition` from the camera change. Before, a curve that was not linear used a fly animation, and the default transition always took `maxDuration`.
+* `ViewportController.moveTo` with the current state moves the camera again after a gesture when the call passes a completion or a transition that is different from the previous call. Before, the call did nothing.
+* [Web] An `OverviewViewportState` without a transition jumps to the geometry. Before, it animated for `animationDuration`.
+* [Web] A viewport transition that does not animate, or that interrupts a running animation, calls its completion when the camera arrives. Before, the completion was not called or was called too early.
 * [Web] Fix `moveBy`, which moved the camera in the wrong direction, and `rotateBy`, which set an absolute bearing. Both now move the map by the same amount as on Android.
 * [Web] `CameraState.padding` now reports the current camera padding in `getCameraState`, `onCameraChanged` and gesture contexts. Before, it was always zero.
 * [Web] `onSourceDataLoaded` now sends a `TILE` event with the tile ID for each loaded tile, and a `METADATA` event when the source metadata loads. As on Android and iOS, events for sources of imported styles are not sent.
@@ -42,6 +42,8 @@
   * Lights: `colorUseTheme` on `FlatLight`, `AmbientLight` and `DirectionalLight`. On web, `FlatLight` does not support it.
   * [Android][iOS] Annotations: for example `CircleAnnotationOptions.circleColorUseTheme` and `CircleAnnotationManager.setCircleColorUseTheme`.
 * Add experimental atmosphere, snow and rain APIs: `setStyleAtmosphere`, `setStyleSnow`, `setStyleRain`, their getters, and `setStyleAtmosphereProperty`, `setStyleSnowProperty` and `setStyleRainProperty`. Each color property has a `*UseTheme` field. On web, snow and rain do not support `*UseTheme`.
+
+### 3.35.3
 
 ### 3.35.2
 

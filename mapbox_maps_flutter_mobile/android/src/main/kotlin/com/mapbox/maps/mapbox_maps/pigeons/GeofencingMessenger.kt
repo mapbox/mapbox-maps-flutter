@@ -39,13 +39,13 @@ private open class GeofencingMessengerPigeonCodec : StandardMessageCodec() {
   override fun readValueOfType(type: Byte, buffer: ByteBuffer): Any? {
     return when (type) {
       129.toByte() -> {
-        return (readValue(buffer) as? List<Any?>)?.let {
-          GeofenceStateDecoder.fromList(it)
+        return (readValue(buffer) as? Map<String, Any?>)?.let {
+          FeatureDecoder.fromMap(it)
         }
       }
       130.toByte() -> {
-        return (readValue(buffer) as? Map<String, Any?>)?.let {
-          FeatureDecoder.fromMap(it)
+        return (readValue(buffer) as? List<Any?>)?.let {
+          GeofenceStateDecoder.fromList(it)
         }
       }
       else -> super.readValueOfType(type, buffer)
@@ -53,13 +53,13 @@ private open class GeofencingMessengerPigeonCodec : StandardMessageCodec() {
   }
   override fun writeValue(stream: ByteArrayOutputStream, value: Any?) {
     when (value) {
-      is GeofenceState -> {
-        stream.write(129)
-        writeValue(stream, value.toList())
-      }
       is Feature -> {
-        stream.write(130)
+        stream.write(129)
         writeValue(stream, value.toMap())
+      }
+      is GeofenceState -> {
+        stream.write(130)
+        writeValue(stream, value.toList())
       }
       else -> super.writeValue(stream, value)
     }

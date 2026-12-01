@@ -10,8 +10,8 @@ import Foundation
 #else
   #error("Unsupported platform.")
 #endif
-import struct MapboxCommon.GeofenceState
 import struct Turf.Feature
+import struct MapboxCommon.GeofenceState
 
 /// Error class for passing custom error details to Dart side.
 final class GeofencingMessengerError: Error {
@@ -70,9 +70,9 @@ private class GeofencingMessengerPigeonCodecReader: FlutterStandardReader {
   override func readValue(ofType type: UInt8) -> Any? {
     switch type {
     case 129:
-      return GeofenceState.fromList(self.readValue() as! [Any?])
-    case 130:
       return Feature.fromMap(self.readValue() as! [String: Any])
+    case 130:
+      return GeofenceState.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
     }
@@ -81,12 +81,12 @@ private class GeofencingMessengerPigeonCodecReader: FlutterStandardReader {
 
 private class GeofencingMessengerPigeonCodecWriter: FlutterStandardWriter {
   override func writeValue(_ value: Any) {
-    if let value = value as? GeofenceState {
+    if let value = value as? Feature {
       super.writeByte(129)
-      super.writeValue(value.toList())
-    } else if let value = value as? Feature {
-      super.writeByte(130)
       super.writeValue(value.toMap())
+    } else if let value = value as? GeofenceState {
+      super.writeByte(130)
+      super.writeValue(value.toList())
     } else {
       super.writeValue(value)
     }

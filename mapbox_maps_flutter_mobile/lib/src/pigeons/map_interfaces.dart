@@ -822,7 +822,7 @@ class _MapInterfacesPigeonCodec extends StandardMessageCodec {
   }
 }
 
-/// Interface for managing animation.
+/// Interface for managing camera animations.
 class _AnimationManager {
   /// Constructor for [_AnimationManager].  The [binaryMessenger] named argument is
   /// available for dependency injection.  If it is left null, the default
@@ -2627,14 +2627,14 @@ class _MapInterface {
   }
 
   /// Returns all the leaves (original points) of a cluster (given its cluster_id) from a GeoJsonSource, with pagination support: limit is the number of leaves
-  /// to return (set to Infinity for all points), and offset is the amount of points to skip (for pagination).
+  /// to return, and offset is the amount of points to skip (for pagination).
   ///
-  /// Requires configuring the source as a cluster by calling [GeoJsonSource.Builder#cluster(boolean)].
+  /// Requires creating the `GeoJsonSource` with `cluster: true`.
   ///
   /// @param sourceIdentifier GeoJsonSource identifier.
-  /// @param cluster Cluster from which to retrieve leaves from
-  /// @param limit The number of points to return from the query (must use type [Long], set to maximum for all points). Defaults to 10.
-  /// @param offset The amount of points to skip (for pagination, must use type [Long]). Defaults to 0.
+  /// @param cluster Cluster to retrieve leaves from.
+  /// @param limit The number of points to return from the query (set to maximum for all points). Defaults to 10.
+  /// @param offset The amount of points to skip (for pagination). Defaults to 0.
   /// @param completion The result will be returned through the completion block.
   ///         The result is a feature collection or a string describing an error if the operation was not successful.
   Future<FeatureExtensionValue> getGeoJsonClusterLeaves(
@@ -2677,10 +2677,10 @@ class _MapInterface {
   /// Returns the children (original points or clusters) of a cluster (on the next zoom level)
   /// given its id (cluster_id value from feature properties) from a GeoJsonSource.
   ///
-  /// Requires configuring the source as a cluster by calling [GeoJsonSource.Builder#cluster(boolean)].
+  /// Requires creating the `GeoJsonSource` with `cluster: true`.
   ///
   /// @param sourceIdentifier GeoJsonSource identifier.
-  /// @param cluster cluster from which to retrieve children from
+  /// @param cluster Cluster to retrieve children from.
   /// @param completion The result will be returned through the completion block.
   ///         The result is a feature collection or a string describing an error if the operation was not successful.
   Future<FeatureExtensionValue> getGeoJsonClusterChildren(
@@ -2721,10 +2721,10 @@ class _MapInterface {
   /// Returns the zoom on which the cluster expands into several children (useful for "click to zoom" feature)
   /// given the cluster's cluster_id (cluster_id value from feature properties) from a GeoJsonSource.
   ///
-  /// Requires configuring the source as a cluster by calling [GeoJsonSource.Builder#cluster(boolean)].
+  /// Requires creating the `GeoJsonSource` with `cluster: true`.
   ///
   /// @param sourceIdentifier GeoJsonSource identifier.
-  /// @param cluster cluster from which to retrieve the expansion zoom from
+  /// @param cluster Cluster to retrieve the expansion zoom from.
   /// @param completion The result will be returned through the completion block.
   ///         The result is a feature extension value containing a value or a string describing an error if the operation was not successful.
   Future<FeatureExtensionValue> getGeoJsonClusterExpansionZoom(
@@ -3176,7 +3176,7 @@ class _MapInterface {
   }
 
   /// Gets elevation for the given coordinate.
-  /// Note: Elevation is only available for the visible region on the screen.
+  /// Note: Elevation is only available for the visible region of the map and only when terrain is enabled.
   ///
   /// @param coordinate The `coordinate` defined as longitude-latitude pair.
   /// @return The elevation (in meters) multiplied by current terrain exaggeration, or empty if elevation for the coordinate is not available.
@@ -4123,12 +4123,10 @@ class StyleManager {
     }
   }
 
-  /// Returns the map style's transition options. By default, the style parser will attempt
-  /// to read the style default transition options, if any, fallbacking to an immediate transition
-  /// otherwise. Transition options can be overridden via `setStyleTransition`, but the options are
-  /// reset once a new style has been loaded.
-  ///
-  /// The style transition is re-evaluated when a new style is loaded.
+  /// Returns the map style's transition options. By default, the style parser reads the
+  /// transition options of the style. If the style has none, the duration is 300 milliseconds
+  /// and the delay is 0 milliseconds. `setStyleTransition` overrides the options until a new
+  /// style is loaded.
   ///
   /// @return The `transition options` of the current style in use.
   Future<TransitionOptions> getStyleTransition() async {
@@ -4952,7 +4950,7 @@ class StyleManager {
 
   /// Overrides the map style's transition options with user-provided options.
   ///
-  /// The style transition is re-evaluated when a new style is loaded.
+  /// The override is removed when a new style is loaded.
   ///
   /// @param transitionOptions The `transition options`.
   Future<void> setStyleTransition(TransitionOptions transitionOptions) async {
@@ -6415,14 +6413,9 @@ class StyleManager {
     }
   }
 
-  /// Set tile data of a custom geometry.
-  ///
-  /// @param sourceId A style source identifier.
-  /// @param tileId A `canonical tile id` of the tile.
-  /// @param featureCollection An array with the features to add.
   /// Invalidate tile for provided custom geometry source.
   ///
-  /// @param sourceId A style source identifier,.
+  /// @param sourceId A style source identifier.
   /// @param tileId A `canonical tile id` of the tile.
   ///
   /// @return A string describing an error if the operation was not successful, empty otherwise.

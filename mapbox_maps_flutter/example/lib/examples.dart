@@ -68,8 +68,8 @@ final List<Example> examples = [
     leading: const Icon(Icons.videocam_outlined),
     title: 'Camera playground',
     subtitle:
-        'Imperative animations, declarative viewport states and a globe that '
-        'spins on its own.',
+        'Imperative animations, declarative viewport states, transition '
+        'options and a globe that spins on its own.',
     builder: (_) => const CameraPlaygroundExample(),
   ),
   Example(
@@ -311,6 +311,15 @@ final List<Example> examples = [
         'live.',
     builder: (_) => const PerformanceStatisticsExample(),
   ),
+  Example(
+    slug: 'debug_options',
+    category: ExampleCategory.platform,
+    leading: const Icon(Icons.construction),
+    title: 'Map debug options',
+    subtitle:
+        'Toggle tile borders, collision boxes, wireframes and more, live.',
+    builder: (_) => const DebugOptionsExample(),
+  ),
   // These APIs have no web implementation.
   if (isMobile) ...[
     Example(
@@ -321,15 +330,6 @@ final List<Example> examples = [
       title: 'Offline map',
       subtitle: 'Use OfflineManager and TileStore to download regions.',
       builder: (_) => const OfflineMapExample(),
-    ),
-    Example(
-      slug: 'debug_options',
-      category: ExampleCategory.platform,
-      leading: const Icon(Icons.construction),
-      title: 'Map debug options',
-      subtitle:
-          'Toggle tile borders, collision boxes, wireframes and more, live.',
-      builder: (_) => const DebugOptionsExample(),
     ),
     Example(
       slug: 'map_recorder',
