@@ -12,7 +12,7 @@ let mapboxMapsPackage = mapboxMapsVersion.description.contains("SNAPSHOT")
 let package = Package(
     name: "mapbox_maps_flutter_mobile",
     platforms: [
-        .iOS("14.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "mapbox-maps-flutter-mobile", targets: ["mapbox_maps_flutter_mobile"])

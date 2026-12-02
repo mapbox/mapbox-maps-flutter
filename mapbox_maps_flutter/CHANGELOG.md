@@ -1,5 +1,7 @@
 ### main
 
+* [iOS] Raise the minimum supported iOS version to 15.0.
+
 ### 3.37.0-rc.1
 
 ### 3.36.0
