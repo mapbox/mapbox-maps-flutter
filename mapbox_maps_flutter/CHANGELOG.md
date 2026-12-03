@@ -1,5 +1,6 @@
 ### main
 
+* [iOS] Raise the minimum supported iOS version to 15.0.
 * [iOS] Add `MapTexture`, a map rendered into a Flutter texture instead of a platform view, so it can be captured and sampled by shaders and backdrop filters.
 
 ### 3.37.0-rc.1

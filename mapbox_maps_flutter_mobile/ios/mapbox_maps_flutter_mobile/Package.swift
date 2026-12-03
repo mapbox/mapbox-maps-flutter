@@ -3,7 +3,7 @@
 
 import PackageDescription
 
-let mapboxMapsVersion: Version = "11.38.0-SNAPSHOT-11-30--11-47.git-6767981"
+let mapboxMapsVersion: Version = "11.38.0-SNAPSHOT-12-02--10-14.git-6ca5208"
 
 let mapboxMapsPackage = mapboxMapsVersion.description.contains("SNAPSHOT")
     ? "mapbox-maps-ios-binary"
@@ -12,7 +12,7 @@ let mapboxMapsPackage = mapboxMapsVersion.description.contains("SNAPSHOT")
 let package = Package(
     name: "mapbox_maps_flutter_mobile",
     platforms: [
-        .iOS("14.0")
+        .iOS("15.0")
     ],
     products: [
         .library(name: "mapbox-maps-flutter-mobile", targets: ["mapbox_maps_flutter_mobile"])
