@@ -1,6 +1,6 @@
-### 3.37.0-rc.1
+### 3.36.1
 
-* See the changelog for 3.37.0-rc.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.37.0-rc.1/changelog).
+* See the changelog for 3.36.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.36.1/changelog).
 
 ### 3.36.0
 

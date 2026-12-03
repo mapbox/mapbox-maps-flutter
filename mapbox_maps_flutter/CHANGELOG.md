@@ -1,47 +1,6 @@
 ### main
 
-* [iOS] Raise the minimum supported iOS version to 15.0.
-
-### 3.37.0-rc.1
-
-> [!IMPORTANT]
-> * `TileStore.loadTileRegion`, `TileStore.estimateTileRegion` and `OfflineManager.loadStylePack` now return a `CancelableFuture`. Call `cancel()` on it to stop the operation on Android and iOS. The future then fails with a `PlatformException` with code `CANCELED`. Code that awaits the result or stores it as a `Future` works without change. A class that implements `OfflineManager`, for example a test fake, must change the return type of `loadStylePack` to `CancelableFuture<StylePack>`.
-> * [iOS] `StyleManager.getStyleTransition` and `StyleManager.setStyleTransition` now use milliseconds for `duration` and `delay`, as documented and as on Android. Before, iOS used seconds. If your app passed seconds on iOS, multiply those values by 1000.
-
-* Add the experimental Albers equal-area projection, with optional `center` and `parallels`, and the `StyleProjection.mercator` and `StyleProjection.globe` constants. `StyleProjectionName`, the `StyleProjection(name:)` constructor and `StyleProjection.name` are deprecated. Web now supports `getProjection` and `setProjection`.
-  ```dart
-  mapboxMap.setProjection(StyleProjection.globe);
-  mapboxMap.setProjection(
-    StyleProjection.albers(
-      center: Point(coordinates: Position(10, 50)),
-      parallels: (start: 43, end: 62),
-    ),
-  );
-  ```
-* Add experimental color theme support. `setStyleColorTheme` and `setStyleImportColorTheme` apply a color grading look-up table (LUT) to the style or to a style import. Use `ColorTheme.base64` or `ColorTheme.expression` to create a theme, and `null` to remove it.
-* Add experimental `ColorUseTheme` control for color properties. Use `ColorUseTheme.none` to keep a color unchanged by the color theme. The control is available on:
-  * Layers: a `*UseTheme` field and a `*UseThemeExpression` field for each color property, for example `FillLayer.fillColorUseTheme`.
-  * Lights: `colorUseTheme` on `FlatLight`, `AmbientLight` and `DirectionalLight`. On web, `FlatLight` does not support it.
-  * [Android][iOS] Annotations: for example `CircleAnnotationOptions.circleColorUseTheme` and `CircleAnnotationManager.setCircleColorUseTheme`.
-* Add experimental atmosphere, snow and rain APIs: `setStyleAtmosphere`, `setStyleSnow`, `setStyleRain`, their getters, and `setStyleAtmosphereProperty`, `setStyleSnowProperty` and `setStyleRainProperty`. Each color property has a `*UseTheme` field. On web, snow and rain do not support `*UseTheme`.
-* Add `MapboxMap.projection` support on web. `Projection` is now pure Dart and gives the same results on all platforms. On Android and iOS, a latitude outside ±90 is now clamped instead of rejected.
-* [Web] Add support for `StyleManager.getImage` and `StyleManager.updateImageForSource`. `onStyleImageMissingListener` now receives events.
-* [Web] Add support for `StyleManager.getStyleURI`. It returns the URI of the last style set through `MapWidget.styleUri`, `setStyleURI` or `loadStyleURI`, and an empty string after a JSON style load. Before, it threw `UnsupportedError` on web.
-* [Web] Add support for `StyleManager.getStyleTransition` and `StyleManager.setStyleTransition`.
-* [Web] Add support for `MapboxMap.setDebugOptions` and `getDebugOptions` with all options except `stencilClip` and `depthBuffer`, which `setDebugOptions` ignores on web.
-* [Web] `MapWidget.mapOptions` sets `crossSourceCollisions` and `glyphsRasterizationOptions` of the GL JS map, and `MapboxMap.getMapOptions` returns them. A null font family uses `sans-serif`. Other map options have no effect on web.
-* Fix `StyleManager.addLayer` and `addPersistentLayer` ignoring their `position` argument.
-* Fix the progress listeners of `loadTileRegion`, `estimateTileRegion` and `loadStylePack`, which stayed subscribed after the operation completed. Two operations on the same region or style at the same time now each get their own progress events.
-* [Android] Fix `estimateTileRegion`, which did not call the progress listener.
-* [iOS] Fix `StyleManager.getImage` returning too dark color values for semi-transparent pixels.
-* [Android][iOS] `StyleManager.updateImageForSource` now throws when the source is not an image source.
-* `ViewportController.moveTo` with the current state moves the camera again after a gesture when the call passes a completion or a transition that is different from the previous call. Before, the call did nothing.
-* [Web] `EasingViewportTransition.curve` takes effect. Before, web used the GL JS default easing.
-* [Web] `DefaultViewportTransition` computes its duration from the camera change, as on Android and iOS, and uses `maxDuration` as the upper limit. Before, the transition always took `maxDuration`.
-* [Web] `CameraViewportState.anchor` and `CameraOptions.anchor` in `MapboxMap.setCamera` take effect. As on mobile, a center takes precedence over the anchor. `FlyViewportTransition` ignores the anchor on web, and `DefaultViewportTransition` ignores it on all platforms.
-* [Web] `OverviewViewportState` follows the curve of an `EasingViewportTransition` and computes the duration of a `DefaultViewportTransition` from the camera change. Before, a curve that was not linear used a fly animation, and the default transition always took `maxDuration`.
-* [Web] An `OverviewViewportState` without a transition jumps to the geometry. Before, it animated for `animationDuration`.
-* [Web] A viewport transition that does not animate, or that interrupts a running animation, calls its completion when the camera arrives. Before, the completion was not called or was called too early.
+### 3.36.1
 
 ### 3.36.0
 
