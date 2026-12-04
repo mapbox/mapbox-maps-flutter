@@ -65,7 +65,7 @@ if (file("$rootDir/gradle/ktlint.gradle").exists() && file("$rootDir/gradle/lint
 }
 
 dependencies {
-    implementation "com.mapbox.maps:android-ndk27:11.38.0-SNAPSHOT-12-03--11-22.git-9a9411c"
+    implementation "com.mapbox.maps:android-ndk27:11.38.0-SNAPSHOT-12-04--01-40.git-3c59d79"
 
     implementation "androidx.annotation:annotation:1.5.0"
     implementation "androidx.lifecycle:lifecycle-runtime-ktx:2.6.2"
