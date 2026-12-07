@@ -205,12 +205,20 @@ final class ModelLayer extends Layer {
   /// Default value: "map".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   ModelScaleMode? modelScaleMode;
 
   /// Defines scaling mode. Only applies to location-indicator type layers.
   /// Default value: "map".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   List<Object>? modelScaleModeExpression;
 
   /// The translation of the model in form of [longitudal, latitudal, altitude] offsets.

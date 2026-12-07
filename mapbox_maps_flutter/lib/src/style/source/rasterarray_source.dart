@@ -1,5 +1,5 @@
 // This file is generated.
-// ignore_for_file: unused_import
+// ignore_for_file: unused_import, experimental_member_use
 import 'dart:convert';
 
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface.dart';
@@ -146,6 +146,12 @@ final class RasterArraySource extends Source {
 
   /// A setting to determine whether a source's tiles are cached locally.
   /// Default value: false.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not cache tiles locally.')
   Future<bool?> get volatile async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -157,6 +163,12 @@ final class RasterArraySource extends Source {
   TileCacheBudget? _tileCacheBudget;
 
   /// This property defines a source-specific resource budget, either in tile units or in megabytes. Whenever the tile cache goes over the defined limit, the least recently used tile will be evicted from the in-memory cache. Note that the current implementation does not take into account resources allocated by the visible tiles.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<TileCacheBudget?> get tileCacheBudget async {
     final localStyle = style;
     if (localStyle == null) return null;

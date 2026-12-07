@@ -1,5 +1,5 @@
 // This file is generated.
-// ignore_for_file: unused_import
+// ignore_for_file: unused_import, experimental_member_use
 import 'dart:convert';
 
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
@@ -254,6 +254,12 @@ final class GeoJsonSource extends Source {
 
   /// When loading a map, if PrefetchZoomDelta is set to any number greater than 0, the map will first request a tile at zoom level lower than zoom - delta, but so that the zoom level is multiple of delta, in an attempt to display a full map at lower resolution as quick as possible. It will get clamped at the tile source minimum zoom.
   /// Default value: 4.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<double?> get prefetchZoomDelta async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -268,6 +274,12 @@ final class GeoJsonSource extends Source {
   TileCacheBudget? _tileCacheBudget;
 
   /// This property defines a source-specific resource budget, either in tile units or in megabytes. Whenever the tile cache goes over the defined limit, the least recently used tile will be evicted from the in-memory cache. Note that the current implementation does not take into account resources allocated by the visible tiles.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<TileCacheBudget?> get tileCacheBudget async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -298,6 +310,11 @@ final class GeoJsonSource extends Source {
   /// only on sources that you change after you add them.
   ///
   /// Default value: false.
+  ///
+  /// Supported platforms: Web.
+  @SupportedOn({
+    MapboxPlatform.web,
+  }, reason: 'Android and iOS ignore this property.')
   Future<bool?> get dynamicData async {
     final localStyle = style;
     if (localStyle == null) return null;

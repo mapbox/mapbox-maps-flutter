@@ -2,7 +2,7 @@
 // ignore_for_file: experimental_member_use
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
-/// Web stub. Methods that mutate the map throw [UnimplementedError];
+/// Web stub. Methods that mutate the map throw [UnsupportedError];
 /// the interaction streams are empty broadcast streams so listener
 /// registration succeeds with a Cancelable that never fires.
 class UnsupportedPointAnnotationManagerWeb
@@ -12,8 +12,9 @@ class UnsupportedPointAnnotationManagerWeb
   @override
   final String id;
 
-  Never _unimplemented(String method) => throw UnimplementedError(
-    'PointAnnotationManager.\$method is not yet implemented on web.',
+  Never _unsupported(String method) => throw UnsupportedError(
+    'PointAnnotationManager.$method is not supported on web. '
+    'Add layers and sources directly instead.',
   );
 
   @override
@@ -30,565 +31,560 @@ class UnsupportedPointAnnotationManagerWeb
 
   @override
   Future<List<PointAnnotation>> getAnnotations() =>
-      _unimplemented('getAnnotations');
+      _unsupported('getAnnotations');
 
   @override
   Future<PointAnnotation> create(PointAnnotationOptions annotation) =>
-      _unimplemented('create');
+      _unsupported('create');
 
   @override
   Future<List<PointAnnotation?>> createMulti(
     List<PointAnnotationOptions> annotations,
-  ) => _unimplemented('createMulti');
+  ) => _unsupported('createMulti');
 
   @override
-  Future<void> update(PointAnnotation annotation) => _unimplemented('update');
+  Future<void> update(PointAnnotation annotation) => _unsupported('update');
 
   @override
-  Future<void> delete(PointAnnotation annotation) => _unimplemented('delete');
+  Future<void> delete(PointAnnotation annotation) => _unsupported('delete');
 
   @override
-  Future<void> deleteAll() => _unimplemented('deleteAll');
+  Future<void> deleteAll() => _unsupported('deleteAll');
 
   @override
   Future<void> deleteMulti(List<PointAnnotation> annotations) =>
-      _unimplemented('deleteMulti');
+      _unsupported('deleteMulti');
 
   @override
   Future<void> setIconAllowOverlap(bool iconAllowOverlap) =>
-      _unimplemented('setIconAllowOverlap');
+      _unsupported('setIconAllowOverlap');
 
   @override
-  Future<bool?> getIconAllowOverlap() => _unimplemented('getIconAllowOverlap');
+  Future<bool?> getIconAllowOverlap() => _unsupported('getIconAllowOverlap');
 
   @override
   Future<void> setIconAnchor(IconAnchor iconAnchor) =>
-      _unimplemented('setIconAnchor');
+      _unsupported('setIconAnchor');
 
   @override
-  Future<IconAnchor?> getIconAnchor() => _unimplemented('getIconAnchor');
+  Future<IconAnchor?> getIconAnchor() => _unsupported('getIconAnchor');
 
   @override
   Future<void> setIconIgnorePlacement(bool iconIgnorePlacement) =>
-      _unimplemented('setIconIgnorePlacement');
+      _unsupported('setIconIgnorePlacement');
 
   @override
   Future<bool?> getIconIgnorePlacement() =>
-      _unimplemented('getIconIgnorePlacement');
+      _unsupported('getIconIgnorePlacement');
 
   @override
-  Future<void> setIconImage(String iconImage) => _unimplemented('setIconImage');
+  Future<void> setIconImage(String iconImage) => _unsupported('setIconImage');
 
   @override
-  Future<String?> getIconImage() => _unimplemented('getIconImage');
+  Future<String?> getIconImage() => _unsupported('getIconImage');
 
   @override
   Future<void> setIconKeepUpright(bool iconKeepUpright) =>
-      _unimplemented('setIconKeepUpright');
+      _unsupported('setIconKeepUpright');
 
   @override
-  Future<bool?> getIconKeepUpright() => _unimplemented('getIconKeepUpright');
+  Future<bool?> getIconKeepUpright() => _unsupported('getIconKeepUpright');
 
   @override
   Future<void> setIconOffset(List<double?> iconOffset) =>
-      _unimplemented('setIconOffset');
+      _unsupported('setIconOffset');
 
   @override
-  Future<List<double?>?> getIconOffset() => _unimplemented('getIconOffset');
+  Future<List<double?>?> getIconOffset() => _unsupported('getIconOffset');
 
   @override
   Future<void> setIconOptional(bool iconOptional) =>
-      _unimplemented('setIconOptional');
+      _unsupported('setIconOptional');
 
   @override
-  Future<bool?> getIconOptional() => _unimplemented('getIconOptional');
+  Future<bool?> getIconOptional() => _unsupported('getIconOptional');
 
   @override
   Future<void> setIconPadding(double iconPadding) =>
-      _unimplemented('setIconPadding');
+      _unsupported('setIconPadding');
 
   @override
-  Future<double?> getIconPadding() => _unimplemented('getIconPadding');
+  Future<double?> getIconPadding() => _unsupported('getIconPadding');
 
   @override
   Future<void> setIconPitchAlignment(IconPitchAlignment iconPitchAlignment) =>
-      _unimplemented('setIconPitchAlignment');
+      _unsupported('setIconPitchAlignment');
 
   @override
   Future<IconPitchAlignment?> getIconPitchAlignment() =>
-      _unimplemented('getIconPitchAlignment');
+      _unsupported('getIconPitchAlignment');
 
   @override
   Future<void> setIconRotate(double iconRotate) =>
-      _unimplemented('setIconRotate');
+      _unsupported('setIconRotate');
 
   @override
-  Future<double?> getIconRotate() => _unimplemented('getIconRotate');
+  Future<double?> getIconRotate() => _unsupported('getIconRotate');
 
   @override
   Future<void> setIconRotationAlignment(
     IconRotationAlignment iconRotationAlignment,
-  ) => _unimplemented('setIconRotationAlignment');
+  ) => _unsupported('setIconRotationAlignment');
 
   @override
   Future<IconRotationAlignment?> getIconRotationAlignment() =>
-      _unimplemented('getIconRotationAlignment');
+      _unsupported('getIconRotationAlignment');
 
   @override
-  Future<void> setIconSize(double iconSize) => _unimplemented('setIconSize');
+  Future<void> setIconSize(double iconSize) => _unsupported('setIconSize');
 
   @override
-  Future<double?> getIconSize() => _unimplemented('getIconSize');
+  Future<double?> getIconSize() => _unsupported('getIconSize');
 
   @override
   Future<void> setIconSizeScaleRange(List<double?> iconSizeScaleRange) =>
-      _unimplemented('setIconSizeScaleRange');
+      _unsupported('setIconSizeScaleRange');
 
   @override
   Future<List<double?>?> getIconSizeScaleRange() =>
-      _unimplemented('getIconSizeScaleRange');
+      _unsupported('getIconSizeScaleRange');
 
   @override
   Future<void> setIconTextFit(IconTextFit iconTextFit) =>
-      _unimplemented('setIconTextFit');
+      _unsupported('setIconTextFit');
 
   @override
-  Future<IconTextFit?> getIconTextFit() => _unimplemented('getIconTextFit');
+  Future<IconTextFit?> getIconTextFit() => _unsupported('getIconTextFit');
 
   @override
   Future<void> setIconTextFitPadding(List<double?> iconTextFitPadding) =>
-      _unimplemented('setIconTextFitPadding');
+      _unsupported('setIconTextFitPadding');
 
   @override
   Future<List<double?>?> getIconTextFitPadding() =>
-      _unimplemented('getIconTextFitPadding');
+      _unsupported('getIconTextFitPadding');
 
   @override
   Future<void> setSymbolAvoidEdges(bool symbolAvoidEdges) =>
-      _unimplemented('setSymbolAvoidEdges');
+      _unsupported('setSymbolAvoidEdges');
 
   @override
-  Future<bool?> getSymbolAvoidEdges() => _unimplemented('getSymbolAvoidEdges');
+  Future<bool?> getSymbolAvoidEdges() => _unsupported('getSymbolAvoidEdges');
 
   @override
   Future<void> setSymbolElevationReference(
     SymbolElevationReference symbolElevationReference,
-  ) => _unimplemented('setSymbolElevationReference');
+  ) => _unsupported('setSymbolElevationReference');
 
   @override
   Future<SymbolElevationReference?> getSymbolElevationReference() =>
-      _unimplemented('getSymbolElevationReference');
+      _unsupported('getSymbolElevationReference');
 
   @override
   Future<void> setSymbolPlacement(SymbolPlacement symbolPlacement) =>
-      _unimplemented('setSymbolPlacement');
+      _unsupported('setSymbolPlacement');
 
   @override
   Future<SymbolPlacement?> getSymbolPlacement() =>
-      _unimplemented('getSymbolPlacement');
+      _unsupported('getSymbolPlacement');
 
   @override
   Future<void> setSymbolSortKey(double symbolSortKey) =>
-      _unimplemented('setSymbolSortKey');
+      _unsupported('setSymbolSortKey');
 
   @override
-  Future<double?> getSymbolSortKey() => _unimplemented('getSymbolSortKey');
+  Future<double?> getSymbolSortKey() => _unsupported('getSymbolSortKey');
 
   @override
   Future<void> setSymbolSpacing(double symbolSpacing) =>
-      _unimplemented('setSymbolSpacing');
+      _unsupported('setSymbolSpacing');
 
   @override
-  Future<double?> getSymbolSpacing() => _unimplemented('getSymbolSpacing');
+  Future<double?> getSymbolSpacing() => _unsupported('getSymbolSpacing');
 
   @override
   Future<void> setSymbolZElevate(bool symbolZElevate) =>
-      _unimplemented('setSymbolZElevate');
+      _unsupported('setSymbolZElevate');
 
   @override
-  Future<bool?> getSymbolZElevate() => _unimplemented('getSymbolZElevate');
+  Future<bool?> getSymbolZElevate() => _unsupported('getSymbolZElevate');
 
   @override
   Future<void> setSymbolZOrder(SymbolZOrder symbolZOrder) =>
-      _unimplemented('setSymbolZOrder');
+      _unsupported('setSymbolZOrder');
 
   @override
-  Future<SymbolZOrder?> getSymbolZOrder() => _unimplemented('getSymbolZOrder');
+  Future<SymbolZOrder?> getSymbolZOrder() => _unsupported('getSymbolZOrder');
 
   @override
   Future<void> setTextAllowOverlap(bool textAllowOverlap) =>
-      _unimplemented('setTextAllowOverlap');
+      _unsupported('setTextAllowOverlap');
 
   @override
-  Future<bool?> getTextAllowOverlap() => _unimplemented('getTextAllowOverlap');
+  Future<bool?> getTextAllowOverlap() => _unsupported('getTextAllowOverlap');
 
   @override
   Future<void> setTextAnchor(TextAnchor textAnchor) =>
-      _unimplemented('setTextAnchor');
+      _unsupported('setTextAnchor');
 
   @override
-  Future<TextAnchor?> getTextAnchor() => _unimplemented('getTextAnchor');
+  Future<TextAnchor?> getTextAnchor() => _unsupported('getTextAnchor');
 
   @override
-  Future<void> setTextField(String textField) => _unimplemented('setTextField');
+  Future<void> setTextField(String textField) => _unsupported('setTextField');
 
   @override
-  Future<String?> getTextField() => _unimplemented('getTextField');
+  Future<String?> getTextField() => _unsupported('getTextField');
 
   @override
   Future<void> setTextFont(List<String?> textFont) =>
-      _unimplemented('setTextFont');
+      _unsupported('setTextFont');
 
   @override
-  Future<List<String?>?> getTextFont() => _unimplemented('getTextFont');
+  Future<List<String?>?> getTextFont() => _unsupported('getTextFont');
 
   @override
   Future<void> setTextIgnorePlacement(bool textIgnorePlacement) =>
-      _unimplemented('setTextIgnorePlacement');
+      _unsupported('setTextIgnorePlacement');
 
   @override
   Future<bool?> getTextIgnorePlacement() =>
-      _unimplemented('getTextIgnorePlacement');
+      _unsupported('getTextIgnorePlacement');
 
   @override
   Future<void> setTextJustify(TextJustify textJustify) =>
-      _unimplemented('setTextJustify');
+      _unsupported('setTextJustify');
 
   @override
-  Future<TextJustify?> getTextJustify() => _unimplemented('getTextJustify');
+  Future<TextJustify?> getTextJustify() => _unsupported('getTextJustify');
 
   @override
   Future<void> setTextKeepUpright(bool textKeepUpright) =>
-      _unimplemented('setTextKeepUpright');
+      _unsupported('setTextKeepUpright');
 
   @override
-  Future<bool?> getTextKeepUpright() => _unimplemented('getTextKeepUpright');
+  Future<bool?> getTextKeepUpright() => _unsupported('getTextKeepUpright');
 
   @override
   Future<void> setTextLetterSpacing(double textLetterSpacing) =>
-      _unimplemented('setTextLetterSpacing');
+      _unsupported('setTextLetterSpacing');
 
   @override
   Future<double?> getTextLetterSpacing() =>
-      _unimplemented('getTextLetterSpacing');
+      _unsupported('getTextLetterSpacing');
 
   @override
   Future<void> setTextLineHeight(double textLineHeight) =>
-      _unimplemented('setTextLineHeight');
+      _unsupported('setTextLineHeight');
 
   @override
-  Future<double?> getTextLineHeight() => _unimplemented('getTextLineHeight');
+  Future<double?> getTextLineHeight() => _unsupported('getTextLineHeight');
 
   @override
   Future<void> setTextMaxAngle(double textMaxAngle) =>
-      _unimplemented('setTextMaxAngle');
+      _unsupported('setTextMaxAngle');
 
   @override
-  Future<double?> getTextMaxAngle() => _unimplemented('getTextMaxAngle');
+  Future<double?> getTextMaxAngle() => _unsupported('getTextMaxAngle');
 
   @override
   Future<void> setTextMaxWidth(double textMaxWidth) =>
-      _unimplemented('setTextMaxWidth');
+      _unsupported('setTextMaxWidth');
 
   @override
-  Future<double?> getTextMaxWidth() => _unimplemented('getTextMaxWidth');
+  Future<double?> getTextMaxWidth() => _unsupported('getTextMaxWidth');
 
   @override
   Future<void> setTextOffset(List<double?> textOffset) =>
-      _unimplemented('setTextOffset');
+      _unsupported('setTextOffset');
 
   @override
-  Future<List<double?>?> getTextOffset() => _unimplemented('getTextOffset');
+  Future<List<double?>?> getTextOffset() => _unsupported('getTextOffset');
 
   @override
   Future<void> setTextOptional(bool textOptional) =>
-      _unimplemented('setTextOptional');
+      _unsupported('setTextOptional');
 
   @override
-  Future<bool?> getTextOptional() => _unimplemented('getTextOptional');
+  Future<bool?> getTextOptional() => _unsupported('getTextOptional');
 
   @override
   Future<void> setTextPadding(double textPadding) =>
-      _unimplemented('setTextPadding');
+      _unsupported('setTextPadding');
 
   @override
-  Future<double?> getTextPadding() => _unimplemented('getTextPadding');
+  Future<double?> getTextPadding() => _unsupported('getTextPadding');
 
   @override
   Future<void> setTextPitchAlignment(TextPitchAlignment textPitchAlignment) =>
-      _unimplemented('setTextPitchAlignment');
+      _unsupported('setTextPitchAlignment');
 
   @override
   Future<TextPitchAlignment?> getTextPitchAlignment() =>
-      _unimplemented('getTextPitchAlignment');
+      _unsupported('getTextPitchAlignment');
 
   @override
   Future<void> setTextRadialOffset(double textRadialOffset) =>
-      _unimplemented('setTextRadialOffset');
+      _unsupported('setTextRadialOffset');
 
   @override
-  Future<double?> getTextRadialOffset() =>
-      _unimplemented('getTextRadialOffset');
+  Future<double?> getTextRadialOffset() => _unsupported('getTextRadialOffset');
 
   @override
   Future<void> setTextRotate(double textRotate) =>
-      _unimplemented('setTextRotate');
+      _unsupported('setTextRotate');
 
   @override
-  Future<double?> getTextRotate() => _unimplemented('getTextRotate');
+  Future<double?> getTextRotate() => _unsupported('getTextRotate');
 
   @override
   Future<void> setTextRotationAlignment(
     TextRotationAlignment textRotationAlignment,
-  ) => _unimplemented('setTextRotationAlignment');
+  ) => _unsupported('setTextRotationAlignment');
 
   @override
   Future<TextRotationAlignment?> getTextRotationAlignment() =>
-      _unimplemented('getTextRotationAlignment');
+      _unsupported('getTextRotationAlignment');
 
   @override
-  Future<void> setTextSize(double textSize) => _unimplemented('setTextSize');
+  Future<void> setTextSize(double textSize) => _unsupported('setTextSize');
 
   @override
-  Future<double?> getTextSize() => _unimplemented('getTextSize');
+  Future<double?> getTextSize() => _unsupported('getTextSize');
 
   @override
   Future<void> setTextSizeScaleRange(List<double?> textSizeScaleRange) =>
-      _unimplemented('setTextSizeScaleRange');
+      _unsupported('setTextSizeScaleRange');
 
   @override
   Future<List<double?>?> getTextSizeScaleRange() =>
-      _unimplemented('getTextSizeScaleRange');
+      _unsupported('getTextSizeScaleRange');
 
   @override
   Future<void> setTextTransform(TextTransform textTransform) =>
-      _unimplemented('setTextTransform');
+      _unsupported('setTextTransform');
 
   @override
-  Future<TextTransform?> getTextTransform() =>
-      _unimplemented('getTextTransform');
+  Future<TextTransform?> getTextTransform() => _unsupported('getTextTransform');
 
   @override
-  Future<void> setIconColor(int iconColor) => _unimplemented('setIconColor');
+  Future<void> setIconColor(int iconColor) => _unsupported('setIconColor');
 
   @override
-  Future<int?> getIconColor() => _unimplemented('getIconColor');
+  Future<int?> getIconColor() => _unsupported('getIconColor');
 
   @override
   Future<void> setIconColorBrightnessMax(double iconColorBrightnessMax) =>
-      _unimplemented('setIconColorBrightnessMax');
+      _unsupported('setIconColorBrightnessMax');
 
   @override
   Future<double?> getIconColorBrightnessMax() =>
-      _unimplemented('getIconColorBrightnessMax');
+      _unsupported('getIconColorBrightnessMax');
 
   @override
   Future<void> setIconColorBrightnessMin(double iconColorBrightnessMin) =>
-      _unimplemented('setIconColorBrightnessMin');
+      _unsupported('setIconColorBrightnessMin');
 
   @override
   Future<double?> getIconColorBrightnessMin() =>
-      _unimplemented('getIconColorBrightnessMin');
+      _unsupported('getIconColorBrightnessMin');
 
   @override
   Future<void> setIconColorContrast(double iconColorContrast) =>
-      _unimplemented('setIconColorContrast');
+      _unsupported('setIconColorContrast');
 
   @override
   Future<double?> getIconColorContrast() =>
-      _unimplemented('getIconColorContrast');
+      _unsupported('getIconColorContrast');
 
   @override
   Future<void> setIconColorSaturation(double iconColorSaturation) =>
-      _unimplemented('setIconColorSaturation');
+      _unsupported('setIconColorSaturation');
 
   @override
   Future<double?> getIconColorSaturation() =>
-      _unimplemented('getIconColorSaturation');
+      _unsupported('getIconColorSaturation');
 
   @override
   Future<void> setIconEmissiveStrength(double iconEmissiveStrength) =>
-      _unimplemented('setIconEmissiveStrength');
+      _unsupported('setIconEmissiveStrength');
 
   @override
   Future<double?> getIconEmissiveStrength() =>
-      _unimplemented('getIconEmissiveStrength');
+      _unsupported('getIconEmissiveStrength');
 
   @override
   Future<void> setIconHaloBlur(double iconHaloBlur) =>
-      _unimplemented('setIconHaloBlur');
+      _unsupported('setIconHaloBlur');
 
   @override
-  Future<double?> getIconHaloBlur() => _unimplemented('getIconHaloBlur');
+  Future<double?> getIconHaloBlur() => _unsupported('getIconHaloBlur');
 
   @override
   Future<void> setIconHaloColor(int iconHaloColor) =>
-      _unimplemented('setIconHaloColor');
+      _unsupported('setIconHaloColor');
 
   @override
-  Future<int?> getIconHaloColor() => _unimplemented('getIconHaloColor');
+  Future<int?> getIconHaloColor() => _unsupported('getIconHaloColor');
 
   @override
   Future<void> setIconHaloWidth(double iconHaloWidth) =>
-      _unimplemented('setIconHaloWidth');
+      _unsupported('setIconHaloWidth');
 
   @override
-  Future<double?> getIconHaloWidth() => _unimplemented('getIconHaloWidth');
+  Future<double?> getIconHaloWidth() => _unsupported('getIconHaloWidth');
 
   @override
   Future<void> setIconImageCrossFade(double iconImageCrossFade) =>
-      _unimplemented('setIconImageCrossFade');
+      _unsupported('setIconImageCrossFade');
 
   @override
   Future<double?> getIconImageCrossFade() =>
-      _unimplemented('getIconImageCrossFade');
+      _unsupported('getIconImageCrossFade');
 
   @override
   Future<void> setIconOcclusionOpacity(double iconOcclusionOpacity) =>
-      _unimplemented('setIconOcclusionOpacity');
+      _unsupported('setIconOcclusionOpacity');
 
   @override
   Future<double?> getIconOcclusionOpacity() =>
-      _unimplemented('getIconOcclusionOpacity');
+      _unsupported('getIconOcclusionOpacity');
 
   @override
   Future<void> setIconOpacity(double iconOpacity) =>
-      _unimplemented('setIconOpacity');
+      _unsupported('setIconOpacity');
 
   @override
-  Future<double?> getIconOpacity() => _unimplemented('getIconOpacity');
+  Future<double?> getIconOpacity() => _unsupported('getIconOpacity');
 
   @override
   Future<void> setIconTranslate(List<double?> iconTranslate) =>
-      _unimplemented('setIconTranslate');
+      _unsupported('setIconTranslate');
 
   @override
-  Future<List<double?>?> getIconTranslate() =>
-      _unimplemented('getIconTranslate');
+  Future<List<double?>?> getIconTranslate() => _unsupported('getIconTranslate');
 
   @override
   Future<void> setIconTranslateAnchor(
     IconTranslateAnchor iconTranslateAnchor,
-  ) => _unimplemented('setIconTranslateAnchor');
+  ) => _unsupported('setIconTranslateAnchor');
 
   @override
   Future<IconTranslateAnchor?> getIconTranslateAnchor() =>
-      _unimplemented('getIconTranslateAnchor');
+      _unsupported('getIconTranslateAnchor');
 
   @override
   Future<void> setOcclusionOpacityMode(
     OcclusionOpacityMode occlusionOpacityMode,
-  ) => _unimplemented('setOcclusionOpacityMode');
+  ) => _unsupported('setOcclusionOpacityMode');
 
   @override
   Future<OcclusionOpacityMode?> getOcclusionOpacityMode() =>
-      _unimplemented('getOcclusionOpacityMode');
+      _unsupported('getOcclusionOpacityMode');
 
   @override
   Future<void> setSymbolZOffset(double symbolZOffset) =>
-      _unimplemented('setSymbolZOffset');
+      _unsupported('setSymbolZOffset');
 
   @override
-  Future<double?> getSymbolZOffset() => _unimplemented('getSymbolZOffset');
+  Future<double?> getSymbolZOffset() => _unsupported('getSymbolZOffset');
 
   @override
-  Future<void> setTextColor(int textColor) => _unimplemented('setTextColor');
+  Future<void> setTextColor(int textColor) => _unsupported('setTextColor');
 
   @override
-  Future<int?> getTextColor() => _unimplemented('getTextColor');
+  Future<int?> getTextColor() => _unsupported('getTextColor');
 
   @override
   Future<void> setTextEmissiveStrength(double textEmissiveStrength) =>
-      _unimplemented('setTextEmissiveStrength');
+      _unsupported('setTextEmissiveStrength');
 
   @override
   Future<double?> getTextEmissiveStrength() =>
-      _unimplemented('getTextEmissiveStrength');
+      _unsupported('getTextEmissiveStrength');
 
   @override
   Future<void> setTextHaloBlur(double textHaloBlur) =>
-      _unimplemented('setTextHaloBlur');
+      _unsupported('setTextHaloBlur');
 
   @override
-  Future<double?> getTextHaloBlur() => _unimplemented('getTextHaloBlur');
+  Future<double?> getTextHaloBlur() => _unsupported('getTextHaloBlur');
 
   @override
   Future<void> setTextHaloColor(int textHaloColor) =>
-      _unimplemented('setTextHaloColor');
+      _unsupported('setTextHaloColor');
 
   @override
-  Future<int?> getTextHaloColor() => _unimplemented('getTextHaloColor');
+  Future<int?> getTextHaloColor() => _unsupported('getTextHaloColor');
 
   @override
   Future<void> setTextHaloWidth(double textHaloWidth) =>
-      _unimplemented('setTextHaloWidth');
+      _unsupported('setTextHaloWidth');
 
   @override
-  Future<double?> getTextHaloWidth() => _unimplemented('getTextHaloWidth');
+  Future<double?> getTextHaloWidth() => _unsupported('getTextHaloWidth');
 
   @override
   Future<void> setTextOcclusionOpacity(double textOcclusionOpacity) =>
-      _unimplemented('setTextOcclusionOpacity');
+      _unsupported('setTextOcclusionOpacity');
 
   @override
   Future<double?> getTextOcclusionOpacity() =>
-      _unimplemented('getTextOcclusionOpacity');
+      _unsupported('getTextOcclusionOpacity');
 
   @override
   Future<void> setTextOpacity(double textOpacity) =>
-      _unimplemented('setTextOpacity');
+      _unsupported('setTextOpacity');
 
   @override
-  Future<double?> getTextOpacity() => _unimplemented('getTextOpacity');
+  Future<double?> getTextOpacity() => _unsupported('getTextOpacity');
 
   @override
   Future<void> setTextTranslate(List<double?> textTranslate) =>
-      _unimplemented('setTextTranslate');
+      _unsupported('setTextTranslate');
 
   @override
-  Future<List<double?>?> getTextTranslate() =>
-      _unimplemented('getTextTranslate');
+  Future<List<double?>?> getTextTranslate() => _unsupported('getTextTranslate');
 
   @override
   Future<void> setTextTranslateAnchor(
     TextTranslateAnchor textTranslateAnchor,
-  ) => _unimplemented('setTextTranslateAnchor');
+  ) => _unsupported('setTextTranslateAnchor');
 
   @override
   Future<TextTranslateAnchor?> getTextTranslateAnchor() =>
-      _unimplemented('getTextTranslateAnchor');
+      _unsupported('getTextTranslateAnchor');
 
   @override
   Future<void> setIconColorUseTheme(ColorUseTheme iconColorUseTheme) =>
-      _unimplemented('setIconColorUseTheme');
+      _unsupported('setIconColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getIconColorUseTheme() =>
-      _unimplemented('getIconColorUseTheme');
+      _unsupported('getIconColorUseTheme');
 
   @override
   Future<void> setIconHaloColorUseTheme(ColorUseTheme iconHaloColorUseTheme) =>
-      _unimplemented('setIconHaloColorUseTheme');
+      _unsupported('setIconHaloColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getIconHaloColorUseTheme() =>
-      _unimplemented('getIconHaloColorUseTheme');
+      _unsupported('getIconHaloColorUseTheme');
 
   @override
   Future<void> setTextColorUseTheme(ColorUseTheme textColorUseTheme) =>
-      _unimplemented('setTextColorUseTheme');
+      _unsupported('setTextColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getTextColorUseTheme() =>
-      _unimplemented('getTextColorUseTheme');
+      _unsupported('getTextColorUseTheme');
 
   @override
   Future<void> setTextHaloColorUseTheme(ColorUseTheme textHaloColorUseTheme) =>
-      _unimplemented('setTextHaloColorUseTheme');
+      _unsupported('setTextHaloColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getTextHaloColorUseTheme() =>
-      _unimplemented('getTextHaloColorUseTheme');
+      _unsupported('getTextHaloColorUseTheme');
 }
-
 // End of generated file.

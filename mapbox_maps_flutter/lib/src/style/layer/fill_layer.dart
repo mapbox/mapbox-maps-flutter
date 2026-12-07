@@ -75,6 +75,10 @@ final class FillLayer extends Layer {
   /// Default value: "true".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   bool? fillConstructBridgeGuardRail;
 
@@ -82,6 +86,10 @@ final class FillLayer extends Layer {
   /// Default value: "true".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? fillConstructBridgeGuardRailExpression;
 
@@ -89,6 +97,10 @@ final class FillLayer extends Layer {
   /// Default value: "none".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   FillElevationReference? fillElevationReference;
 
@@ -96,6 +108,10 @@ final class FillLayer extends Layer {
   /// Default value: "none".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? fillElevationReferenceExpression;
 
@@ -117,6 +133,10 @@ final class FillLayer extends Layer {
   /// Default value: "rgba(241, 236, 225, 255)".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   int? fillBridgeGuardRailColor;
 
@@ -124,18 +144,30 @@ final class FillLayer extends Layer {
   /// Default value: "rgba(241, 236, 225, 255)".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? fillBridgeGuardRailColorExpression;
 
   /// Sets if the color theme of the style changes `fillBridgeGuardRailColor`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   ColorUseTheme? fillBridgeGuardRailColorUseTheme;
 
   /// Sets if the color theme of the style changes `fillBridgeGuardRailColor`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? fillBridgeGuardRailColorUseThemeExpression;
 
@@ -219,6 +251,10 @@ final class FillLayer extends Layer {
   /// Default value: "rgba(241, 236, 225, 255)".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   int? fillTunnelStructureColor;
 
@@ -226,18 +262,30 @@ final class FillLayer extends Layer {
   /// Default value: "rgba(241, 236, 225, 255)".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? fillTunnelStructureColorExpression;
 
   /// Sets if the color theme of the style changes `fillTunnelStructureColor`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   ColorUseTheme? fillTunnelStructureColorUseTheme;
 
   /// Sets if the color theme of the style changes `fillTunnelStructureColor`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? fillTunnelStructureColorUseThemeExpression;
 

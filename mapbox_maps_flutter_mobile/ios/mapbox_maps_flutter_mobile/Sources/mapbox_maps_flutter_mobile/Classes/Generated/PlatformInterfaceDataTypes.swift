@@ -1970,14 +1970,20 @@ struct GesturesSettings {
   var zoomAnimationAmount: Double? = nil
   /// Whether pan is enabled for the pinch gesture.
   var pinchPanEnabled: Bool? = nil
-  /// Whether the scroll-zoom gesture (mouse wheel and trackpad pinch-to-zoom) is enabled. Web only; has no effect on Android or iOS.
+  /// Whether the scroll-zoom gesture (mouse wheel and trackpad pinch-to-zoom) is enabled.
+  ///
+  /// Supported platforms: Web.
   var scrollZoomEnabled: Bool? = nil
-  /// Whether the box-zoom gesture (Shift + drag) is enabled. Web only; has no effect on Android or iOS.
+  /// Whether the box-zoom gesture (Shift + drag) is enabled.
+  ///
+  /// Supported platforms: Web.
   var boxZoomEnabled: Bool? = nil
-  /// Whether Ctrl + drag combines rotate and pitch into one motion. Web only; has no effect on Android or iOS.
+  /// Whether Ctrl + drag combines rotate and pitch into one motion.
   ///
   /// Independent of [pitchEnabled], which does not cover ctrl+drag pitch
   /// on web. Disabling [rotateEnabled] no longer disables this too.
+  ///
+  /// Supported platforms: Web.
   var pitchWithRotateEnabled: Bool? = nil
 
 
@@ -2340,20 +2346,17 @@ struct ScaleBarSettings {
   /// Defines height of the scale bar.
   /// Default value: 2.
   ///
-  /// Has no effect on web: Mapbox GL JS has no equivalent option, so the
-  /// value is stored and returned by `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var height: Double? = nil
   /// Defines margin of the text bar of the scale bar.
   /// Default value: 8.
   ///
-  /// Has no effect on web: Mapbox GL JS has no equivalent option, so the
-  /// value is stored and returned by `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var textBarMargin: Double? = nil
   /// Defines text border width of the scale bar.
   /// Default value: 2.
   ///
-  /// Has no effect on web: Mapbox GL JS has no equivalent option, so the
-  /// value is stored and returned by `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var textBorderWidth: Double? = nil
   /// Defines text size of the scale bar.
   /// Default value: 8.
@@ -2369,14 +2372,12 @@ struct ScaleBarSettings {
   /// Configures minimum refresh interval, in millisecond, default is 15.
   /// Default value: 15.
   ///
-  /// Has no effect on web: Mapbox GL JS has no equivalent option, so the
-  /// value is stored and returned by `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var refreshInterval: Int64? = nil
   /// Configures whether to show the text border or not, default is true.
   /// Default value: true.
   ///
-  /// Has no effect on web: Mapbox GL JS has no equivalent option, so the
-  /// value is stored and returned by `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var showTextBorder: Bool? = nil
   /// configures ratio of scale bar max width compared with MapView width, default is 0.5.
   /// Default value: 0.5.
@@ -2384,8 +2385,7 @@ struct ScaleBarSettings {
   /// If set to True scale bar will be triggering onDraw depending on [ScaleBarSettings.refreshInterval] even if actual data did not change. If set to False scale bar will redraw only on demand. Defaults to False and should not be changed explicitly in most cases. Could be set to True to produce correct GPU frame metrics when running gfxinfo command.
   /// Default value: false.
   ///
-  /// Has no effect on web: Mapbox GL JS has no equivalent option, so the
-  /// value is stored and returned by `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var useContinuousRendering: Bool? = nil
 
 
@@ -2498,9 +2498,7 @@ struct CompassSettings {
   /// The clockwise rotation value in degrees of the compass.
   /// Default value: 0.
   ///
-  /// Has no effect on web: Mapbox GL JS rewrites the needle's rotation on
-  /// every camera change, so the value is stored and returned by
-  /// `getSettings` but is not applied.
+  /// Supported platforms: Android, iOS.
   var rotation: Double? = nil
   /// Whether the compass is displayed.
   /// Default value: true.
@@ -2582,9 +2580,7 @@ struct AttributionSettings {
   ///
   /// Default value: 0xFF1E8CAB.
   ///
-  /// Has no effect on web: Mapbox GL JS draws the icon as a background
-  /// image, which CSS cannot recolor. The value is stored and returned by
-  /// `getSettings`, but not applied.
+  /// Supported platforms: Android, iOS.
   var iconColor: Int64? = nil
   /// The position of the attribution icon on the map.
   ///
@@ -2614,8 +2610,7 @@ struct AttributionSettings {
   ///
   /// Default value: true.
   ///
-  /// Has no effect on iOS: the value is stored but `getSettings` returns
-  /// null for it.
+  /// Supported platforms: Android, Web.
   var clickable: Bool? = nil
 
 

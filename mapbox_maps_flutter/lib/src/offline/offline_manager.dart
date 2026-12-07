@@ -1,17 +1,21 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
 /// The [OfflineManager] provides a configuration interface and entrypoint for offline map functionality.
-///
-/// {@template supported_platforms_mobile}
-/// **Supported platforms:** Android and iOS.
-/// {@endtemplate}
 ///
 /// By default, users may download up to 750 tile packs for offline
 /// use across all regions. If the limit is hit, any loadRegion call
 /// will fail until excess regions are deleted. This limit is subject
 /// to change. Please contact Mapbox if you require a higher limit.
 /// Additional charges may apply.
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support offline use.')
 class OfflineManager {
   final OfflineManagerPlatformInterface _impl;
 
@@ -19,6 +23,12 @@ class OfflineManager {
   OfflineManager(this._impl);
 
   /// Creates a new instance of [OfflineManager].
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support offline use.')
   static Future<OfflineManager> create() async {
     final impl = await MapboxMapsFlutterPlatform.instance
         .createOfflineManager();

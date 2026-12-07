@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show immutable, listEquals;
 
 import 'events.dart';
+import 'platform_support.dart';
 import '../pigeons/platform_interface_data_types.dart';
 
 /// Geometry for querying rendered features.
@@ -158,7 +159,13 @@ extension type const InteractionType._(_SupportedInteractionType _kind) {
   /// A single tap (mobile) or click (GL-JS).
   static const tap = InteractionType._(_SupportedInteractionType.tap);
 
-  /// A long press. Not available on web.
+  /// A long press.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support long tap interactions.')
   static const longTap = InteractionType._(_SupportedInteractionType.longTap);
 }
 

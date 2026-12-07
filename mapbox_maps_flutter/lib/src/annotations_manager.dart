@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
@@ -14,6 +16,12 @@ class AnnotationManager {
   AnnotationManager(this._impl);
 
   /// Creates a [PointAnnotationManager] for point annotations.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Add layers and sources directly instead.')
   Future<PointAnnotationManager> createPointAnnotationManager({
     String? id,
     String? below,
@@ -23,6 +31,12 @@ class AnnotationManager {
   }
 
   /// Creates a [CircleAnnotationManager] for circle annotations.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Add layers and sources directly instead.')
   Future<CircleAnnotationManager> createCircleAnnotationManager({
     String? id,
     String? below,
@@ -35,6 +49,12 @@ class AnnotationManager {
   }
 
   /// Creates a [PolylineAnnotationManager] for polyline annotations.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Add layers and sources directly instead.')
   Future<PolylineAnnotationManager> createPolylineAnnotationManager({
     String? id,
     String? below,
@@ -47,6 +67,12 @@ class AnnotationManager {
   }
 
   /// Creates a [PolygonAnnotationManager] for polygon (fill) annotations.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Add layers and sources directly instead.')
   Future<PolygonAnnotationManager> createPolygonAnnotationManager({
     String? id,
     String? below,
@@ -59,10 +85,22 @@ class AnnotationManager {
   }
 
   /// Removes an annotation manager and all annotations created by it.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Add layers and sources directly instead.')
   Future<void> removeAnnotationManager(BaseAnnotationManager manager) =>
       _impl.removeAnnotationManager(manager._impl);
 
   /// Removes the annotation manager with the given [id].
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Add layers and sources directly instead.')
   Future<void> removeAnnotationManagerById(String id) =>
       _impl.removeAnnotationManagerById(id);
 }

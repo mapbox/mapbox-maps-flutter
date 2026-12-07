@@ -1,5 +1,8 @@
 ### main
 
+* Add the experimental `SupportedOn` annotation and the `MapboxPlatform` enum. Each public API that only some platforms support now carries `@SupportedOn`, and its doc ends with a "Supported platforms" line, so you can see where an API works.
+* [Web] APIs that web does not support now throw `UnsupportedError` instead of `UnimplementedError`. `setSnapshotLegacyMode` has no effect on web.
+
 ### 3.0.6
 
 ### 3.0.5

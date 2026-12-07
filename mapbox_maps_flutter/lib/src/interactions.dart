@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface.dart';
 
 /// A single tap interaction on a featureset or on the map.
@@ -48,8 +50,20 @@ final class TapInteraction<T extends FeaturesetDescriptor>
 ///   // Handle long-pressed building
 /// }));
 /// ```
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support long tap interactions.')
 final class LongTapInteraction<T extends FeaturesetDescriptor>
     extends TypedInteraction<TypedFeaturesetFeature<T>> {
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support long tap interactions.')
   LongTapInteraction(
     T featuresetDescriptor,
     OnInteractionFeatureContext<TypedFeaturesetFeature<T>>
@@ -67,6 +81,12 @@ final class LongTapInteraction<T extends FeaturesetDescriptor>
          },
        );
 
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support long tap interactions.')
   LongTapInteraction.onMap(
     OnInteractionContext actionContext, {
     super.stopPropagation = true,

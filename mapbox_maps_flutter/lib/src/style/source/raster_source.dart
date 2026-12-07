@@ -1,5 +1,5 @@
 // This file is generated.
-// ignore_for_file: unused_import
+// ignore_for_file: unused_import, experimental_member_use
 import 'dart:convert';
 
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface.dart';
@@ -152,6 +152,12 @@ final class RasterSource extends Source {
 
   /// A setting to determine whether a source's tiles are cached locally.
   /// Default value: false.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not cache tiles locally.')
   Future<bool?> get volatile async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -164,6 +170,12 @@ final class RasterSource extends Source {
 
   /// When loading a map, if PrefetchZoomDelta is set to any number greater than 0, the map will first request a tile at zoom level lower than zoom - delta, but so that the zoom level is multiple of delta, in an attempt to display a full map at lower resolution as quick as possible. It will get clamped at the tile source minimum zoom.
   /// Default value: 4.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<double?> get prefetchZoomDelta async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -178,6 +190,12 @@ final class RasterSource extends Source {
   TileCacheBudget? _tileCacheBudget;
 
   /// This property defines a source-specific resource budget, either in tile units or in megabytes. Whenever the tile cache goes over the defined limit, the least recently used tile will be evicted from the in-memory cache. Note that the current implementation does not take into account resources allocated by the visible tiles.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<TileCacheBudget?> get tileCacheBudget async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -193,6 +211,12 @@ final class RasterSource extends Source {
 
   /// Minimum tile update interval in seconds, which is used to throttle the tile update network requests. If the given source supports loading tiles from a server, sets the minimum tile update interval. Update network requests that are more frequent than the minimum tile update interval are suppressed.
   /// Default value: 0.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<double?> get minimumTileUpdateInterval async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -207,6 +231,12 @@ final class RasterSource extends Source {
   double? _maxOverscaleFactorForParentTiles;
 
   /// When a set of tiles for a current zoom level is being rendered and some of the ideal tiles that cover the screen are not yet loaded, parent tile could be used instead. This might introduce unwanted rendering side-effects, especially for raster tiles that are overscaled multiple times. This property sets the maximum limit for how much a parent tile can be overscaled.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<double?> get maxOverscaleFactorForParentTiles async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -222,6 +252,12 @@ final class RasterSource extends Source {
 
   /// For the tiled sources, this property sets the tile requests delay. The given delay comes in action only during an ongoing animation or gestures. It helps to avoid loading, parsing and rendering of the transient tiles and thus to improve the rendering performance, especially on low-end devices.
   /// Default value: 0.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<double?> get tileRequestsDelay async {
     final localStyle = style;
     if (localStyle == null) return null;
@@ -237,6 +273,12 @@ final class RasterSource extends Source {
 
   /// For the tiled sources, this property sets the tile network requests delay. The given delay comes in action only during an ongoing animation or gestures. It helps to avoid loading the transient tiles from the network and thus to avoid redundant network requests. Note that tile-network-requests-delay value is superseded with tile-requests-delay property value, if both are provided.
   /// Default value: 0.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no such tile loading setting.')
   Future<double?> get tileNetworkRequestsDelay async {
     final localStyle = style;
     if (localStyle == null) return null;

@@ -2,7 +2,7 @@
 // ignore_for_file: experimental_member_use
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
-/// Web stub. Methods that mutate the map throw [UnimplementedError];
+/// Web stub. Methods that mutate the map throw [UnsupportedError];
 /// the interaction streams are empty broadcast streams so listener
 /// registration succeeds with a Cancelable that never fires.
 class UnsupportedPolygonAnnotationManagerWeb
@@ -12,8 +12,9 @@ class UnsupportedPolygonAnnotationManagerWeb
   @override
   final String id;
 
-  Never _unimplemented(String method) => throw UnimplementedError(
-    'PolygonAnnotationManager.\$method is not yet implemented on web.',
+  Never _unsupported(String method) => throw UnsupportedError(
+    'PolygonAnnotationManager.$method is not supported on web. '
+    'Add layers and sources directly instead.',
   );
 
   @override
@@ -30,171 +31,169 @@ class UnsupportedPolygonAnnotationManagerWeb
 
   @override
   Future<List<PolygonAnnotation>> getAnnotations() =>
-      _unimplemented('getAnnotations');
+      _unsupported('getAnnotations');
 
   @override
   Future<PolygonAnnotation> create(PolygonAnnotationOptions annotation) =>
-      _unimplemented('create');
+      _unsupported('create');
 
   @override
   Future<List<PolygonAnnotation?>> createMulti(
     List<PolygonAnnotationOptions> annotations,
-  ) => _unimplemented('createMulti');
+  ) => _unsupported('createMulti');
 
   @override
-  Future<void> update(PolygonAnnotation annotation) => _unimplemented('update');
+  Future<void> update(PolygonAnnotation annotation) => _unsupported('update');
 
   @override
-  Future<void> delete(PolygonAnnotation annotation) => _unimplemented('delete');
+  Future<void> delete(PolygonAnnotation annotation) => _unsupported('delete');
 
   @override
-  Future<void> deleteAll() => _unimplemented('deleteAll');
+  Future<void> deleteAll() => _unsupported('deleteAll');
 
   @override
   Future<void> deleteMulti(List<PolygonAnnotation> annotations) =>
-      _unimplemented('deleteMulti');
+      _unsupported('deleteMulti');
 
   @override
   Future<void> setFillConstructBridgeGuardRail(
     bool fillConstructBridgeGuardRail,
-  ) => _unimplemented('setFillConstructBridgeGuardRail');
+  ) => _unsupported('setFillConstructBridgeGuardRail');
 
   @override
   Future<bool?> getFillConstructBridgeGuardRail() =>
-      _unimplemented('getFillConstructBridgeGuardRail');
+      _unsupported('getFillConstructBridgeGuardRail');
 
   @override
   Future<void> setFillElevationReference(
     FillElevationReference fillElevationReference,
-  ) => _unimplemented('setFillElevationReference');
+  ) => _unsupported('setFillElevationReference');
 
   @override
   Future<FillElevationReference?> getFillElevationReference() =>
-      _unimplemented('getFillElevationReference');
+      _unsupported('getFillElevationReference');
 
   @override
   Future<void> setFillSortKey(double fillSortKey) =>
-      _unimplemented('setFillSortKey');
+      _unsupported('setFillSortKey');
 
   @override
-  Future<double?> getFillSortKey() => _unimplemented('getFillSortKey');
+  Future<double?> getFillSortKey() => _unsupported('getFillSortKey');
 
   @override
   Future<void> setFillAntialias(bool fillAntialias) =>
-      _unimplemented('setFillAntialias');
+      _unsupported('setFillAntialias');
 
   @override
-  Future<bool?> getFillAntialias() => _unimplemented('getFillAntialias');
+  Future<bool?> getFillAntialias() => _unsupported('getFillAntialias');
 
   @override
   Future<void> setFillBridgeGuardRailColor(int fillBridgeGuardRailColor) =>
-      _unimplemented('setFillBridgeGuardRailColor');
+      _unsupported('setFillBridgeGuardRailColor');
 
   @override
   Future<int?> getFillBridgeGuardRailColor() =>
-      _unimplemented('getFillBridgeGuardRailColor');
+      _unsupported('getFillBridgeGuardRailColor');
 
   @override
-  Future<void> setFillColor(int fillColor) => _unimplemented('setFillColor');
+  Future<void> setFillColor(int fillColor) => _unsupported('setFillColor');
 
   @override
-  Future<int?> getFillColor() => _unimplemented('getFillColor');
+  Future<int?> getFillColor() => _unsupported('getFillColor');
 
   @override
   Future<void> setFillEmissiveStrength(double fillEmissiveStrength) =>
-      _unimplemented('setFillEmissiveStrength');
+      _unsupported('setFillEmissiveStrength');
 
   @override
   Future<double?> getFillEmissiveStrength() =>
-      _unimplemented('getFillEmissiveStrength');
+      _unsupported('getFillEmissiveStrength');
 
   @override
   Future<void> setFillOpacity(double fillOpacity) =>
-      _unimplemented('setFillOpacity');
+      _unsupported('setFillOpacity');
 
   @override
-  Future<double?> getFillOpacity() => _unimplemented('getFillOpacity');
+  Future<double?> getFillOpacity() => _unsupported('getFillOpacity');
 
   @override
   Future<void> setFillOutlineColor(int fillOutlineColor) =>
-      _unimplemented('setFillOutlineColor');
+      _unsupported('setFillOutlineColor');
 
   @override
-  Future<int?> getFillOutlineColor() => _unimplemented('getFillOutlineColor');
+  Future<int?> getFillOutlineColor() => _unsupported('getFillOutlineColor');
 
   @override
   Future<void> setFillPattern(String fillPattern) =>
-      _unimplemented('setFillPattern');
+      _unsupported('setFillPattern');
 
   @override
-  Future<String?> getFillPattern() => _unimplemented('getFillPattern');
+  Future<String?> getFillPattern() => _unsupported('getFillPattern');
 
   @override
   Future<void> setFillTranslate(List<double?> fillTranslate) =>
-      _unimplemented('setFillTranslate');
+      _unsupported('setFillTranslate');
 
   @override
-  Future<List<double?>?> getFillTranslate() =>
-      _unimplemented('getFillTranslate');
+  Future<List<double?>?> getFillTranslate() => _unsupported('getFillTranslate');
 
   @override
   Future<void> setFillTranslateAnchor(
     FillTranslateAnchor fillTranslateAnchor,
-  ) => _unimplemented('setFillTranslateAnchor');
+  ) => _unsupported('setFillTranslateAnchor');
 
   @override
   Future<FillTranslateAnchor?> getFillTranslateAnchor() =>
-      _unimplemented('getFillTranslateAnchor');
+      _unsupported('getFillTranslateAnchor');
 
   @override
   Future<void> setFillTunnelStructureColor(int fillTunnelStructureColor) =>
-      _unimplemented('setFillTunnelStructureColor');
+      _unsupported('setFillTunnelStructureColor');
 
   @override
   Future<int?> getFillTunnelStructureColor() =>
-      _unimplemented('getFillTunnelStructureColor');
+      _unsupported('getFillTunnelStructureColor');
 
   @override
   Future<void> setFillZOffset(double fillZOffset) =>
-      _unimplemented('setFillZOffset');
+      _unsupported('setFillZOffset');
 
   @override
-  Future<double?> getFillZOffset() => _unimplemented('getFillZOffset');
+  Future<double?> getFillZOffset() => _unsupported('getFillZOffset');
 
   @override
   Future<void> setFillBridgeGuardRailColorUseTheme(
     ColorUseTheme fillBridgeGuardRailColorUseTheme,
-  ) => _unimplemented('setFillBridgeGuardRailColorUseTheme');
+  ) => _unsupported('setFillBridgeGuardRailColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getFillBridgeGuardRailColorUseTheme() =>
-      _unimplemented('getFillBridgeGuardRailColorUseTheme');
+      _unsupported('getFillBridgeGuardRailColorUseTheme');
 
   @override
   Future<void> setFillColorUseTheme(ColorUseTheme fillColorUseTheme) =>
-      _unimplemented('setFillColorUseTheme');
+      _unsupported('setFillColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getFillColorUseTheme() =>
-      _unimplemented('getFillColorUseTheme');
+      _unsupported('getFillColorUseTheme');
 
   @override
   Future<void> setFillOutlineColorUseTheme(
     ColorUseTheme fillOutlineColorUseTheme,
-  ) => _unimplemented('setFillOutlineColorUseTheme');
+  ) => _unsupported('setFillOutlineColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getFillOutlineColorUseTheme() =>
-      _unimplemented('getFillOutlineColorUseTheme');
+      _unsupported('getFillOutlineColorUseTheme');
 
   @override
   Future<void> setFillTunnelStructureColorUseTheme(
     ColorUseTheme fillTunnelStructureColorUseTheme,
-  ) => _unimplemented('setFillTunnelStructureColorUseTheme');
+  ) => _unsupported('setFillTunnelStructureColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getFillTunnelStructureColorUseTheme() =>
-      _unimplemented('getFillTunnelStructureColorUseTheme');
+      _unsupported('getFillTunnelStructureColorUseTheme');
 }
-
 // End of generated file.

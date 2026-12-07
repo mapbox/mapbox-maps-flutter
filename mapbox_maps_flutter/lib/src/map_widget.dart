@@ -117,8 +117,7 @@ class MapWidget extends StatelessWidget {
   /// only; ignored on web.
   final MapOptions? mapOptions;
 
-  /// Whether to use a `TextureView` as the Android render surface. Has no
-  /// effect on iOS or web.
+  /// Whether to use a `TextureView` as the Android render surface.
   ///
   /// When unset, a `SurfaceView` is used on Android 14+ and a `TextureView` on
   /// older versions, where a `SurfaceView` can draw over Flutter UI after the
@@ -128,31 +127,51 @@ class MapWidget extends StatelessWidget {
   /// modes that cannot display a `SurfaceView`
   /// ([AndroidPlatformViewHostingMode.VD] and
   /// [AndroidPlatformViewHostingMode.TLHC_VD]), which both need a `TextureView`.
+  ///
+  /// Supported platforms: Android.
+  @SupportedOn({
+    MapboxPlatform.android,
+  }, reason: 'Only Android has a TextureView.')
   final bool? textureView;
 
-  /// How the underlying Android `MapView` is hosted by Flutter. Has no
-  /// effect on iOS or web.
+  /// How the underlying Android `MapView` is hosted by Flutter.
   ///
   /// With [AndroidPlatformViewHostingMode.HC] (the default), the map starts,
   /// and loads its style, only when it is first shown on screen. A map that
   /// is built but not shown, such as one in an inactive tab, does not load
   /// its style until it is shown. Use [AndroidPlatformViewHostingMode.VD]
   /// with [textureView] `true` to load it right away.
+  ///
+  /// Supported platforms: Android.
   @experimental
+  @SupportedOn({
+    MapboxPlatform.android,
+  }, reason: 'Only Android uses this hosting mode.')
   final AndroidPlatformViewHostingMode androidHostingMode;
 
   /// Gesture recognizers that should compete with the map for pointer
   /// events. Used to integrate the map inside scrollables.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not use platform view gestures.')
   final Set<Factory<OneSequenceGestureRecognizer>>? gestureRecognizers;
 
-  /// Whether the map is rendered as opaque. Only has an effect on iOS —
-  /// on Android, a transparent background additionally requires
-  /// [MapWidget.textureView] to be `true`. Ignored on web: GL JS always renders to
-  /// an alpha-capable canvas, so a transparent background there works out
-  /// of the box and is not configurable.
+  /// Whether the map is rendered as opaque.
+  ///
+  /// On Android, a transparent background also needs [textureView] to be
+  /// `true`.
   ///
   /// Defaults to `true`. Set to `false` (together with a transparent style)
   /// to render a transparent map background.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web always renders with transparency.')
   final bool? isOpaque;
 
   const MapWidget({

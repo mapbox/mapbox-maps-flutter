@@ -1150,18 +1150,25 @@ final class StyleController implements StylePlatformInterface, Disposable {
   Future<void> invalidateStyleCustomGeometrySourceTile(
     String sourceId,
     CanonicalTileID tileId,
-  ) => throw _ni('invalidateStyleCustomGeometrySourceTile');
+  ) => throw UnsupportedError(
+    'Style.invalidateStyleCustomGeometrySourceTile is not supported on web.',
+  );
   @override
   Future<void> invalidateStyleCustomGeometrySourceRegion(
     String sourceId,
     CoordinateBounds bounds,
-  ) => throw _ni('invalidateStyleCustomGeometrySourceRegion');
+  ) => throw UnsupportedError(
+    'Style.invalidateStyleCustomGeometrySourceRegion is not supported on web.',
+  );
 
   // ===== Misc =====
 
   @override
   Future<void> localizeLabels(String locale, List<String>? layerIds) =>
-      throw _ni('localizeLabels');
+      throw UnsupportedError(
+        'Style.localizeLabels is not supported on web. '
+        'Use MapboxMapsOptions.setLanguage instead.',
+      );
 
   @override
   Future<List<FeaturesetDescriptor>> getFeaturesets() async => [

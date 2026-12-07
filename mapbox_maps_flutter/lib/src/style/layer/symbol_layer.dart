@@ -669,12 +669,20 @@ final class SymbolLayer extends Layer {
   /// Default value: "anchor".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   OcclusionOpacityMode? occlusionOpacityMode;
 
   /// Specify how opacity in case of being occluded should be applied
   /// Default value: "anchor".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   List<Object>? occlusionOpacityModeExpression;
 
   /// Specifies an uniform elevation from the ground.

@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 import 'package:meta/meta.dart';
@@ -9,6 +11,12 @@ import 'style_manager.dart';
 ///
 /// Style APIs are available directly on this class, which extends
 /// [StyleManager] (e.g. `snapshotter.setStyleURI(...)`).
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support the snapshotter.')
 base class Snapshotter extends StyleManager {
   final SnapshotterPlatformInterface _impl;
 
@@ -18,6 +26,12 @@ base class Snapshotter extends StyleManager {
   /// Creates a new [Snapshotter] configured with the given [options].
   ///
   /// Set the style via [setStyleURI] / [setStyleJSON] before calling [start].
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support the snapshotter.')
   static Future<Snapshotter> create({
     required MapSnapshotOptions options,
     OnStyleLoadedListener? onStyleLoadedListener,

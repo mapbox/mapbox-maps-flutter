@@ -55,11 +55,19 @@ final class Snow {
   /// Sets if the color theme of the style changes `color`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no use-theme properties for this effect.')
   ColorUseTheme? colorUseTheme;
 
   /// Sets if the color theme of the style changes `color`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no use-theme properties for this effect.')
   List<Object>? colorUseThemeExpression;
 
   /// Snow particles density. Controls the overall particles number.
@@ -121,11 +129,19 @@ final class Snow {
   /// Sets if the color theme of the style changes `vignetteColor`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no use-theme properties for this effect.')
   ColorUseTheme? vignetteColorUseTheme;
 
   /// Sets if the color theme of the style changes `vignetteColor`. If you do not set this property, the color theme changes the color.
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no use-theme properties for this effect.')
   List<Object>? vignetteColorUseThemeExpression;
 
   /// The style specification names of all Snow properties.

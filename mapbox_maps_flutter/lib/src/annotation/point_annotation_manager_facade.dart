@@ -1,4 +1,5 @@
 // This file is generated.
+// ignore_for_file: experimental_member_use
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 import 'package:meta/meta.dart';
 
@@ -6,8 +7,11 @@ import '../annotations_manager.dart' show BaseAnnotationManager;
 
 /// Manages point annotations.
 ///
-/// Not supported on web: every method throws [UnimplementedError]. Add layers
-/// and sources directly instead.
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Add layers and sources directly instead.')
 final class PointAnnotationManager
     extends BaseAnnotationManager<PointAnnotationManagerPlatformInterface> {
   @internal
@@ -613,5 +617,4 @@ final class PointAnnotationManager
   Future<ColorUseTheme?> getTextHaloColorUseTheme() =>
       impl.getTextHaloColorUseTheme();
 }
-
 // End of generated file.

@@ -2,7 +2,7 @@
 // ignore_for_file: experimental_member_use
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
-/// Web stub. Methods that mutate the map throw [UnimplementedError];
+/// Web stub. Methods that mutate the map throw [UnsupportedError];
 /// the interaction streams are empty broadcast streams so listener
 /// registration succeeds with a Cancelable that never fires.
 class UnsupportedPolylineAnnotationManagerWeb
@@ -12,8 +12,9 @@ class UnsupportedPolylineAnnotationManagerWeb
   @override
   final String id;
 
-  Never _unimplemented(String method) => throw UnimplementedError(
-    'PolylineAnnotationManager.\$method is not yet implemented on web.',
+  Never _unsupported(String method) => throw UnsupportedError(
+    'PolylineAnnotationManager.$method is not supported on web. '
+    'Add layers and sources directly instead.',
   );
 
   @override
@@ -30,276 +31,270 @@ class UnsupportedPolylineAnnotationManagerWeb
 
   @override
   Future<List<PolylineAnnotation>> getAnnotations() =>
-      _unimplemented('getAnnotations');
+      _unsupported('getAnnotations');
 
   @override
   Future<PolylineAnnotation> create(PolylineAnnotationOptions annotation) =>
-      _unimplemented('create');
+      _unsupported('create');
 
   @override
   Future<List<PolylineAnnotation?>> createMulti(
     List<PolylineAnnotationOptions> annotations,
-  ) => _unimplemented('createMulti');
+  ) => _unsupported('createMulti');
 
   @override
-  Future<void> update(PolylineAnnotation annotation) =>
-      _unimplemented('update');
+  Future<void> update(PolylineAnnotation annotation) => _unsupported('update');
 
   @override
-  Future<void> delete(PolylineAnnotation annotation) =>
-      _unimplemented('delete');
+  Future<void> delete(PolylineAnnotation annotation) => _unsupported('delete');
 
   @override
-  Future<void> deleteAll() => _unimplemented('deleteAll');
+  Future<void> deleteAll() => _unsupported('deleteAll');
 
   @override
   Future<void> deleteMulti(List<PolylineAnnotation> annotations) =>
-      _unimplemented('deleteMulti');
+      _unsupported('deleteMulti');
 
   @override
-  Future<void> setLineCap(LineCap lineCap) => _unimplemented('setLineCap');
+  Future<void> setLineCap(LineCap lineCap) => _unsupported('setLineCap');
 
   @override
-  Future<LineCap?> getLineCap() => _unimplemented('getLineCap');
+  Future<LineCap?> getLineCap() => _unsupported('getLineCap');
 
   @override
   Future<void> setLineCrossSlope(double lineCrossSlope) =>
-      _unimplemented('setLineCrossSlope');
+      _unsupported('setLineCrossSlope');
 
   @override
-  Future<double?> getLineCrossSlope() => _unimplemented('getLineCrossSlope');
+  Future<double?> getLineCrossSlope() => _unsupported('getLineCrossSlope');
 
   @override
   Future<void> setLineElevationGroundScale(double lineElevationGroundScale) =>
-      _unimplemented('setLineElevationGroundScale');
+      _unsupported('setLineElevationGroundScale');
 
   @override
   Future<double?> getLineElevationGroundScale() =>
-      _unimplemented('getLineElevationGroundScale');
+      _unsupported('getLineElevationGroundScale');
 
   @override
   Future<void> setLineElevationReference(
     LineElevationReference lineElevationReference,
-  ) => _unimplemented('setLineElevationReference');
+  ) => _unsupported('setLineElevationReference');
 
   @override
   Future<LineElevationReference?> getLineElevationReference() =>
-      _unimplemented('getLineElevationReference');
+      _unsupported('getLineElevationReference');
 
   @override
-  Future<void> setLineJoin(LineJoin lineJoin) => _unimplemented('setLineJoin');
+  Future<void> setLineJoin(LineJoin lineJoin) => _unsupported('setLineJoin');
 
   @override
-  Future<LineJoin?> getLineJoin() => _unimplemented('getLineJoin');
+  Future<LineJoin?> getLineJoin() => _unsupported('getLineJoin');
 
   @override
   Future<void> setLineMiterLimit(double lineMiterLimit) =>
-      _unimplemented('setLineMiterLimit');
+      _unsupported('setLineMiterLimit');
 
   @override
-  Future<double?> getLineMiterLimit() => _unimplemented('getLineMiterLimit');
+  Future<double?> getLineMiterLimit() => _unsupported('getLineMiterLimit');
 
   @override
   Future<void> setLineRoundLimit(double lineRoundLimit) =>
-      _unimplemented('setLineRoundLimit');
+      _unsupported('setLineRoundLimit');
 
   @override
-  Future<double?> getLineRoundLimit() => _unimplemented('getLineRoundLimit');
+  Future<double?> getLineRoundLimit() => _unsupported('getLineRoundLimit');
 
   @override
   Future<void> setLineSortKey(double lineSortKey) =>
-      _unimplemented('setLineSortKey');
+      _unsupported('setLineSortKey');
 
   @override
-  Future<double?> getLineSortKey() => _unimplemented('getLineSortKey');
+  Future<double?> getLineSortKey() => _unsupported('getLineSortKey');
 
   @override
   Future<void> setLineWidthUnit(LineWidthUnit lineWidthUnit) =>
-      _unimplemented('setLineWidthUnit');
+      _unsupported('setLineWidthUnit');
 
   @override
-  Future<LineWidthUnit?> getLineWidthUnit() =>
-      _unimplemented('getLineWidthUnit');
+  Future<LineWidthUnit?> getLineWidthUnit() => _unsupported('getLineWidthUnit');
 
   @override
   Future<void> setLineZOffset(double lineZOffset) =>
-      _unimplemented('setLineZOffset');
+      _unsupported('setLineZOffset');
 
   @override
-  Future<double?> getLineZOffset() => _unimplemented('getLineZOffset');
+  Future<double?> getLineZOffset() => _unsupported('getLineZOffset');
 
   @override
-  Future<void> setLineBlur(double lineBlur) => _unimplemented('setLineBlur');
+  Future<void> setLineBlur(double lineBlur) => _unsupported('setLineBlur');
 
   @override
-  Future<double?> getLineBlur() => _unimplemented('getLineBlur');
+  Future<double?> getLineBlur() => _unsupported('getLineBlur');
 
   @override
   Future<void> setLineBorderColor(int lineBorderColor) =>
-      _unimplemented('setLineBorderColor');
+      _unsupported('setLineBorderColor');
 
   @override
-  Future<int?> getLineBorderColor() => _unimplemented('getLineBorderColor');
+  Future<int?> getLineBorderColor() => _unsupported('getLineBorderColor');
 
   @override
   Future<void> setLineBorderWidth(double lineBorderWidth) =>
-      _unimplemented('setLineBorderWidth');
+      _unsupported('setLineBorderWidth');
 
   @override
-  Future<double?> getLineBorderWidth() => _unimplemented('getLineBorderWidth');
+  Future<double?> getLineBorderWidth() => _unsupported('getLineBorderWidth');
 
   @override
-  Future<void> setLineColor(int lineColor) => _unimplemented('setLineColor');
+  Future<void> setLineColor(int lineColor) => _unsupported('setLineColor');
 
   @override
-  Future<int?> getLineColor() => _unimplemented('getLineColor');
+  Future<int?> getLineColor() => _unsupported('getLineColor');
 
   @override
   Future<void> setLineCutoutFadeWidth(double lineCutoutFadeWidth) =>
-      _unimplemented('setLineCutoutFadeWidth');
+      _unsupported('setLineCutoutFadeWidth');
 
   @override
   Future<double?> getLineCutoutFadeWidth() =>
-      _unimplemented('getLineCutoutFadeWidth');
+      _unsupported('getLineCutoutFadeWidth');
 
   @override
   Future<void> setLineCutoutOpacity(double lineCutoutOpacity) =>
-      _unimplemented('setLineCutoutOpacity');
+      _unsupported('setLineCutoutOpacity');
 
   @override
   Future<double?> getLineCutoutOpacity() =>
-      _unimplemented('getLineCutoutOpacity');
+      _unsupported('getLineCutoutOpacity');
 
   @override
   Future<void> setLineDasharray(List<double?> lineDasharray) =>
-      _unimplemented('setLineDasharray');
+      _unsupported('setLineDasharray');
 
   @override
-  Future<List<double?>?> getLineDasharray() =>
-      _unimplemented('getLineDasharray');
+  Future<List<double?>?> getLineDasharray() => _unsupported('getLineDasharray');
 
   @override
   Future<void> setLineDepthOcclusionFactor(double lineDepthOcclusionFactor) =>
-      _unimplemented('setLineDepthOcclusionFactor');
+      _unsupported('setLineDepthOcclusionFactor');
 
   @override
   Future<double?> getLineDepthOcclusionFactor() =>
-      _unimplemented('getLineDepthOcclusionFactor');
+      _unsupported('getLineDepthOcclusionFactor');
 
   @override
   Future<void> setLineEmissiveStrength(double lineEmissiveStrength) =>
-      _unimplemented('setLineEmissiveStrength');
+      _unsupported('setLineEmissiveStrength');
 
   @override
   Future<double?> getLineEmissiveStrength() =>
-      _unimplemented('getLineEmissiveStrength');
+      _unsupported('getLineEmissiveStrength');
 
   @override
   Future<void> setLineGapWidth(double lineGapWidth) =>
-      _unimplemented('setLineGapWidth');
+      _unsupported('setLineGapWidth');
 
   @override
-  Future<double?> getLineGapWidth() => _unimplemented('getLineGapWidth');
+  Future<double?> getLineGapWidth() => _unsupported('getLineGapWidth');
 
   @override
   Future<void> setLineOcclusionOpacity(double lineOcclusionOpacity) =>
-      _unimplemented('setLineOcclusionOpacity');
+      _unsupported('setLineOcclusionOpacity');
 
   @override
   Future<double?> getLineOcclusionOpacity() =>
-      _unimplemented('getLineOcclusionOpacity');
+      _unsupported('getLineOcclusionOpacity');
 
   @override
   Future<void> setLineOffset(double lineOffset) =>
-      _unimplemented('setLineOffset');
+      _unsupported('setLineOffset');
 
   @override
-  Future<double?> getLineOffset() => _unimplemented('getLineOffset');
+  Future<double?> getLineOffset() => _unsupported('getLineOffset');
 
   @override
   Future<void> setLineOpacity(double lineOpacity) =>
-      _unimplemented('setLineOpacity');
+      _unsupported('setLineOpacity');
 
   @override
-  Future<double?> getLineOpacity() => _unimplemented('getLineOpacity');
+  Future<double?> getLineOpacity() => _unsupported('getLineOpacity');
 
   @override
   Future<void> setLinePattern(String linePattern) =>
-      _unimplemented('setLinePattern');
+      _unsupported('setLinePattern');
 
   @override
-  Future<String?> getLinePattern() => _unimplemented('getLinePattern');
+  Future<String?> getLinePattern() => _unsupported('getLinePattern');
 
   @override
   Future<void> setLineTranslate(List<double?> lineTranslate) =>
-      _unimplemented('setLineTranslate');
+      _unsupported('setLineTranslate');
 
   @override
-  Future<List<double?>?> getLineTranslate() =>
-      _unimplemented('getLineTranslate');
+  Future<List<double?>?> getLineTranslate() => _unsupported('getLineTranslate');
 
   @override
   Future<void> setLineTranslateAnchor(
     LineTranslateAnchor lineTranslateAnchor,
-  ) => _unimplemented('setLineTranslateAnchor');
+  ) => _unsupported('setLineTranslateAnchor');
 
   @override
   Future<LineTranslateAnchor?> getLineTranslateAnchor() =>
-      _unimplemented('getLineTranslateAnchor');
+      _unsupported('getLineTranslateAnchor');
 
   @override
   Future<void> setLineTrimColor(int lineTrimColor) =>
-      _unimplemented('setLineTrimColor');
+      _unsupported('setLineTrimColor');
 
   @override
-  Future<int?> getLineTrimColor() => _unimplemented('getLineTrimColor');
+  Future<int?> getLineTrimColor() => _unsupported('getLineTrimColor');
 
   @override
   Future<void> setLineTrimFadeRange(List<double?> lineTrimFadeRange) =>
-      _unimplemented('setLineTrimFadeRange');
+      _unsupported('setLineTrimFadeRange');
 
   @override
   Future<List<double?>?> getLineTrimFadeRange() =>
-      _unimplemented('getLineTrimFadeRange');
+      _unsupported('getLineTrimFadeRange');
 
   @override
   Future<void> setLineTrimOffset(List<double?> lineTrimOffset) =>
-      _unimplemented('setLineTrimOffset');
+      _unsupported('setLineTrimOffset');
 
   @override
   Future<List<double?>?> getLineTrimOffset() =>
-      _unimplemented('getLineTrimOffset');
+      _unsupported('getLineTrimOffset');
 
   @override
-  Future<void> setLineWidth(double lineWidth) => _unimplemented('setLineWidth');
+  Future<void> setLineWidth(double lineWidth) => _unsupported('setLineWidth');
 
   @override
-  Future<double?> getLineWidth() => _unimplemented('getLineWidth');
+  Future<double?> getLineWidth() => _unsupported('getLineWidth');
 
   @override
   Future<void> setLineBorderColorUseTheme(
     ColorUseTheme lineBorderColorUseTheme,
-  ) => _unimplemented('setLineBorderColorUseTheme');
+  ) => _unsupported('setLineBorderColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getLineBorderColorUseTheme() =>
-      _unimplemented('getLineBorderColorUseTheme');
+      _unsupported('getLineBorderColorUseTheme');
 
   @override
   Future<void> setLineColorUseTheme(ColorUseTheme lineColorUseTheme) =>
-      _unimplemented('setLineColorUseTheme');
+      _unsupported('setLineColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getLineColorUseTheme() =>
-      _unimplemented('getLineColorUseTheme');
+      _unsupported('getLineColorUseTheme');
 
   @override
   Future<void> setLineTrimColorUseTheme(ColorUseTheme lineTrimColorUseTheme) =>
-      _unimplemented('setLineTrimColorUseTheme');
+      _unsupported('setLineTrimColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getLineTrimColorUseTheme() =>
-      _unimplemented('getLineTrimColorUseTheme');
+      _unsupported('getLineTrimColorUseTheme');
 }
-
 // End of generated file.

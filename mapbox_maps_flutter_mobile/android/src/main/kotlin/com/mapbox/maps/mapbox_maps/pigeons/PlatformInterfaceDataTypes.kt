@@ -2797,15 +2797,25 @@ data class GesturesSettings(
   val zoomAnimationAmount: Double? = null,
   /** Whether pan is enabled for the pinch gesture. */
   val pinchPanEnabled: Boolean? = null,
-  /** Whether the scroll-zoom gesture (mouse wheel and trackpad pinch-to-zoom) is enabled. Web only; has no effect on Android or iOS. */
+  /**
+   * Whether the scroll-zoom gesture (mouse wheel and trackpad pinch-to-zoom) is enabled.
+   *
+   * Supported platforms: Web.
+   */
   val scrollZoomEnabled: Boolean? = null,
-  /** Whether the box-zoom gesture (Shift + drag) is enabled. Web only; has no effect on Android or iOS. */
+  /**
+   * Whether the box-zoom gesture (Shift + drag) is enabled.
+   *
+   * Supported platforms: Web.
+   */
   val boxZoomEnabled: Boolean? = null,
   /**
-   * Whether Ctrl + drag combines rotate and pitch into one motion. Web only; has no effect on Android or iOS.
+   * Whether Ctrl + drag combines rotate and pitch into one motion.
    *
    * Independent of [pitchEnabled], which does not cover ctrl+drag pitch
    * on web. Disabling [rotateEnabled] no longer disables this too.
+   *
+   * Supported platforms: Web.
    */
   val pitchWithRotateEnabled: Boolean? = null
 ) {
@@ -3242,24 +3252,21 @@ data class ScaleBarSettings(
    * Defines height of the scale bar.
    * Default value: 2.
    *
-   * Has no effect on web: Mapbox GL JS has no equivalent option, so the
-   * value is stored and returned by `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val height: Double? = null,
   /**
    * Defines margin of the text bar of the scale bar.
    * Default value: 8.
    *
-   * Has no effect on web: Mapbox GL JS has no equivalent option, so the
-   * value is stored and returned by `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val textBarMargin: Double? = null,
   /**
    * Defines text border width of the scale bar.
    * Default value: 2.
    *
-   * Has no effect on web: Mapbox GL JS has no equivalent option, so the
-   * value is stored and returned by `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val textBorderWidth: Double? = null,
   /**
@@ -3283,16 +3290,14 @@ data class ScaleBarSettings(
    * Configures minimum refresh interval, in millisecond, default is 15.
    * Default value: 15.
    *
-   * Has no effect on web: Mapbox GL JS has no equivalent option, so the
-   * value is stored and returned by `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val refreshInterval: Long? = null,
   /**
    * Configures whether to show the text border or not, default is true.
    * Default value: true.
    *
-   * Has no effect on web: Mapbox GL JS has no equivalent option, so the
-   * value is stored and returned by `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val showTextBorder: Boolean? = null,
   /**
@@ -3304,8 +3309,7 @@ data class ScaleBarSettings(
    * If set to True scale bar will be triggering onDraw depending on [ScaleBarSettings.refreshInterval] even if actual data did not change. If set to False scale bar will redraw only on demand. Defaults to False and should not be changed explicitly in most cases. Could be set to True to produce correct GPU frame metrics when running gfxinfo command.
    * Default value: false.
    *
-   * Has no effect on web: Mapbox GL JS has no equivalent option, so the
-   * value is stored and returned by `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val useContinuousRendering: Boolean? = null
 ) {
@@ -3444,9 +3448,7 @@ data class CompassSettings(
    * The clockwise rotation value in degrees of the compass.
    * Default value: 0.
    *
-   * Has no effect on web: Mapbox GL JS rewrites the needle's rotation on
-   * every camera change, so the value is stored and returned by
-   * `getSettings` but is not applied.
+   * Supported platforms: Android, iOS.
    */
   val rotation: Double? = null,
   /**
@@ -3550,9 +3552,7 @@ data class AttributionSettings(
    *
    * Default value: 0xFF1E8CAB.
    *
-   * Has no effect on web: Mapbox GL JS draws the icon as a background
-   * image, which CSS cannot recolor. The value is stored and returned by
-   * `getSettings`, but not applied.
+   * Supported platforms: Android, iOS.
    */
   val iconColor: Long? = null,
   /**
@@ -3594,8 +3594,7 @@ data class AttributionSettings(
    *
    * Default value: true.
    *
-   * Has no effect on iOS: the value is stored but `getSettings` returns
-   * null for it.
+   * Supported platforms: Android, Web.
    */
   val clickable: Boolean? = null
 ) {

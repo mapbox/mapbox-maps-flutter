@@ -9,19 +9,14 @@ import 'annotation/polygon_annotation_manager_web.dart';
 import 'annotation/polyline_annotation_manager_web.dart';
 
 /// Throwing stubs for every [MapboxMapPlatformInterface] sub-interface that
-/// the web implementation does not yet back with Mapbox GL JS.
+/// the web implementation does not back with Mapbox GL JS.
 ///
-/// Error-class choice follows the WS2 handoff checklist:
-///   * [UnsupportedError]   — by-design not on web (debug/replay tools,
-///                            native-file-system offline).
-///   * [UnimplementedError] — not-yet-implemented; GL JS has a plausible
-///                            analogue waiting to be wired.
+/// They throw [UnsupportedError]: these APIs are not available on web.
 ///
 /// Gestures, the scale bar, the compass, attribution, the logo and indoor
 /// (selector + manager) are implemented in their own controllers.
 
-UnimplementedError _unimplemented(String method, String owner) =>
-    UnimplementedError('$owner.$method is not yet implemented on web.');
+const _annotationsReason = 'add layers and sources directly instead';
 
 UnsupportedError _unsupported(String method, String reason) =>
     UnsupportedError('$method is not supported on web: $reason');
@@ -48,10 +43,15 @@ class UnsupportedAnnotationManagerWeb
   @override
   Future<void> removeAnnotationManager(
     BaseAnnotationManagerPlatformInterface manager,
-  ) => throw _unimplemented('removeAnnotationManager', 'AnnotationManager');
+  ) => throw _unsupported(
+    'AnnotationManager.removeAnnotationManager',
+    _annotationsReason,
+  );
   @override
-  Future<void> removeAnnotationManagerById(String id) =>
-      throw _unimplemented('removeAnnotationManagerById', 'AnnotationManager');
+  Future<void> removeAnnotationManagerById(String id) => throw _unsupported(
+    'AnnotationManager.removeAnnotationManagerById',
+    _annotationsReason,
+  );
 }
 
 @experimental

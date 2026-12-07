@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 import 'package:meta/meta.dart';
@@ -11,7 +13,13 @@ import 'package:meta/meta.dart';
 /// Note: the raw format produced by [stopRecording] is experimental and
 /// there is no guarantee of version cross-compatibility when feeding it to
 /// [replay].
+///
+/// Supported platforms: Android, iOS.
 @experimental
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support the map recorder.')
 class MapRecorder {
   final MapRecorderPlatformInterface _impl;
 

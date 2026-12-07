@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'dart:convert';
 
 import 'package:meta/meta.dart';
@@ -421,12 +423,24 @@ base class StyleManager {
   // ===== Custom geometry source invalidation =====
 
   /// Invalidates a tile in a custom geometry source so it gets re-fetched.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web has no API to invalidate custom geometry sources.')
   Future<void> invalidateStyleCustomGeometrySourceTile(
     String sourceId,
     CanonicalTileID tileId,
   ) => _impl.invalidateStyleCustomGeometrySourceTile(sourceId, tileId);
 
   /// Invalidates a region in a custom geometry source so its tiles get re-fetched.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web has no API to invalidate custom geometry sources.')
   Future<void> invalidateStyleCustomGeometrySourceRegion(
     String sourceId,
     CoordinateBounds bounds,
@@ -439,6 +453,12 @@ base class StyleManager {
 
   /// Localizes label text in the style for the given locale, optionally
   /// scoped to a subset of layers.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'On web, use MapboxMapsOptions.setLanguage instead.')
   Future<void> localizeLabels(String locale, List<String>? layerIds) =>
       _impl.localizeLabels(locale, layerIds);
 

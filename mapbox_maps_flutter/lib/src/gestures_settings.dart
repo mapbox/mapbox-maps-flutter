@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
@@ -9,8 +11,8 @@ import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platf
 /// `gestureEvents` broadcast stream.
 ///
 /// [keyboard] separately covers keyboard-driven camera changes (arrow keys,
-/// `+`/`-`, shift+arrows). Web only — keyboard input has no cursor
-/// position, so it publishes [MapKeyboardGestureContext] events (camera
+/// `+`/`-`, shift+arrows). Keyboard input has no cursor position, so it
+/// publishes [MapKeyboardGestureContext] events (camera
 /// state only) instead of [MapContentGestureContext].
 final class GesturesSettingsManager {
   final GesturesSettingsPlatformInterface _impl;
@@ -27,8 +29,12 @@ final class GesturesSettingsManager {
   /// The pitch (tilt) gesture.
   final MapPitchGesture pitch;
 
-  /// The keyboard gesture. Web only — never emits on iOS/Android, which
-  /// have no keyboard gesture source.
+  /// The keyboard gesture.
+  ///
+  /// Supported platforms: Web.
+  @SupportedOn({
+    MapboxPlatform.web,
+  }, reason: 'Android and iOS have no keyboard gestures.')
   final MapKeyboardGesture keyboard;
 
   @internal
@@ -114,8 +120,10 @@ final class MapPitchGesture extends MapGesture {
 /// events carry the resulting [MapKeyboardGestureContext] (camera +
 /// gesture state) instead of a [MapContentGestureContext].
 ///
-/// Web only — [gestureEvents] never emits on iOS/Android, which have no
-/// keyboard gesture source.
+/// Supported platforms: Web.
+@SupportedOn({
+  MapboxPlatform.web,
+}, reason: 'Android and iOS have no keyboard gestures.')
 final class MapKeyboardGesture {
   MapKeyboardGesture._({required this.gestureEvents});
 

@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -91,7 +93,13 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
   late final Projection projection = const Projection();
 
   /// Provides access to recording and replaying API calls on the map.
+  ///
+  /// Supported platforms: Android, iOS.
   @experimental
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support the map recorder.')
   late final MapRecorder recorder = MapRecorder(_impl.mapRecorder);
 
   // ===== Gesture listeners =====
@@ -320,8 +328,13 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
 
   /// Pitches the camera by [pitch] degrees with optional animation.
   ///
-  /// Supported on Android and web only. On iOS, this method throws a
-  /// [PlatformException].
+  /// Supported platforms: Android, Web.
+  /// iOS support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.web},
+    planned: {MapboxPlatform.ios},
+    reason: 'iOS does not support this camera animation yet.',
+  )
   Future<void> pitchBy(
     double pitch,
     MapAnimationOptions? mapAnimationOptions,
@@ -329,8 +342,13 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
 
   /// Scales the camera by [amount] around an optional [anchor] point.
   ///
-  /// Supported on Android and web only. On iOS, this method throws a
-  /// [PlatformException].
+  /// Supported platforms: Android, Web.
+  /// iOS support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.web},
+    planned: {MapboxPlatform.ios},
+    reason: 'iOS does not support this camera animation yet.',
+  )
   Future<void> scaleBy(
     double amount,
     ScreenCoordinate? anchor,
@@ -339,8 +357,13 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
 
   /// Moves the camera by a [screenCoordinate] offset.
   ///
-  /// Supported on Android and web only. On iOS, this method throws a
-  /// [PlatformException].
+  /// Supported platforms: Android, Web.
+  /// iOS support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.web},
+    planned: {MapboxPlatform.ios},
+    reason: 'iOS does not support this camera animation yet.',
+  )
   Future<void> moveBy(
     ScreenCoordinate screenCoordinate,
     MapAnimationOptions? mapAnimationOptions,
@@ -348,8 +371,13 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
 
   /// Rotates the camera between two touch points.
   ///
-  /// Supported on Android and web only. On iOS, this method throws a
-  /// [PlatformException].
+  /// Supported platforms: Android, Web.
+  /// iOS support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.web},
+    planned: {MapboxPlatform.ios},
+    reason: 'iOS does not support this camera animation yet.',
+  )
   Future<void> rotateBy(
     ScreenCoordinate first,
     ScreenCoordinate second,
@@ -391,9 +419,23 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
       _impl.getElevation(coordinate);
 
   /// Reduces memory usage by clearing caches.
+  ///
+  /// Supported platforms: Android, iOS.
+  /// Web support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.ios},
+    planned: {MapboxPlatform.web},
+    reason: 'Web does not support this method yet.',
+  )
   Future<void> reduceMemoryUse() => _impl.reduceMemoryUse();
 
   /// Sets the tile cache budget.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web sets the tile cache size only when the map is created.')
   Future<void> setTileCacheBudget(
     TileCacheBudgetInMegabytes? tileCacheBudgetInMegabytes,
     TileCacheBudgetInTiles? tileCacheBudgetInTiles,
@@ -423,27 +465,71 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
 
   /// Tells the rendering engine that a gesture is in progress so labels can
   /// switch to gesture-friendly texture filters.
+  ///
+  /// Supported platforms: Android, iOS.
+  /// Web support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.ios},
+    planned: {MapboxPlatform.web},
+    reason: 'Web does not support this method yet.',
+  )
   Future<void> setGestureInProgress(bool inProgress) =>
       _impl.setGestureInProgress(inProgress);
 
   /// Returns whether a gesture is currently in progress.
+  ///
+  /// Supported platforms: Android, iOS.
+  /// Web support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.ios},
+    planned: {MapboxPlatform.web},
+    reason: 'Web does not support this method yet.',
+  )
   Future<bool> isGestureInProgress() => _impl.isGestureInProgress();
 
   /// Tells the rendering engine that a user-driven animation is in progress
   /// so symbol placement is more stable.
+  ///
+  /// Supported platforms: Android, iOS.
+  /// Web support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.ios},
+    planned: {MapboxPlatform.web},
+    reason: 'Web does not support this method yet.',
+  )
   Future<void> setUserAnimationInProgress(bool inProgress) =>
       _impl.setUserAnimationInProgress(inProgress);
 
   /// Returns whether a user-driven animation is currently in progress.
+  ///
+  /// Supported platforms: Android, iOS.
+  /// Web support is planned.
+  @SupportedOn(
+    {MapboxPlatform.android, MapboxPlatform.ios},
+    planned: {MapboxPlatform.web},
+    reason: 'Web does not support this method yet.',
+  )
   Future<bool> isUserAnimationInProgress() => _impl.isUserAnimationInProgress();
 
   /// Sets the prefetch zoom delta. When non-zero, the engine first requests
   /// tiles `delta` levels below the target zoom so the map fills in faster
   /// at lower resolution.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no map-level tile prefetch setting.')
   Future<void> setPrefetchZoomDelta(int delta) =>
       _impl.setPrefetchZoomDelta(delta);
 
   /// Returns the current prefetch zoom delta.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS has no map-level tile prefetch setting.')
   Future<int> getPrefetchZoomDelta() => _impl.getPrefetchZoomDelta();
 
   /// Dispatches a synthetic gesture event for testing purposes.
@@ -467,8 +553,13 @@ base class MapboxMap extends StyleManager implements MapboxMapInterface {
 
   // ===== Snapshotter / glyphs =====
 
-  /// Sets whether legacy mode is used for [snapshot]. Has no effect on iOS.
+  /// Sets whether legacy mode is used for [snapshot].
+  ///
+  /// Supported platforms: Android.
   @experimental
+  @SupportedOn({
+    MapboxPlatform.android,
+  }, reason: 'iOS and web have no legacy snapshot mode.')
   Future<void> setSnapshotLegacyMode(bool enabled) =>
       _impl.setSnapshotLegacyMode(enabled);
 

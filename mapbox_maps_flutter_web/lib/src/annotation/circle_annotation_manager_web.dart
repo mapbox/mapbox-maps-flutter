@@ -2,7 +2,7 @@
 // ignore_for_file: experimental_member_use
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
-/// Web stub. Methods that mutate the map throw [UnimplementedError];
+/// Web stub. Methods that mutate the map throw [UnsupportedError];
 /// the interaction streams are empty broadcast streams so listener
 /// registration succeeds with a Cancelable that never fires.
 class UnsupportedCircleAnnotationManagerWeb
@@ -12,8 +12,9 @@ class UnsupportedCircleAnnotationManagerWeb
   @override
   final String id;
 
-  Never _unimplemented(String method) => throw UnimplementedError(
-    'CircleAnnotationManager.\$method is not yet implemented on web.',
+  Never _unsupported(String method) => throw UnsupportedError(
+    'CircleAnnotationManager.$method is not supported on web. '
+    'Add layers and sources directly instead.',
   );
 
   @override
@@ -30,155 +31,154 @@ class UnsupportedCircleAnnotationManagerWeb
 
   @override
   Future<List<CircleAnnotation>> getAnnotations() =>
-      _unimplemented('getAnnotations');
+      _unsupported('getAnnotations');
 
   @override
   Future<CircleAnnotation> create(CircleAnnotationOptions annotation) =>
-      _unimplemented('create');
+      _unsupported('create');
 
   @override
   Future<List<CircleAnnotation?>> createMulti(
     List<CircleAnnotationOptions> annotations,
-  ) => _unimplemented('createMulti');
+  ) => _unsupported('createMulti');
 
   @override
-  Future<void> update(CircleAnnotation annotation) => _unimplemented('update');
+  Future<void> update(CircleAnnotation annotation) => _unsupported('update');
 
   @override
-  Future<void> delete(CircleAnnotation annotation) => _unimplemented('delete');
+  Future<void> delete(CircleAnnotation annotation) => _unsupported('delete');
 
   @override
-  Future<void> deleteAll() => _unimplemented('deleteAll');
+  Future<void> deleteAll() => _unsupported('deleteAll');
 
   @override
   Future<void> deleteMulti(List<CircleAnnotation> annotations) =>
-      _unimplemented('deleteMulti');
+      _unsupported('deleteMulti');
 
   @override
   Future<void> setCircleElevationReference(
     CircleElevationReference circleElevationReference,
-  ) => _unimplemented('setCircleElevationReference');
+  ) => _unsupported('setCircleElevationReference');
 
   @override
   Future<CircleElevationReference?> getCircleElevationReference() =>
-      _unimplemented('getCircleElevationReference');
+      _unsupported('getCircleElevationReference');
 
   @override
   Future<void> setCircleSortKey(double circleSortKey) =>
-      _unimplemented('setCircleSortKey');
+      _unsupported('setCircleSortKey');
 
   @override
-  Future<double?> getCircleSortKey() => _unimplemented('getCircleSortKey');
+  Future<double?> getCircleSortKey() => _unsupported('getCircleSortKey');
 
   @override
   Future<void> setCircleBlur(double circleBlur) =>
-      _unimplemented('setCircleBlur');
+      _unsupported('setCircleBlur');
 
   @override
-  Future<double?> getCircleBlur() => _unimplemented('getCircleBlur');
+  Future<double?> getCircleBlur() => _unsupported('getCircleBlur');
 
   @override
   Future<void> setCircleColor(int circleColor) =>
-      _unimplemented('setCircleColor');
+      _unsupported('setCircleColor');
 
   @override
-  Future<int?> getCircleColor() => _unimplemented('getCircleColor');
+  Future<int?> getCircleColor() => _unsupported('getCircleColor');
 
   @override
   Future<void> setCircleEmissiveStrength(double circleEmissiveStrength) =>
-      _unimplemented('setCircleEmissiveStrength');
+      _unsupported('setCircleEmissiveStrength');
 
   @override
   Future<double?> getCircleEmissiveStrength() =>
-      _unimplemented('getCircleEmissiveStrength');
+      _unsupported('getCircleEmissiveStrength');
 
   @override
   Future<void> setCircleOpacity(double circleOpacity) =>
-      _unimplemented('setCircleOpacity');
+      _unsupported('setCircleOpacity');
 
   @override
-  Future<double?> getCircleOpacity() => _unimplemented('getCircleOpacity');
+  Future<double?> getCircleOpacity() => _unsupported('getCircleOpacity');
 
   @override
   Future<void> setCirclePitchAlignment(
     CirclePitchAlignment circlePitchAlignment,
-  ) => _unimplemented('setCirclePitchAlignment');
+  ) => _unsupported('setCirclePitchAlignment');
 
   @override
   Future<CirclePitchAlignment?> getCirclePitchAlignment() =>
-      _unimplemented('getCirclePitchAlignment');
+      _unsupported('getCirclePitchAlignment');
 
   @override
   Future<void> setCirclePitchScale(CirclePitchScale circlePitchScale) =>
-      _unimplemented('setCirclePitchScale');
+      _unsupported('setCirclePitchScale');
 
   @override
   Future<CirclePitchScale?> getCirclePitchScale() =>
-      _unimplemented('getCirclePitchScale');
+      _unsupported('getCirclePitchScale');
 
   @override
   Future<void> setCircleRadius(double circleRadius) =>
-      _unimplemented('setCircleRadius');
+      _unsupported('setCircleRadius');
 
   @override
-  Future<double?> getCircleRadius() => _unimplemented('getCircleRadius');
+  Future<double?> getCircleRadius() => _unsupported('getCircleRadius');
 
   @override
   Future<void> setCircleStrokeColor(int circleStrokeColor) =>
-      _unimplemented('setCircleStrokeColor');
+      _unsupported('setCircleStrokeColor');
 
   @override
-  Future<int?> getCircleStrokeColor() => _unimplemented('getCircleStrokeColor');
+  Future<int?> getCircleStrokeColor() => _unsupported('getCircleStrokeColor');
 
   @override
   Future<void> setCircleStrokeOpacity(double circleStrokeOpacity) =>
-      _unimplemented('setCircleStrokeOpacity');
+      _unsupported('setCircleStrokeOpacity');
 
   @override
   Future<double?> getCircleStrokeOpacity() =>
-      _unimplemented('getCircleStrokeOpacity');
+      _unsupported('getCircleStrokeOpacity');
 
   @override
   Future<void> setCircleStrokeWidth(double circleStrokeWidth) =>
-      _unimplemented('setCircleStrokeWidth');
+      _unsupported('setCircleStrokeWidth');
 
   @override
   Future<double?> getCircleStrokeWidth() =>
-      _unimplemented('getCircleStrokeWidth');
+      _unsupported('getCircleStrokeWidth');
 
   @override
   Future<void> setCircleTranslate(List<double?> circleTranslate) =>
-      _unimplemented('setCircleTranslate');
+      _unsupported('setCircleTranslate');
 
   @override
   Future<List<double?>?> getCircleTranslate() =>
-      _unimplemented('getCircleTranslate');
+      _unsupported('getCircleTranslate');
 
   @override
   Future<void> setCircleTranslateAnchor(
     CircleTranslateAnchor circleTranslateAnchor,
-  ) => _unimplemented('setCircleTranslateAnchor');
+  ) => _unsupported('setCircleTranslateAnchor');
 
   @override
   Future<CircleTranslateAnchor?> getCircleTranslateAnchor() =>
-      _unimplemented('getCircleTranslateAnchor');
+      _unsupported('getCircleTranslateAnchor');
 
   @override
   Future<void> setCircleColorUseTheme(ColorUseTheme circleColorUseTheme) =>
-      _unimplemented('setCircleColorUseTheme');
+      _unsupported('setCircleColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getCircleColorUseTheme() =>
-      _unimplemented('getCircleColorUseTheme');
+      _unsupported('getCircleColorUseTheme');
 
   @override
   Future<void> setCircleStrokeColorUseTheme(
     ColorUseTheme circleStrokeColorUseTheme,
-  ) => _unimplemented('setCircleStrokeColorUseTheme');
+  ) => _unsupported('setCircleStrokeColorUseTheme');
 
   @override
   Future<ColorUseTheme?> getCircleStrokeColorUseTheme() =>
-      _unimplemented('getCircleStrokeColorUseTheme');
+      _unsupported('getCircleStrokeColorUseTheme');
 }
-
 // End of generated file.

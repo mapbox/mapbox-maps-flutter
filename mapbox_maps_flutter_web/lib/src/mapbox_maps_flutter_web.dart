@@ -86,19 +86,19 @@ base class MapboxMapsFlutterWeb extends MapboxMapsFlutterPlatform
 
   @override
   Future<String> getDataPath() =>
-      throw UnimplementedError('getDataPath() is not implemented on web.');
+      throw UnsupportedError('getDataPath() is not supported on web.');
 
   @override
   void setDataPath(String path) =>
-      throw UnimplementedError('setDataPath() is not implemented on web.');
+      throw UnsupportedError('setDataPath() is not supported on web.');
 
   @override
   Future<String> getAssetPath() =>
-      throw UnimplementedError('getAssetPath() is not implemented on web.');
+      throw UnsupportedError('getAssetPath() is not supported on web.');
 
   @override
   void setAssetPath(String path) =>
-      throw UnimplementedError('setAssetPath() is not implemented on web.');
+      throw UnsupportedError('setAssetPath() is not supported on web.');
 
   @override
   Future<String?> getFlutterAssetPath(String? flutterAssetUri) async {
@@ -123,16 +123,14 @@ base class MapboxMapsFlutterWeb extends MapboxMapsFlutterPlatform
   }
 
   @override
-  Future<TileStoreUsageMode> getTileStoreUsageMode() =>
-      throw UnimplementedError(
-        'getTileStoreUsageMode() is not implemented on web.',
-      );
+  Future<TileStoreUsageMode> getTileStoreUsageMode() => throw UnsupportedError(
+    'getTileStoreUsageMode() is not supported on web.',
+  );
 
   @override
-  void setTileStoreUsageMode(TileStoreUsageMode mode) =>
-      throw UnimplementedError(
-        'setTileStoreUsageMode() is not implemented on web.',
-      );
+  void setTileStoreUsageMode(TileStoreUsageMode mode) => throw UnsupportedError(
+    'setTileStoreUsageMode() is not supported on web.',
+  );
 
   @override
   Future<String?> getWorldview() async => worldview.value;
@@ -205,7 +203,7 @@ base class MapboxMapsFlutterWeb extends MapboxMapsFlutterPlatform
     OnMapLoadErrorListener? onMapLoadErrorListener,
     OnStyleDataLoadedListener? onStyleDataLoadedListener,
     OnStyleImageMissingListener? onStyleImageMissingListener,
-  }) => throw UnimplementedError(
-    'MapboxMapsFlutterWeb.createSnapshotter is not yet implemented on web.',
+  }) => throw UnsupportedError(
+    'MapboxMapsFlutterWeb.createSnapshotter is not supported on web.',
   );
 }

@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
@@ -5,7 +7,11 @@ import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platf
 /// quota: tiles available on disk may be deleted to make room for a new download. This interface can be used by an
 /// app developer to set the disk quota. The rest of TileStore API is intended for native SDK consumption only.
 ///
-/// {@macro supported_platforms_mobile}
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support offline use.')
 final class TileStore {
   final TileStorePlatformInterface _impl;
 
@@ -15,6 +21,12 @@ final class TileStore {
   /// Returns a shared [TileStore] at the default location.
   ///
   /// See [TileStore.createAt].
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support offline use.')
   static Future<TileStore> createDefault() async {
     final impl = await MapboxMapsFlutterPlatform.instance.createTileStore();
     return TileStore(impl);
@@ -28,6 +40,12 @@ final class TileStore {
   /// Please refer to the [Android Documentation](https://developer.android.com/guide/topics/data/autobackup.html#IncludingFiles) for detailed information.
   ///
   /// [filePath]: The path on disk where tiles and metadata will be stored.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support offline use.')
   static Future<TileStore> createAt(Uri filePath) async {
     final impl = await MapboxMapsFlutterPlatform.instance.createTileStore(
       filePath: filePath,

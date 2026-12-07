@@ -179,6 +179,10 @@ final class LineLayer extends Layer {
   /// Default value: "pixels".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   LineWidthUnit? lineWidthUnit;
 
@@ -186,6 +190,10 @@ final class LineLayer extends Layer {
   /// Default value: "pixels".
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? lineWidthUnitExpression;
 
@@ -265,6 +273,10 @@ final class LineLayer extends Layer {
   /// Default value: 0.4. Value range: [0, 1]
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   double? lineCutoutFadeWidth;
 
@@ -272,6 +284,10 @@ final class LineLayer extends Layer {
   /// Default value: 0.4. Value range: [0, 1]
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? lineCutoutFadeWidthExpression;
 
@@ -279,6 +295,10 @@ final class LineLayer extends Layer {
   /// Default value: 1. Value range: [0, 1]
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   double? lineCutoutOpacity;
 
@@ -286,6 +306,10 @@ final class LineLayer extends Layer {
   /// Default value: 1. Value range: [0, 1]
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   @experimental
   List<Object>? lineCutoutOpacityExpression;
 
@@ -301,12 +325,20 @@ final class LineLayer extends Layer {
   /// Default value: 1. Value range: [0, 1]
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   double? lineDepthOcclusionFactor;
 
   /// This property is deprecated and replaced by line-occlusion-opacity. Value 0 disables occlusion, value 1 means fully occluded. Note: line-occlusion-opacity has the opposite effect - value 1 disables occlusion, value 0 means fully occluded.
   /// Default value: 1. Value range: [0, 1]
   ///
   /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'GL JS does not support this property.')
   List<Object>? lineDepthOcclusionFactorExpression;
 
   /// Controls the intensity of light emitted on the source features.

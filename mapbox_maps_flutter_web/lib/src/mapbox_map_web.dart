@@ -603,7 +603,9 @@ base class MapboxMapWeb implements MapboxMapPlatformInterface {
   Future<void> setTileCacheBudget(
     TileCacheBudgetInMegabytes? tileCacheBudgetInMegabytes,
     TileCacheBudgetInTiles? tileCacheBudgetInTiles,
-  ) => throw _ni('setTileCacheBudget');
+  ) => throw UnsupportedError(
+    'MapboxMap.setTileCacheBudget is not supported on web.',
+  );
 
   @override
   Future<void> clearData() {
@@ -687,11 +689,14 @@ base class MapboxMapWeb implements MapboxMapPlatformInterface {
       throw _ni('isUserAnimationInProgress');
 
   @override
-  Future<void> setPrefetchZoomDelta(int delta) =>
-      throw _ni('setPrefetchZoomDelta');
+  Future<void> setPrefetchZoomDelta(int delta) => throw UnsupportedError(
+    'MapboxMap.setPrefetchZoomDelta is not supported on web.',
+  );
 
   @override
-  Future<int> getPrefetchZoomDelta() => throw _ni('getPrefetchZoomDelta');
+  Future<int> getPrefetchZoomDelta() => throw UnsupportedError(
+    'MapboxMap.getPrefetchZoomDelta is not supported on web.',
+  );
 
   @override
   Future<void> dispatch(
@@ -715,9 +720,9 @@ base class MapboxMapWeb implements MapboxMapPlatformInterface {
 
   // ===== Snapshotter / glyphs =====
 
+  /// Has no effect: web has no legacy snapshot mode, as on iOS.
   @override
-  Future<void> setSnapshotLegacyMode(bool enabled) =>
-      throw _ni('setSnapshotLegacyMode');
+  Future<void> setSnapshotLegacyMode(bool enabled) async {}
 
   /// The glyph URL that gl-native and GL JS use when no style sets one.
   static const _fallbackGlyphURL =

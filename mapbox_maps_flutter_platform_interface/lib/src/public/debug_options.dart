@@ -1,4 +1,5 @@
 import '../pigeons/platform_interface_data_types.dart';
+import 'platform_support.dart';
 
 /// Options for enabling debugging features in a map.
 class MapWidgetDebugOptions {
@@ -51,14 +52,22 @@ class MapWidgetDebugOptions {
 
   /// The stencil buffer is shown instead of the color buffer.
   ///
-  /// Supported on Android and iOS.
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web has no stencil buffer view.')
   static const MapWidgetDebugOptions stencilClip = MapWidgetDebugOptions._(
     MapWidgetDebugOptionsData.stencilClip,
   );
 
   /// The depth buffer is shown instead of the color buffer.
   ///
-  /// Supported on Android and iOS.
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web has no depth buffer view.')
   static const MapWidgetDebugOptions depthBuffer = MapWidgetDebugOptions._(
     MapWidgetDebugOptionsData.depthBuffer,
   );
@@ -72,20 +81,32 @@ class MapWidgetDebugOptions {
 
   /// Show a wireframe for terrain.
   ///
-  /// Supported on Android and web.
+  /// Supported platforms: Android, Web.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.web,
+  }, reason: 'iOS does not support this debug view.')
   static const MapWidgetDebugOptions terrainWireframe = MapWidgetDebugOptions._(
     MapWidgetDebugOptionsData.terrainWireframe,
   );
 
   /// Show a wireframe for 2D layers.
   ///
-  /// Supported on Android and web.
+  /// Supported platforms: Android, Web.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.web,
+  }, reason: 'iOS does not support this debug view.')
   static const MapWidgetDebugOptions layers2DWireframe =
       MapWidgetDebugOptions._(MapWidgetDebugOptionsData.layers2DWireframe);
 
   /// Show a wireframe for 3D layers.
   ///
-  /// Supported on Android and web.
+  /// Supported platforms: Android, Web.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.web,
+  }, reason: 'iOS does not support this debug view.')
   static const MapWidgetDebugOptions layers3DWireframe =
       MapWidgetDebugOptions._(MapWidgetDebugOptionsData.layers3DWireframe);
 

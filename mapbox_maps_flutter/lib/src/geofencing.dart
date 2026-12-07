@@ -1,3 +1,5 @@
+// ignore_for_file: experimental_member_use
+
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -5,8 +7,6 @@ import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platf
 import 'package:turf/turf.dart';
 
 /// Monitors GeoJSON features for entry, dwell, and exit.
-///
-/// {@macro supported_platforms_mobile}
 ///
 /// Grant location permission before using [GeofencingService.instance].
 /// Independent of [MapboxMap]. Features are stored on disk and remain
@@ -34,8 +34,20 @@ import 'package:turf/turf.dart';
 /// );
 /// service.entryEvents.listen((event) => print('Entered ${event.feature.id}'));
 /// ```
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support geofencing.')
 final class GeofencingService {
   /// The process-wide service.
+  ///
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support geofencing.')
   static final GeofencingService instance = GeofencingService(
     MapboxMapsFlutterPlatform.instance.geofencing,
   );
@@ -122,9 +134,13 @@ final class GeofencingService {
 
 /// Consent and activity for the geofencing service.
 ///
-/// {@macro supported_platforms_mobile}
-///
 /// Does not grant consent or request location permission.
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support geofencing.')
 final class GeofencingUtils {
   /// Gets the geofencing user consent state.
   ///

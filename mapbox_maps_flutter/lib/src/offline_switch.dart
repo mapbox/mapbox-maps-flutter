@@ -1,15 +1,26 @@
+// ignore_for_file: experimental_member_use
+
 import 'package:flutter/foundation.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 
 /// Controls the Mapbox network stack connectivity.
 ///
-/// {@macro supported_platforms_mobile}
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Web does not support offline use.')
 class OfflineSwitch {
   final OfflineSwitchPlatformInterface _impl;
 
   @internal
   OfflineSwitch(this._impl);
 
+  /// Supported platforms: Android, iOS.
+  @SupportedOn({
+    MapboxPlatform.android,
+    MapboxPlatform.ios,
+  }, reason: 'Web does not support offline use.')
   static final OfflineSwitch shared = OfflineSwitch(
     MapboxMapsFlutterPlatform.instance.offlineSwitch,
   );
