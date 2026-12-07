@@ -13,6 +13,8 @@ import '../scene_scaffold.dart';
 ///
 /// The annotation managers have no web implementation, so web disables the
 /// controls.
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class AnnotationsExample extends StatefulWidget {
   const AnnotationsExample({super.key});
 
@@ -49,6 +51,9 @@ const _scenes = [
   ),
 ];
 
+// The catalog lists this page only on Android and iOS.
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class _AnnotationsExampleState extends State<AnnotationsExample> {
   final _random = Random();
 

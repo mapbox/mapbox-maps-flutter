@@ -10,8 +10,8 @@ import '../utils.dart';
 ///
 /// The ornament APIs update partially: every control sends only the field it
 /// changes, and the map merges it into the settings already in effect. Each
-/// change is followed by a read-back, so the merged result stays visible —
-/// including the fields a platform stores but cannot draw.
+/// change is followed by a read-back, so the merged result stays visible.
+/// A field shows only on the platforms that support it.
 class OrnamentsExample extends StatefulWidget {
   const OrnamentsExample({super.key});
 
@@ -146,9 +146,8 @@ class _OrnamentsExampleState extends State<OrnamentsExample> {
   }
 
   /// Note for a field only Android draws.
-  String get _androidOnly => kIsWeb
-      ? 'Stored on web, but not drawn.'
-      : 'Android only. Stored elsewhere, but not drawn.';
+  static const _androidOnly =
+      'Android only. iOS stores it, but does not draw it.';
 
   /// Note for the scale bar styling fields, which Android and web draw but
   /// iOS does not.
@@ -162,17 +161,6 @@ class _OrnamentsExampleState extends State<OrnamentsExample> {
       ? 'Hides the logo, but keeps it in the page. A style that does not '
             'require the logo hides it whatever this says.'
       : 'Restricted API. Contact Mapbox before you hide the logo.';
-
-  /// Note for a field that only the mobile SDKs draw.
-  String get _mobileOnly => kIsWeb
-      ? 'Stored on web, but not drawn: GL JS draws the icon as an image '
-            'that CSS cannot recolor.'
-      : 'Tints the attribution icon.';
-
-  /// Note for the attribution `clickable` field, which iOS does not model.
-  String get _clickableNote => kIsWeb
-      ? 'Turns pointer events on the attribution control on and off.'
-      : 'Stored on iOS, but getSettings returns null for it.';
 
   // ===== Controls =====
 
@@ -314,16 +302,18 @@ class _OrnamentsExampleState extends State<OrnamentsExample> {
       ),
       if (!kIsWeb)
         _note('Opacity is not drawn on iOS, but stored and returned.'),
-      ControlSlider(
-        label: 'Rotation',
-        value: settings?.rotation ?? 0,
-        min: 0,
-        max: 360,
-        fractionDigits: 0,
-        unit: '°',
-        onChanged: (v) => _updateCompass(CompassSettings(rotation: v)),
-      ),
-      _note('Rotation: $_androidOnly'),
+      if (!kIsWeb) ...[
+        ControlSlider(
+          label: 'Rotation',
+          value: settings?.rotation ?? 0,
+          min: 0,
+          max: 360,
+          fractionDigits: 0,
+          unit: '°',
+          onChanged: (v) => _updateCompass(CompassSettings(rotation: v)),
+        ),
+        _note('Rotation: $_androidOnly'),
+      ],
       ControlSwitch(
         label: 'Fade when facing north',
         value: settings?.fadeWhenFacingNorth ?? false,
@@ -449,53 +439,57 @@ class _OrnamentsExampleState extends State<OrnamentsExample> {
         onRight: (v) => _updateScaleBar(ScaleBarSettings(marginRight: v)),
         onBottom: (v) => _updateScaleBar(ScaleBarSettings(marginBottom: v)),
       ),
-      const GlassSectionLabel('Android only'),
-      _note(_androidOnly),
-      ControlSlider(
-        label: 'Height',
-        value: settings?.height ?? 2,
-        min: 1,
-        max: 20,
-        fractionDigits: 0,
-        onChanged: (v) => _updateScaleBar(ScaleBarSettings(height: v)),
-      ),
-      ControlSlider(
-        label: 'Text bar margin',
-        value: settings?.textBarMargin ?? 8,
-        min: 0,
-        max: 20,
-        fractionDigits: 0,
-        onChanged: (v) => _updateScaleBar(ScaleBarSettings(textBarMargin: v)),
-      ),
-      ControlSlider(
-        label: 'Text border width',
-        value: settings?.textBorderWidth ?? 2,
-        min: 0,
-        max: 10,
-        fractionDigits: 0,
-        onChanged: (v) => _updateScaleBar(ScaleBarSettings(textBorderWidth: v)),
-      ),
-      ControlSwitch(
-        label: 'Show text border',
-        value: settings?.showTextBorder ?? false,
-        onChanged: (v) => _updateScaleBar(ScaleBarSettings(showTextBorder: v)),
-      ),
-      ControlSlider(
-        label: 'Refresh interval',
-        value: (settings?.refreshInterval ?? 15).toDouble(),
-        min: 1,
-        max: 100,
-        fractionDigits: 0,
-        unit: ' ms',
-        onChanged: (v) =>
-            _updateScaleBar(ScaleBarSettings(refreshInterval: v.round())),
-      ),
-      ControlSwitch(
-        label: 'Continuous rendering',
-        value: settings?.useContinuousRendering ?? false,
-        onChanged: (v) =>
-            _updateScaleBar(ScaleBarSettings(useContinuousRendering: v)),
-      ),
+      if (!kIsWeb) ...[
+        const GlassSectionLabel('Android only'),
+        _note(_androidOnly),
+        ControlSlider(
+          label: 'Height',
+          value: settings?.height ?? 2,
+          min: 1,
+          max: 20,
+          fractionDigits: 0,
+          onChanged: (v) => _updateScaleBar(ScaleBarSettings(height: v)),
+        ),
+        ControlSlider(
+          label: 'Text bar margin',
+          value: settings?.textBarMargin ?? 8,
+          min: 0,
+          max: 20,
+          fractionDigits: 0,
+          onChanged: (v) => _updateScaleBar(ScaleBarSettings(textBarMargin: v)),
+        ),
+        ControlSlider(
+          label: 'Text border width',
+          value: settings?.textBorderWidth ?? 2,
+          min: 0,
+          max: 10,
+          fractionDigits: 0,
+          onChanged: (v) =>
+              _updateScaleBar(ScaleBarSettings(textBorderWidth: v)),
+        ),
+        ControlSwitch(
+          label: 'Show text border',
+          value: settings?.showTextBorder ?? false,
+          onChanged: (v) =>
+              _updateScaleBar(ScaleBarSettings(showTextBorder: v)),
+        ),
+        ControlSlider(
+          label: 'Refresh interval',
+          value: (settings?.refreshInterval ?? 15).toDouble(),
+          min: 1,
+          max: 100,
+          fractionDigits: 0,
+          unit: ' ms',
+          onChanged: (v) =>
+              _updateScaleBar(ScaleBarSettings(refreshInterval: v.round())),
+        ),
+        ControlSwitch(
+          label: 'Continuous rendering',
+          value: settings?.useContinuousRendering ?? false,
+          onChanged: (v) =>
+              _updateScaleBar(ScaleBarSettings(useContinuousRendering: v)),
+        ),
+      ],
     ];
   }
 
@@ -537,22 +531,23 @@ class _OrnamentsExampleState extends State<OrnamentsExample> {
         value: settings?.enabled ?? false,
         onChanged: (v) => _updateAttribution(AttributionSettings(enabled: v)),
       ),
-      ControlSwitch(
-        label: 'Clickable',
-        value: settings?.clickable ?? false,
-        onChanged: (v) => _updateAttribution(AttributionSettings(clickable: v)),
-      ),
-      _note(_clickableNote),
+      if (kIsWeb || defaultTargetPlatform != TargetPlatform.iOS)
+        ControlSwitch(
+          label: 'Clickable',
+          value: settings?.clickable ?? false,
+          onChanged: (v) =>
+              _updateAttribution(AttributionSettings(clickable: v)),
+        ),
       _positionChoices(
         settings?.position,
         (pos) => _updateAttribution(AttributionSettings(position: pos)),
       ),
-      _colorChoice(
-        'Icon color',
-        settings?.iconColor,
-        (v) => _updateAttribution(AttributionSettings(iconColor: v)),
-      ),
-      _note(_mobileOnly),
+      if (!kIsWeb)
+        _colorChoice(
+          'Icon color',
+          settings?.iconColor,
+          (v) => _updateAttribution(AttributionSettings(iconColor: v)),
+        ),
       ..._marginSliders(
         left: settings?.marginLeft,
         top: settings?.marginTop,

@@ -31,6 +31,8 @@ int _randomColor() => Color.fromARGB(
   _random.nextInt(256),
 ).toARGB32();
 
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class CircleAnnotationExample extends StatefulWidget {
   const CircleAnnotationExample({super.key});
 
@@ -39,6 +41,9 @@ class CircleAnnotationExample extends StatefulWidget {
       _CircleAnnotationExampleState();
 }
 
+// The catalog lists this page only on Android and iOS.
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class _CircleAnnotationExampleState extends State<CircleAnnotationExample> {
   /// Space the bottom button card takes, so it can be handed to the camera as
   /// padding: without it, the card would cover whatever sits underneath it.

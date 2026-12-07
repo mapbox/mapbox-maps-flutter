@@ -1,0 +1,4 @@
+# Patrol tests run on each platform and use platform checks at runtime.
+# This file keeps the example lints but does not enable the
+# mapbox_maps_flutter_lints plugin.
+include: package:flutter_lints/flutter.yaml

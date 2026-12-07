@@ -20,7 +20,7 @@ class _SnapshotterExampleState extends State<SnapshotterExample> {
 
   @override
   void dispose() {
-    _snapshotter?.dispose();
+    if (!kIsWeb) _snapshotter?.dispose();
     super.dispose();
   }
 
@@ -47,6 +47,7 @@ class _SnapshotterExampleState extends State<SnapshotterExample> {
   }
 
   Future<void> _onMapIdle(MapIdleEventData data) async {
+    if (kIsWeb) return;
     final map = _mapboxMap;
     final snapshotter = _snapshotter;
     if (_snapshotting || map == null || snapshotter == null) return;

@@ -1,0 +1,12 @@
+include: package:lints/recommended.yaml
+
+analyzer:
+  exclude:
+    # The fixtures report diagnostics on purpose.
+    # tool/check_diagnostics.dart checks them against a baseline.
+    - fixtures/**
+
+linter:
+  rules:
+    # test_reflective_loader finds test methods by their `test_` prefix.
+    non_constant_identifier_names: false

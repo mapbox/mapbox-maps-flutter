@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 // The SDK exports its own Size type, which shadows the Flutter geometry Size
@@ -8,7 +10,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'embed_url_strategy.dart';
 import 'example.dart';
 import 'examples.dart';
-import 'platform.dart';
 import 'theme.dart';
 
 Future<void> main() async {
@@ -16,7 +17,9 @@ Future<void> main() async {
   installEmbedAwareUrlStrategy();
   MapboxOptions.setAccessToken(const String.fromEnvironment('ACCESS_TOKEN'));
   // Listen before runApp to get geofencing events after a background launch.
-  if (isMobile) {
+  if (!kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS)) {
     final notifications = FlutterLocalNotificationsPlugin();
     // Permission is requested by the geofencing example.
     await notifications.initialize(

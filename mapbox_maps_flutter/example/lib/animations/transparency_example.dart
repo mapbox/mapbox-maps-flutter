@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 // The SDK exports its own Size, which shadows the Flutter geometry Size
@@ -190,8 +191,11 @@ class _TransparencyExampleState extends State<TransparencyExample>
               // The key remounts the platform view when the scene changes,
               // because isOpaque and textureView are create-time only.
               key: ValueKey('map-${_backdrop.name}'),
-              isOpaque: false,
-              textureView: true,
+              isOpaque: kIsWeb ? null : false,
+              textureView:
+                  !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+                  ? true
+                  : null,
               // Avoid flashing the default style before onMapCreated swaps it.
               styleUri: '',
               onMapCreated: _onMapCreated,

@@ -1,0 +1,10 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+
+plugins:
+  mapbox_maps_flutter_lints:
+    path: ../..

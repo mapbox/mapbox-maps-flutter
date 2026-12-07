@@ -1,0 +1,9 @@
+[
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/samples.dart",
+    "line": 12,
+    "column": 17,
+    "message": "'deleteAll' is not supported on web. Add layers and sources directly instead."
+  }
+]

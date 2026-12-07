@@ -192,7 +192,8 @@ class _GesturesExampleState extends State<GesturesExample> {
       gestures.pitch.gestureEvents
           .listen((c) => _logGesture('Pitch', c))
           .asCancelable(),
-      gestures.keyboard.gestureEvents.listen(_onKeyboard).asCancelable(),
+      if (kIsWeb)
+        gestures.keyboard.gestureEvents.listen(_onKeyboard).asCancelable(),
     ]);
 
     final settings = await mapboxMap.gestures.getSettings();

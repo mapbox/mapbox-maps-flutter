@@ -1,0 +1,23 @@
+name: lints_fixture_behaviors
+description: "Samples that trigger each diagnostic of mapbox_maps_flutter_lints."
+publish_to: 'none'
+
+environment:
+  sdk: ">=3.12.0 <4.0.0"
+  flutter: ">=3.44.2"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  mapbox_maps_flutter:
+    path: ../../../mapbox_maps_flutter
+
+# The plugin package is not a workspace member, so this project cannot join
+# the workspace. These overrides use the local federated packages.
+dependency_overrides:
+  mapbox_maps_flutter_mobile:
+    path: ../../../mapbox_maps_flutter_mobile
+  mapbox_maps_flutter_platform_interface:
+    path: ../../../mapbox_maps_flutter_platform_interface
+  mapbox_maps_flutter_web:
+    path: ../../../mapbox_maps_flutter_web

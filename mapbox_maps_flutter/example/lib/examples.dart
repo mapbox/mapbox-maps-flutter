@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 
 import 'animations/animated_route_example.dart';
@@ -21,7 +22,7 @@ import 'getting_started/simple_map_example.dart';
 import 'interaction/annotations_example.dart';
 import 'interaction/gestures_example.dart';
 import 'interaction/overlay_playground_example.dart';
-import 'platform.dart' show isMobile, isWeb;
+import 'platform.dart' show isWeb;
 import 'platform/debug_options_example.dart';
 import 'platform/geofencing_example.dart';
 import 'platform/map_interface_example.dart';
@@ -38,7 +39,7 @@ import 'styles/style_images_example.dart';
 
 /// Examples available on the current platform.
 ///
-/// An entry guarded by [isMobile] uses an API with no web implementation. An
+/// An entry guarded by `!kIsWeb` uses an API with no web implementation. An
 /// example where only a part is native-only stays listed, and disables that
 /// part.
 final List<Example> examples = [
@@ -239,7 +240,7 @@ final List<Example> examples = [
         'or a single ModelSource.',
     builder: (_) => const ModelComparisonExample(),
   ),
-  if (isMobile)
+  if (!kIsWeb)
     Example(
       slug: 'annotations',
       category: ExampleCategory.interaction,
@@ -250,7 +251,7 @@ final List<Example> examples = [
           'events.',
       builder: (_) => const AnnotationsExample(),
     ),
-  if (isMobile)
+  if (!kIsWeb)
     Example(
       slug: 'circle_annotations',
       category: ExampleCategory.docs,
@@ -319,7 +320,7 @@ final List<Example> examples = [
     builder: (_) => const DebugOptionsExample(),
   ),
   // These APIs have no web implementation.
-  if (isMobile) ...[
+  if (!kIsWeb) ...[
     Example(
       slug: 'offline',
       category: ExampleCategory.docs,

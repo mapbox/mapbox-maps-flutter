@@ -11,6 +11,7 @@ enum RecorderState { idle, recording, replaying, replayingPaused }
 
 /// Records and replays map interactions, which is useful when debugging or
 /// performance testing.
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class MapRecorderExample extends StatefulWidget {
   const MapRecorderExample({super.key});
 
@@ -18,6 +19,8 @@ class MapRecorderExample extends StatefulWidget {
   State<MapRecorderExample> createState() => _MapRecorderExampleState();
 }
 
+// The catalog lists this page only on Android and iOS.
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class _MapRecorderExampleState extends State<MapRecorderExample> {
   MapboxMap? _mapboxMap;
   Uint8List? _recordedSequence;

@@ -1,0 +1,23 @@
+[
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/samples.dart",
+    "line": 16,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  }
+]

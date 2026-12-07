@@ -14,6 +14,8 @@ const _radius = 100.0;
 
 /// Tap the map to monitor a circle around the tap. Move the simulator's
 /// location into it to get entry, dwell, and exit events.
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class GeofencingExample extends StatefulWidget {
   const GeofencingExample({super.key});
 
@@ -21,6 +23,9 @@ class GeofencingExample extends StatefulWidget {
   State<GeofencingExample> createState() => _GeofencingExampleState();
 }
 
+// The catalog lists this page only on Android and iOS.
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class _GeofencingExampleState extends State<GeofencingExample> {
   final _service = GeofencingService.instance;
   final _viewportController = ViewportController();

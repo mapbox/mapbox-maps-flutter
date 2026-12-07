@@ -1,0 +1,128 @@
+[
+  {
+    "code": "unsupported_on_android",
+    "path": "apps/mobile/lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "apps/mobile/lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "apps/mobile/lib/samples.dart",
+    "line": 16,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "apps/web/lib/samples.dart",
+    "line": 12,
+    "column": 17,
+    "message": "'deleteAll' is not supported on web. Add layers and sources directly instead."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "packages/shared_all/lib/samples.dart",
+    "line": 13,
+    "column": 17,
+    "message": "'deleteAll' is not supported on web. Add layers and sources directly instead."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "packages/shared_all/lib/samples.dart",
+    "line": 15,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/shared_all/lib/samples.dart",
+    "line": 15,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/shared_all/lib/samples.dart",
+    "line": 17,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "packages/shared_mobile/lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/shared_mobile/lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/shared_mobile/lib/samples.dart",
+    "line": 16,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "packages/transitive_mobile/lib/samples.dart",
+    "line": 15,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/transitive_mobile/lib/samples.dart",
+    "line": 15,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/transitive_mobile/lib/samples.dart",
+    "line": 17,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "packages/unused/lib/samples.dart",
+    "line": 12,
+    "column": 17,
+    "message": "'deleteAll' is not supported on web. Add layers and sources directly instead."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "packages/unused/lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/unused/lib/samples.dart",
+    "line": 14,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "packages/unused/lib/samples.dart",
+    "line": 16,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  }
+]

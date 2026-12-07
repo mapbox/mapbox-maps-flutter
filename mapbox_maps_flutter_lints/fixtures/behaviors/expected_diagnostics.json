@@ -1,0 +1,1010 @@
+[
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 20,
+    "column": 3,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/guards.dart",
+    "line": 21,
+    "column": 3,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 21,
+    "column": 3,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 22,
+    "column": 3,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 22,
+    "column": 3,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/guards.dart",
+    "line": 28,
+    "column": 5,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 28,
+    "column": 5,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 32,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/guards.dart",
+    "line": 35,
+    "column": 5,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 35,
+    "column": 5,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 43,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 49,
+    "column": 5,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/guards.dart",
+    "line": 50,
+    "column": 5,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 53,
+    "column": 5,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 53,
+    "column": 5,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 55,
+    "column": 5,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 61,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 68,
+    "column": 7,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 70,
+    "column": 7,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 70,
+    "column": 7,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 72,
+    "column": 7,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 79,
+    "column": 7,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 97,
+    "column": 5,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/guards.dart",
+    "line": 104,
+    "column": 5,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 107,
+    "column": 5,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 110,
+    "column": 5,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 110,
+    "column": 5,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 119,
+    "column": 5,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 126,
+    "column": 30,
+    "message": "'mobileGetter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 131,
+    "column": 15,
+    "message": "'mobileGetter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 140,
+    "column": 29,
+    "message": "'mobileGetter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 181,
+    "column": 3,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/guards.dart",
+    "line": 265,
+    "column": 3,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 265,
+    "column": 3,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 289,
+    "column": 17,
+    "message": "'deleteAll' is not supported on web. Add layers and sources directly instead."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 298,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 299,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 301,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 302,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 304,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 306,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 317,
+    "column": 13,
+    "message": "'textureView' is not supported on iOS. Only Android has a TextureView."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 317,
+    "column": 13,
+    "message": "'textureView' is not supported on web. Only Android has a TextureView."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 318,
+    "column": 13,
+    "message": "'textureView' is not supported on web. Only Android has a TextureView."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 319,
+    "column": 13,
+    "message": "'textureView' is not supported on iOS. Only Android has a TextureView."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/guards.dart",
+    "line": 320,
+    "column": 13,
+    "message": "'textureView' is not supported on iOS. Only Android has a TextureView."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/guards.dart",
+    "line": 320,
+    "column": 13,
+    "message": "'textureView' is not supported on web. Only Android has a TextureView."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/ignored_file.dart",
+    "line": 12,
+    "column": 3,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/ignored_file.dart",
+    "line": 12,
+    "column": 3,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/ignores.dart",
+    "line": 13,
+    "column": 3,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/ignores.dart",
+    "line": 17,
+    "column": 3,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/not_uses.dart",
+    "line": 83,
+    "column": 37,
+    "message": "'getter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/planned_and_reason.dart",
+    "line": 14,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/planned_and_reason.dart",
+    "line": 15,
+    "column": 13,
+    "message": "'reduceMemoryUse' is not yet supported on web. Web does not support this method yet."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/planned_and_reason.dart",
+    "line": 16,
+    "column": 3,
+    "message": "'plannedOnWeb' is not yet supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/planned_and_reason.dart",
+    "line": 21,
+    "column": 3,
+    "message": "'withReason' is not supported on web. Web has no file system."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/planned_and_reason.dart",
+    "line": 22,
+    "column": 14,
+    "message": "'recorder' is not supported on web. Web does not support the map recorder."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/planned_and_reason.dart",
+    "line": 27,
+    "column": 10,
+    "message": "'member' is not yet supported on iOS. The member reason comes first."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/planned_and_reason.dart",
+    "line": 27,
+    "column": 10,
+    "message": "'member' is not supported on web. The member reason comes first."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 16,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 24,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 35,
+    "column": 7,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 38,
+    "column": 7,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 52,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 55,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/unknown_checks.dart",
+    "line": 66,
+    "column": 7,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/unknown_checks.dart",
+    "line": 71,
+    "column": 5,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 78,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/unknown_checks.dart",
+    "line": 85,
+    "column": 5,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 15,
+    "column": 13,
+    "message": "'pitchBy' is not yet supported on iOS. iOS does not support this camera animation yet."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 16,
+    "column": 41,
+    "message": "'createPointAnnotationManager' is not supported on web. Add layers and sources directly instead."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 17,
+    "column": 17,
+    "message": "'deleteAll' is not supported on web. Add layers and sources directly instead."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 19,
+    "column": 27,
+    "message": "'terrainWireframe' is not supported on iOS. iOS does not support this debug view."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/use_forms.dart",
+    "line": 21,
+    "column": 16,
+    "message": "'keyboard' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 21,
+    "column": 16,
+    "message": "'keyboard' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/use_forms.dart",
+    "line": 21,
+    "column": 25,
+    "message": "'gestureEvents' is not supported on Android. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 21,
+    "column": 25,
+    "message": "'gestureEvents' is not supported on iOS. Android and iOS have no keyboard gestures."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 22,
+    "column": 32,
+    "message": "'longTap' is not supported on web. Web does not support long tap interactions."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 27,
+    "column": 3,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 28,
+    "column": 19,
+    "message": "'mobileFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 29,
+    "column": 3,
+    "message": "'mobileGetter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 30,
+    "column": 3,
+    "message": "'mobileSetter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 31,
+    "column": 3,
+    "message": "'mobileVariable' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 32,
+    "column": 3,
+    "message": "'mobileVariable' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 33,
+    "column": 3,
+    "message": "'mobileVariable' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 34,
+    "column": 3,
+    "message": "'mobileVariable' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 35,
+    "column": 5,
+    "message": "'mobileVariable' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 36,
+    "column": 3,
+    "message": "'mobileConstant' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_android",
+    "path": "lib/use_forms.dart",
+    "line": 37,
+    "column": 3,
+    "message": "'webFunction' is not supported on Android."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 37,
+    "column": 3,
+    "message": "'webFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 38,
+    "column": 3,
+    "message": "'androidFunction' is not supported on iOS."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 38,
+    "column": 3,
+    "message": "'androidFunction' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 43,
+    "column": 7,
+    "message": "'method' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 44,
+    "column": 23,
+    "message": "'method' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 45,
+    "column": 7,
+    "message": "'getter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 46,
+    "column": 7,
+    "message": "'setter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 47,
+    "column": 7,
+    "message": "'field' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 48,
+    "column": 7,
+    "message": "'field' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 49,
+    "column": 7,
+    "message": "'field' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 50,
+    "column": 7,
+    "message": "'field' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 51,
+    "column": 9,
+    "message": "'field' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 52,
+    "column": 7,
+    "message": "'nullableField' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 53,
+    "column": 10,
+    "message": "'method' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 54,
+    "column": 10,
+    "message": "'method' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 55,
+    "column": 8,
+    "message": "'method' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 56,
+    "column": 17,
+    "message": "'getter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 62,
+    "column": 7,
+    "message": "'+' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 63,
+    "column": 3,
+    "message": "'-' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 64,
+    "column": 3,
+    "message": "'~' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 65,
+    "column": 7,
+    "message": "'<' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 66,
+    "column": 6,
+    "message": "'[]' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 67,
+    "column": 6,
+    "message": "'[]' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 68,
+    "column": 6,
+    "message": "'call' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 69,
+    "column": 7,
+    "message": "'call' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 74,
+    "column": 3,
+    "message": "'Api.named' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 75,
+    "column": 3,
+    "message": "'Api.create' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 76,
+    "column": 19,
+    "message": "'Api.named' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 77,
+    "column": 12,
+    "message": "'named' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 79,
+    "column": 7,
+    "message": "'staticMethod' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 80,
+    "column": 7,
+    "message": "'staticField' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 81,
+    "column": 7,
+    "message": "'staticField' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 86,
+    "column": 3,
+    "message": "'MobileClass' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 87,
+    "column": 3,
+    "message": "'MobileClass.named' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 88,
+    "column": 3,
+    "message": "'MobileClass.new' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 89,
+    "column": 9,
+    "message": "'MobileConstClass' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 90,
+    "column": 15,
+    "message": "'staticMethod' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 91,
+    "column": 10,
+    "message": "'method' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 92,
+    "column": 3,
+    "message": "'MobileAlias' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 97,
+    "column": 3,
+    "message": "'MobileSubclass' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 103,
+    "column": 11,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 105,
+    "column": 17,
+    "message": "'option' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 110,
+    "column": 11,
+    "message": "'mobile' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 111,
+    "column": 40,
+    "message": "'mobile' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 112,
+    "column": 17,
+    "message": "'mobile' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 113,
+    "column": 20,
+    "message": "'mobile' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 114,
+    "column": 16,
+    "message": "'mobile' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 121,
+    "column": 9,
+    "message": "'mixinMethod' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 122,
+    "column": 5,
+    "message": "'extensionMethod' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 123,
+    "column": 5,
+    "message": "'extensionGetter' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 124,
+    "column": 19,
+    "message": "'extensionMethod' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 125,
+    "column": 6,
+    "message": "'typeMethod' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 130,
+    "column": 13,
+    "message": "'super' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_web",
+    "path": "lib/use_forms.dart",
+    "line": 131,
+    "column": 25,
+    "message": "'named' is not supported on web."
+  },
+  {
+    "code": "unsupported_on_ios",
+    "path": "lib/use_forms.dart",
+    "line": 147,
+    "column": 9,
+    "message": "'pitchBy' is not supported on iOS."
+  }
+]

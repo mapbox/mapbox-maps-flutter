@@ -9,6 +9,8 @@ final _helsinki = Point(coordinates: Position(24.9384, 60.1699));
 
 enum _DownloadState { idle, downloading, canceled, downloaded }
 
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class OfflineMapExample extends StatefulWidget {
   const OfflineMapExample({super.key});
 
@@ -16,6 +18,9 @@ class OfflineMapExample extends StatefulWidget {
   State<OfflineMapExample> createState() => _OfflineMapExampleState();
 }
 
+// The catalog lists this page only on Android and iOS.
+// ignore: experimental_member_use
+@SupportedOn({MapboxPlatform.android, MapboxPlatform.ios})
 class _OfflineMapExampleState extends State<OfflineMapExample> {
   final StreamController<double> _stylePackProgress =
       StreamController.broadcast();

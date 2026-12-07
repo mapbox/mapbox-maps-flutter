@@ -1,9 +1,10 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
-import '../platform.dart';
 import '../scene_scaffold.dart';
 
 /// Every debug overlay the renderer can draw, grouped for the controls panel.
@@ -16,12 +17,12 @@ List<MapWidgetDebugOptions> get _allOptions => [
   MapWidgetDebugOptions.timestamps,
   MapWidgetDebugOptions.collision,
   MapWidgetDebugOptions.overdraw,
-  if (!isWeb) ...[
+  if (!kIsWeb) ...[
     MapWidgetDebugOptions.stencilClip,
     MapWidgetDebugOptions.depthBuffer,
   ],
   MapWidgetDebugOptions.modelBounds,
-  if (isAndroid || isWeb) ...[
+  if (kIsWeb || defaultTargetPlatform == TargetPlatform.android) ...[
     MapWidgetDebugOptions.terrainWireframe,
     MapWidgetDebugOptions.layers2DWireframe,
     MapWidgetDebugOptions.layers3DWireframe,
