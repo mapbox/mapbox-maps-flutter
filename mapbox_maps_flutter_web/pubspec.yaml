@@ -1,6 +1,6 @@
 name: mapbox_maps_flutter_web
 description: Web implementation of the Mapbox Maps Flutter plugin.
-version: 3.38.0-SNAPSHOT-12-04--01-40.git-3c59d79
+version: 3.38.0-SNAPSHOT-12-07--10-52.git-ca4babc
 homepage: https://www.mapbox.com/maps
 repository: https://github.com/mapbox/mapbox-maps-flutter
 issue_tracker: https://github.com/mapbox/mapbox-maps-flutter/issues
@@ -19,7 +19,7 @@ dependencies:
   web: ^1.0.0
   meta: ^1.17.0
   turf: ^0.0.14
-  mapbox_maps_flutter_platform_interface: ^3.38.0-SNAPSHOT-12-04--01-40.git-3c59d79
+  mapbox_maps_flutter_platform_interface: ^3.38.0-SNAPSHOT-12-07--10-52.git-ca4babc
 
 dev_dependencies:
   flutter_test:
