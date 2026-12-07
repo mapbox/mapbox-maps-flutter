@@ -623,7 +623,7 @@ void main() {
     final dataPath = 'data/path';
     final assetPath = 'asset/path';
     final tileStoreUsageMode = TileStoreUsageMode.DISABLED;
-    final language = "ua";
+    final language = "fi";
     final worldview = "MA";
 
     // when
