@@ -1,6 +1,6 @@
 name: mapbox_maps_flutter_mobile
 description: Interactive, thoroughly customizable maps powered by Mapbox Maps mobile SDKs.
-version: 3.38.0-SNAPSHOT-12-07--10-52.git-ca4babc
+version: 3.38.0-SNAPSHOT-12-08--01-24.git-653b7a4
 homepage: https://github.com/mapbox/mapbox-maps-flutter
 
 environment:
@@ -16,7 +16,7 @@ dependencies:
   typed_data: ^1.3.0
   meta: ^1.17.0
   turf: ^0.0.14
-  mapbox_maps_flutter_platform_interface: ^3.38.0-SNAPSHOT-12-07--10-52.git-ca4babc
+  mapbox_maps_flutter_platform_interface: ^3.38.0-SNAPSHOT-12-08--01-24.git-653b7a4
 
 dev_dependencies:
   integration_test:
