@@ -1,5 +1,8 @@
+// The settings bag implementation uses the deprecated GesturesSettings.
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 import 'package:turf/turf.dart' show Point, Position;
@@ -46,6 +49,223 @@ class GesturesController implements GesturesSettingsPlatformInterface {
       _keyboardController.stream;
 
   @override
+  Future<bool> getPanEnabled() async => _map.dragPan.isEnabled();
+
+  @override
+  Future<void> setPanEnabled(bool value) async {
+    if (value) {
+      _map.dragPan.enable(
+        _hasInertiaAccessors ? _map.dragPan.getInertiaOptions() : null,
+      );
+    } else {
+      _map.dragPan.disable();
+    }
+  }
+
+  @override
+  Future<bool> getPanDecelerationEnabled() async {
+    if (!_hasInertiaAccessors) {
+      return _unsupported('pan.getDecelerationEnabled');
+    }
+    return _map.dragPan.getInertiaOptions().maxSpeed != 0;
+  }
+
+  @override
+  Future<void> setPanDecelerationEnabled(bool value) async {
+    if (!_hasInertiaAccessors) {
+      await _unsupported('pan.setDecelerationEnabled');
+    }
+    final options = _map.dragPan.getInertiaOptions();
+    if (value) {
+      // An unset `maxSpeed` uses the GL JS default.
+      (options as JSObject).delete('maxSpeed'.toJS);
+    } else {
+      // A zero maximum speed gives a zero inertia distance.
+      options.maxSpeed = 0;
+    }
+    _map.dragPan.setInertiaOptions(options);
+  }
+
+  @override
+  Future<PanMode> getPanMode() => _unsupported('pan.getMode');
+
+  @override
+  Future<void> setPanMode(PanMode value) => _unsupported('pan.setMode');
+
+  @override
+  Future<bool> getZoomPinchEnabled() async => _map.touchZoomRotate.isEnabled();
+
+  @override
+  Future<void> setZoomPinchEnabled(bool value) async =>
+      _toggle(value, _map.touchZoomRotate);
+
+  @override
+  Future<bool> getZoomDoubleTapToZoomInEnabled() async =>
+      _map.doubleClickZoom.isEnabled();
+
+  @override
+  Future<void> setZoomDoubleTapToZoomInEnabled(bool value) async =>
+      _toggle(value, _map.doubleClickZoom);
+
+  @override
+  Future<bool> getZoomQuickZoomEnabled() async =>
+      _map.touchZoomRotate.isTapDragZoomEnabled();
+
+  @override
+  Future<void> setZoomQuickZoomEnabled(bool value) async => value
+      ? _map.touchZoomRotate.enableTapDragZoom()
+      : _map.touchZoomRotate.disableTapDragZoom();
+
+  @override
+  Future<bool> getZoomDoubleTapToZoomOutEnabled() =>
+      _unsupported('zoom.getDoubleTapToZoomOutEnabled');
+
+  @override
+  Future<void> setZoomDoubleTapToZoomOutEnabled(bool value) =>
+      _unsupported('zoom.setDoubleTapToZoomOutEnabled');
+
+  @override
+  Future<bool> getZoomScrollZoomEnabled() async => _map.scrollZoom.isEnabled();
+
+  @override
+  Future<void> setZoomScrollZoomEnabled(bool value) async =>
+      _toggle(value, _map.scrollZoom);
+
+  @override
+  Future<bool> getZoomBoxZoomEnabled() async => _map.boxZoom.isEnabled();
+
+  @override
+  Future<void> setZoomBoxZoomEnabled(bool value) async =>
+      _toggle(value, _map.boxZoom);
+
+  @override
+  Future<bool> getZoomPinchDecelerationEnabled() =>
+      _unsupported('zoom.getPinchDecelerationEnabled');
+
+  @override
+  Future<void> setZoomPinchDecelerationEnabled(bool value) =>
+      _unsupported('zoom.setPinchDecelerationEnabled');
+
+  @override
+  Future<double> getZoomDoubleTapZoomAmount() =>
+      _unsupported('zoom.getDoubleTapZoomAmount');
+
+  @override
+  Future<void> setZoomDoubleTapZoomAmount(double value) =>
+      _unsupported('zoom.setDoubleTapZoomAmount');
+
+  @override
+  Future<bool> getRotateEnabled() async => _map.dragRotate.isRotationEnabled();
+
+  @override
+  Future<void> setRotateEnabled(bool value) async {
+    if (value) {
+      _map.dragRotate.enableRotation();
+      _map.touchZoomRotate.enableRotation();
+    } else {
+      _map.dragRotate.disableRotation();
+      _map.touchZoomRotate.disableRotation();
+    }
+  }
+
+  @override
+  Future<bool> getRotateDecelerationEnabled() =>
+      _unsupported('rotate.getDecelerationEnabled');
+
+  @override
+  Future<void> setRotateDecelerationEnabled(bool value) =>
+      _unsupported('rotate.setDecelerationEnabled');
+
+  @override
+  Future<bool> getPitchEnabled() async => _map.touchPitch.isEnabled();
+
+  @override
+  Future<void> setPitchEnabled(bool value) async =>
+      _toggle(value, _map.touchPitch);
+
+  @override
+  Future<bool> getKeyboardPanEnabled() async => _map.keyboard.isPanEnabled();
+
+  @override
+  Future<void> setKeyboardPanEnabled(bool value) async =>
+      value ? _map.keyboard.enablePan() : _map.keyboard.disablePan();
+
+  @override
+  Future<bool> getKeyboardZoomEnabled() async => _map.keyboard.isZoomEnabled();
+
+  @override
+  Future<void> setKeyboardZoomEnabled(bool value) async =>
+      value ? _map.keyboard.enableZoom() : _map.keyboard.disableZoom();
+
+  @override
+  Future<bool> getKeyboardRotateEnabled() async =>
+      _map.keyboard.isBearingEnabled();
+
+  @override
+  Future<void> setKeyboardRotateEnabled(bool value) async =>
+      value ? _map.keyboard.enableBearing() : _map.keyboard.disableBearing();
+
+  @override
+  Future<bool> getKeyboardPitchEnabled() async =>
+      _map.keyboard.isPitchEnabled();
+
+  @override
+  Future<void> setKeyboardPitchEnabled(bool value) async =>
+      value ? _map.keyboard.enablePitch() : _map.keyboard.disablePitch();
+
+  @override
+  Future<ScreenCoordinate?> getZoomFocalPoint() =>
+      _unsupported('zoom.getFocalPoint');
+
+  @override
+  Future<void> setZoomFocalPoint(ScreenCoordinate? value) =>
+      _unsupported('zoom.setFocalPoint');
+
+  @override
+  Future<bool> getRotateSimultaneousPinchZoomEnabled() =>
+      _unsupported('rotate.getSimultaneousPinchZoomEnabled');
+
+  @override
+  Future<void> setRotateSimultaneousPinchZoomEnabled(bool value) =>
+      _unsupported('rotate.setSimultaneousPinchZoomEnabled');
+
+  @override
+  Future<bool> getZoomSimultaneousPanEnabled() =>
+      _unsupported('zoom.getSimultaneousPanEnabled');
+
+  @override
+  Future<void> setZoomSimultaneousPanEnabled(bool value) =>
+      _unsupported('zoom.setSimultaneousPanEnabled');
+
+  @override
+  Future<bool> getPitchSimultaneousRotateEnabled() async =>
+      _map.dragRotate.isPitchEnabled();
+
+  @override
+  Future<void> setPitchSimultaneousRotateEnabled(bool value) async =>
+      value ? _map.dragRotate.enablePitch() : _map.dragRotate.disablePitch();
+
+  @override
+  Future<bool> getZoomIncreasePinchThresholdWhenRotating() =>
+      _unsupported('zoom.getIncreasePinchThresholdWhenRotating');
+
+  @override
+  Future<void> setZoomIncreasePinchThresholdWhenRotating(bool value) =>
+      _unsupported('zoom.setIncreasePinchThresholdWhenRotating');
+
+  static void _toggle(bool value, JSGestureHandler handler) =>
+      value ? handler.enable() : handler.disable();
+
+  /// GL JS versions before the inertia accessors do not have
+  /// `getInertiaOptions` and `setInertiaOptions`.
+  bool get _hasInertiaAccessors =>
+      (_map.dragPan as JSObject).has('getInertiaOptions');
+
+  static Future<Never> _unsupported(String method) => Future.error(
+    UnsupportedError('Gestures $method is not supported on web.'),
+  );
+
+  @override
   Future<GesturesSettings> getSettings() => Future.value(
     GesturesSettings(
       scrollEnabled: _map.dragPan.isEnabled(),
@@ -65,59 +285,44 @@ class GesturesController implements GesturesSettingsPlatformInterface {
 
   @override
   Future<void> updateSettings(GesturesSettings settings) async {
-    void apply(bool? value, JSGestureHandler handler) {
-      if (value == null) return;
-      value ? handler.enable() : handler.disable();
+    if (settings.scrollEnabled case final value?) {
+      await setPanEnabled(value);
+      value ? _map.keyboard.enablePan() : _map.keyboard.disablePan();
     }
-
-    apply(settings.scrollEnabled, _map.dragPan);
-    apply(settings.pinchToZoomEnabled, _map.touchZoomRotate);
-
-    if (settings.rotateEnabled != null) {
-      settings.rotateEnabled!
-          ? _map.dragRotate.enableRotation()
-          : _map.dragRotate.disableRotation();
+    if (settings.pinchToZoomEnabled case final value?) {
+      _toggle(value, _map.touchZoomRotate);
     }
-    // Touch two-finger rotate lives inside `touchZoomRotate`; toggle its
-    // rotation portion so pinch-zoom keeps working when rotate is off.
-    if (settings.rotateEnabled != null) {
-      settings.rotateEnabled!
-          ? _map.touchZoomRotate.enableRotation()
-          : _map.touchZoomRotate.disableRotation();
+    if (settings.rotateEnabled case final value?) {
+      if (value) {
+        _map.dragRotate.enableRotation();
+        _map.touchZoomRotate.enableRotation();
+        _map.keyboard.enableBearing();
+      } else {
+        _map.dragRotate.disableRotation();
+        _map.touchZoomRotate.disableRotation();
+        _map.keyboard.disableBearing();
+      }
     }
-    if (settings.pitchWithRotateEnabled != null) {
-      settings.pitchWithRotateEnabled!
-          ? _map.dragRotate.enablePitch()
-          : _map.dragRotate.disablePitch();
+    if (settings.pitchWithRotateEnabled case final value?) {
+      await setPitchSimultaneousRotateEnabled(value);
     }
-    apply(settings.pitchEnabled, _map.touchPitch);
-    apply(settings.doubleTapToZoomInEnabled, _map.doubleClickZoom);
-    apply(settings.scrollZoomEnabled, _map.scrollZoom);
-    apply(settings.boxZoomEnabled, _map.boxZoom);
-    // Double-tap-and-drag zoom has no dedicated mobile equivalent beyond
-    // `quickZoomEnabled`; wire it to that flag on web.
-    if (settings.quickZoomEnabled != null) {
-      settings.quickZoomEnabled!
+    if (settings.pitchEnabled case final value?) {
+      _toggle(value, _map.touchPitch);
+      value ? _map.keyboard.enablePitch() : _map.keyboard.disablePitch();
+    }
+    if (settings.doubleTapToZoomInEnabled case final value?) {
+      _toggle(value, _map.doubleClickZoom);
+    }
+    if (settings.scrollZoomEnabled case final value?) {
+      _toggle(value, _map.scrollZoom);
+    }
+    if (settings.boxZoomEnabled case final value?) {
+      _toggle(value, _map.boxZoom);
+    }
+    if (settings.quickZoomEnabled case final value?) {
+      value
           ? _map.touchZoomRotate.enableTapDragZoom()
           : _map.touchZoomRotate.disableTapDragZoom();
-    }
-
-    // Keyboard pan/rotate(bearing)/pitch each have their own sub-toggle,
-    // mirroring the pointer/touch gestures they stand in for.
-    if (settings.scrollEnabled != null) {
-      settings.scrollEnabled!
-          ? _map.keyboard.enablePan()
-          : _map.keyboard.disablePan();
-    }
-    if (settings.rotateEnabled != null) {
-      settings.rotateEnabled!
-          ? _map.keyboard.enableBearing()
-          : _map.keyboard.disableBearing();
-    }
-    if (settings.pitchEnabled != null) {
-      settings.pitchEnabled!
-          ? _map.keyboard.enablePitch()
-          : _map.keyboard.disablePitch();
     }
   }
 

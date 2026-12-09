@@ -1,5 +1,8 @@
+// The settings bag tests cover the deprecated GesturesSettings API.
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 import 'dart:js_interop';
+import 'dart:js_interop_unsafe';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -466,5 +469,183 @@ void main() {
       isFalse,
       reason: 'tap-drag-zoom must stop once quickZoomEnabled is disabled',
     );
+  });
+
+  group('per-handler settings', () {
+    Future<(JSMap, GesturesController)> pumpController(
+      PatrolIntegrationTester $,
+    ) async {
+      await pumpMapTree(
+        $.tester,
+        (onCreated) => MaterialApp(
+          home: Scaffold(
+            body: MapWebWidget(
+              styleUri: 'mapbox://styles/mapbox/standard',
+              viewport: _viewport,
+              onMapCreated: onCreated,
+            ),
+          ),
+        ),
+      );
+      final map = currentMap($.tester)!;
+      return (map, GesturesController(map));
+    }
+
+    // `dragRotate.isEnabled()` is true when either sub-toggle is on, so the
+    // checks below read `dragRotate.isPitchEnabled()`.
+    patrolTest('pitch.enabled false turns off touch pitch only', ($) async {
+      final (map, gestures) = await pumpController($);
+
+      await gestures.setPitchEnabled(false);
+
+      expect(await gestures.getPitchEnabled(), isFalse);
+      expect(map.touchPitch.isEnabled(), isFalse);
+      expect(map.dragRotate.isPitchEnabled(), isTrue);
+      expect(map.keyboard.isPitchEnabled(), isTrue);
+
+      await gestures.setPitchEnabled(true);
+      expect(map.touchPitch.isEnabled(), isTrue);
+    });
+
+    patrolTest(
+      'pitch simultaneousRotateEnabled false turns off ctrl+drag pitch only',
+      ($) async {
+        final (map, gestures) = await pumpController($);
+
+        await gestures.setPitchEnabled(true);
+        await gestures.setPitchSimultaneousRotateEnabled(false);
+
+        expect(await gestures.getPitchSimultaneousRotateEnabled(), isFalse);
+        expect(map.dragRotate.isPitchEnabled(), isFalse);
+        expect(map.touchPitch.isEnabled(), isTrue);
+
+        await gestures.setPitchEnabled(false);
+        await gestures.setPitchSimultaneousRotateEnabled(true);
+        expect(await gestures.getPitchSimultaneousRotateEnabled(), isTrue);
+        expect(map.dragRotate.isPitchEnabled(), isTrue);
+      },
+    );
+
+    patrolTest('pan.decelerationEnabled survives a pan disable and enable', (
+      $,
+    ) async {
+      final (map, gestures) = await pumpController($);
+
+      // GL JS versions before the inertia accessors cannot read or write
+      // the pan deceleration, but pan can still turn off and on.
+      if (!(map.dragPan as JSObject).has('getInertiaOptions')) {
+        await expectLater(
+          gestures.setPanDecelerationEnabled(false),
+          throwsUnsupportedError,
+        );
+        await gestures.setPanEnabled(false);
+        expect(await gestures.getPanEnabled(), isFalse);
+        await gestures.setPanEnabled(true);
+        expect(await gestures.getPanEnabled(), isTrue);
+        return;
+      }
+
+      await gestures.setPanDecelerationEnabled(false);
+      await gestures.setPanEnabled(false);
+      expect(await gestures.getPanEnabled(), isFalse);
+      await gestures.setPanEnabled(true);
+
+      expect(await gestures.getPanEnabled(), isTrue);
+      expect(await gestures.getPanDecelerationEnabled(), isFalse);
+
+      await gestures.setPanDecelerationEnabled(true);
+      expect(await gestures.getPanDecelerationEnabled(), isTrue);
+    });
+
+    patrolTest('axis and keyboard flags drive separate GL JS toggles', (
+      $,
+    ) async {
+      final (map, gestures) = await pumpController($);
+
+      await gestures.setPanEnabled(false);
+      await gestures.setRotateEnabled(false);
+      expect(map.dragPan.isEnabled(), isFalse);
+      expect(map.dragRotate.isRotationEnabled(), isFalse);
+      expect(map.touchZoomRotate.isRotationEnabled(), isFalse);
+      expect(map.keyboard.isPanEnabled(), isTrue);
+      expect(map.keyboard.isBearingEnabled(), isTrue);
+
+      for (final (set, get, read) in [
+        (
+          gestures.setKeyboardPanEnabled,
+          gestures.getKeyboardPanEnabled,
+          () => map.keyboard.isPanEnabled(),
+        ),
+        (
+          gestures.setKeyboardZoomEnabled,
+          gestures.getKeyboardZoomEnabled,
+          () => map.keyboard.isZoomEnabled(),
+        ),
+        (
+          gestures.setKeyboardRotateEnabled,
+          gestures.getKeyboardRotateEnabled,
+          () => map.keyboard.isBearingEnabled(),
+        ),
+        (
+          gestures.setKeyboardPitchEnabled,
+          gestures.getKeyboardPitchEnabled,
+          () => map.keyboard.isPitchEnabled(),
+        ),
+      ]) {
+        await set(false);
+        expect(await get(), isFalse);
+        expect(read(), isFalse);
+        await set(true);
+        expect(await get(), isTrue);
+      }
+    });
+
+    patrolTest('mobile-only settings throw UnsupportedError', ($) async {
+      final (_, g) = await pumpController($);
+      final calls = <String, Future<Object?> Function()>{
+        'getPanMode': g.getPanMode,
+        'setPanMode': () => g.setPanMode(PanMode.HORIZONTAL),
+        'getZoomDoubleTapToZoomOutEnabled': g.getZoomDoubleTapToZoomOutEnabled,
+        'setZoomDoubleTapToZoomOutEnabled': () =>
+            g.setZoomDoubleTapToZoomOutEnabled(true),
+        'getZoomPinchDecelerationEnabled': g.getZoomPinchDecelerationEnabled,
+        'setZoomPinchDecelerationEnabled': () =>
+            g.setZoomPinchDecelerationEnabled(true),
+        'getZoomDoubleTapZoomAmount': g.getZoomDoubleTapZoomAmount,
+        'setZoomDoubleTapZoomAmount': () => g.setZoomDoubleTapZoomAmount(1),
+        'getRotateDecelerationEnabled': g.getRotateDecelerationEnabled,
+        'setRotateDecelerationEnabled': () =>
+            g.setRotateDecelerationEnabled(true),
+        'getZoomFocalPoint': g.getZoomFocalPoint,
+        'setZoomFocalPoint': () => g.setZoomFocalPoint(null),
+        'getRotateSimultaneousPinchZoomEnabled':
+            g.getRotateSimultaneousPinchZoomEnabled,
+        'setRotateSimultaneousPinchZoomEnabled': () =>
+            g.setRotateSimultaneousPinchZoomEnabled(true),
+        'getZoomSimultaneousPanEnabled': g.getZoomSimultaneousPanEnabled,
+        'setZoomSimultaneousPanEnabled': () =>
+            g.setZoomSimultaneousPanEnabled(true),
+        'getZoomIncreasePinchThresholdWhenRotating':
+            g.getZoomIncreasePinchThresholdWhenRotating,
+        'setZoomIncreasePinchThresholdWhenRotating': () =>
+            g.setZoomIncreasePinchThresholdWhenRotating(true),
+      };
+      for (final MapEntry(:key, :value) in calls.entries) {
+        await expectLater(value(), throwsUnsupportedError, reason: key);
+      }
+    });
+
+    patrolTest('deprecated pitchEnabled leaves ctrl+drag pitch unchanged', (
+      $,
+    ) async {
+      final (map, gestures) = await pumpController($);
+      final before = map.dragRotate.isPitchEnabled();
+
+      await gestures.updateSettings(GesturesSettings(pitchEnabled: false));
+
+      expect(map.dragRotate.isPitchEnabled(), before);
+      expect(map.touchPitch.isEnabled(), isFalse);
+      expect(await gestures.getPitchEnabled(), isFalse);
+    });
   });
 }

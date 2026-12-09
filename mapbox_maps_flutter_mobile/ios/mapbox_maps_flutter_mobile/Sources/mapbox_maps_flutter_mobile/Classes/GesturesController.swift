@@ -39,7 +39,7 @@ private final class PitchEventStream: PitchEventsStreamHandler, GestureEventStre
     override func onCancel(withArguments _: Any?) { sink = nil }
 }
 
-final class GesturesController: NSObject, GesturesSettingsInterface, UIGestureRecognizerDelegate {
+final class GesturesController: NSObject, UIGestureRecognizerDelegate {
 
     private let mapView: MapView
     private let messenger: SuffixBinaryMessenger
@@ -119,89 +119,92 @@ final class GesturesController: NSObject, GesturesSettingsInterface, UIGestureRe
         guard sender.state == .began || sender.state == .changed || sender.state == .ended else { return }
         pitchStream.send(makeContext(at: sender.location(in: mapView), state: sender.state))
     }
+}
 
-    func updateSettings(settings: GesturesSettings) throws {
-        if let panEnabled = settings.scrollEnabled {
-            mapView.gestures.options.panEnabled = panEnabled
+extension GesturesController: _GesturesSettingsMessenger {
+
+    private static func unsupported(_ name: String) -> FlutterError {
+        FlutterError(code: "unsupported_gesture_setting", message: "\(name) is not supported on iOS.", details: nil)
+    }
+
+    func getPanEnabled() throws -> Bool { mapView.gestures.options.panEnabled }
+    func setPanEnabled(value: Bool) throws { mapView.gestures.options.panEnabled = value }
+
+    func getPanDecelerationEnabled() throws -> Bool { mapView.gestures.options.panDecelerationFactor > 0.0 }
+    func setPanDecelerationEnabled(value: Bool) throws {
+        mapView.gestures.options.panDecelerationFactor = value ? UIScrollView.DecelerationRate.normal.rawValue : 0.0
+    }
+
+    func getPanMode() throws -> PanMode {
+        switch mapView.gestures.options.panMode {
+        case .horizontal: return .hORIZONTAL
+        case .vertical: return .vERTICAL
+        case .horizontalAndVertical: return .hORIZONTALANDVERTICAL
         }
-        if let rotateEnabled = settings.rotateEnabled {
-            mapView.gestures.options.rotateEnabled = rotateEnabled
-        }
-        if let simultaneousRotateAndPinchZoomEnabled = settings.simultaneousRotateAndPinchToZoomEnabled {
-            mapView.gestures.options.simultaneousRotateAndPinchZoomEnabled = simultaneousRotateAndPinchZoomEnabled
-        }
-        if let pinchPanEnabled = settings.pinchPanEnabled {
-            mapView.gestures.options.pinchPanEnabled = pinchPanEnabled
-        }
-        if let pitchEnabled = settings.pitchEnabled {
-            mapView.gestures.options.pitchEnabled = pitchEnabled
-        }
-        if let doubleTapToZoomInEnabled = settings.doubleTapToZoomInEnabled {
-            mapView.gestures.options.doubleTapToZoomInEnabled = doubleTapToZoomInEnabled
-        }
-        if let doubleTouchToZoomOutEnabled = settings.doubleTouchToZoomOutEnabled {
-            mapView.gestures.options.doubleTouchToZoomOutEnabled = doubleTouchToZoomOutEnabled
-        }
-        if let quickZoomEnabled = settings.quickZoomEnabled {
-            mapView.gestures.options.quickZoomEnabled = quickZoomEnabled
-        }
-        if let pinchZoomEnabled = settings.pinchToZoomEnabled {
-            mapView.gestures.options.pinchZoomEnabled = pinchZoomEnabled
-        }
-        if let scrollDecelerationEnabled = settings.scrollDecelerationEnabled {
-            mapView.gestures.options.panDecelerationFactor = scrollDecelerationEnabled
-                ? UIScrollView.DecelerationRate.normal.rawValue
-                : 0.0
-        }
-        if let scrollMode = settings.scrollMode {
-            switch scrollMode {
-            case .hORIZONTAL:
-                mapView.gestures.options.panMode = PanMode.horizontal
-            case .vERTICAL:
-                mapView.gestures.options.panMode = PanMode.vertical
-            case .hORIZONTALANDVERTICAL:
-                mapView.gestures.options.panMode = PanMode.horizontalAndVertical
-            }
-        }
-        if let focalPoint = settings.focalPoint {
-            mapView.gestures.options.focalPoint = CGPoint(x: focalPoint.x, y: focalPoint.y)
+    }
+    func setPanMode(value: PanMode) throws {
+        switch value {
+        case .hORIZONTAL: mapView.gestures.options.panMode = MapboxMaps.PanMode.horizontal
+        case .vERTICAL: mapView.gestures.options.panMode = MapboxMaps.PanMode.vertical
+        case .hORIZONTALANDVERTICAL: mapView.gestures.options.panMode = MapboxMaps.PanMode.horizontalAndVertical
         }
     }
 
-    func getSettings() throws -> GesturesSettings {
-        let options = mapView.gestures.options
-        let scrollMode: ScrollMode
-        switch options.panMode {
-        case .horizontal:
-            scrollMode = .hORIZONTAL
-        case .vertical:
-            scrollMode = .vERTICAL
-        case .horizontalAndVertical:
-            scrollMode = .hORIZONTALANDVERTICAL
-        }
-        var focalPoint: ScreenCoordinate?
-        if let focalPointSet = options.focalPoint {
-            focalPoint = ScreenCoordinate(x: focalPointSet.x, y: focalPointSet.y)
-        }
+    func getPinchToZoomEnabled() throws -> Bool { mapView.gestures.options.pinchZoomEnabled }
+    func setPinchToZoomEnabled(value: Bool) throws { mapView.gestures.options.pinchZoomEnabled = value }
 
-        return GesturesSettings(
-            rotateEnabled: options.rotateEnabled,
-            pinchToZoomEnabled: options.pinchZoomEnabled,
-            scrollEnabled: options.panEnabled,
-            simultaneousRotateAndPinchToZoomEnabled: options.rotateEnabled,
-            pitchEnabled: options.pitchEnabled,
-            scrollMode: scrollMode,
-            doubleTapToZoomInEnabled: options.doubleTapToZoomInEnabled,
-            doubleTouchToZoomOutEnabled: options.doubleTouchToZoomOutEnabled,
-            quickZoomEnabled: options.quickZoomEnabled,
-            focalPoint: focalPoint,
-            pinchToZoomDecelerationEnabled: false,
-            rotateDecelerationEnabled: false,
-            scrollDecelerationEnabled: options.panDecelerationFactor > 0.0,
-            increaseRotateThresholdWhenPinchingToZoom: false,
-            increasePinchToZoomThresholdWhenRotating: false,
-            zoomAnimationAmount: 0,
-            pinchPanEnabled: options.pinchPanEnabled
-        )
+    func getDoubleTapToZoomInEnabled() throws -> Bool { mapView.gestures.options.doubleTapToZoomInEnabled }
+    func setDoubleTapToZoomInEnabled(value: Bool) throws { mapView.gestures.options.doubleTapToZoomInEnabled = value }
+
+    func getQuickZoomEnabled() throws -> Bool { mapView.gestures.options.quickZoomEnabled }
+    func setQuickZoomEnabled(value: Bool) throws { mapView.gestures.options.quickZoomEnabled = value }
+
+    func getDoubleTouchToZoomOutEnabled() throws -> Bool { mapView.gestures.options.doubleTouchToZoomOutEnabled }
+    func setDoubleTouchToZoomOutEnabled(value: Bool) throws { mapView.gestures.options.doubleTouchToZoomOutEnabled = value }
+
+    func getPinchToZoomDecelerationEnabled() throws -> Bool { throw Self.unsupported("pinchToZoomDecelerationEnabled") }
+    func setPinchToZoomDecelerationEnabled(value: Bool) throws { throw Self.unsupported("pinchToZoomDecelerationEnabled") }
+
+    func getZoomAnimationAmount() throws -> Double { throw Self.unsupported("zoomAnimationAmount") }
+    func setZoomAnimationAmount(value: Double) throws { throw Self.unsupported("zoomAnimationAmount") }
+
+    func getRotateEnabled() throws -> Bool { mapView.gestures.options.rotateEnabled }
+    func setRotateEnabled(value: Bool) throws { mapView.gestures.options.rotateEnabled = value }
+
+    func getRotateDecelerationEnabled() throws -> Bool { throw Self.unsupported("rotateDecelerationEnabled") }
+    func setRotateDecelerationEnabled(value: Bool) throws { throw Self.unsupported("rotateDecelerationEnabled") }
+
+    func getPitchEnabled() throws -> Bool { mapView.gestures.options.pitchEnabled }
+    func setPitchEnabled(value: Bool) throws { mapView.gestures.options.pitchEnabled = value }
+
+    func getFocalPoint() throws -> ScreenCoordinate? {
+        mapView.gestures.options.focalPoint.map { ScreenCoordinate(x: $0.x, y: $0.y) }
+    }
+    func setFocalPoint(value: ScreenCoordinate?) throws {
+        mapView.gestures.options.focalPoint = value.map { CGPoint(x: $0.x, y: $0.y) }
+    }
+
+    func getSimultaneousRotateAndPinchZoomEnabled() throws -> Bool {
+        mapView.gestures.options.simultaneousRotateAndPinchZoomEnabled
+    }
+    func setSimultaneousRotateAndPinchZoomEnabled(value: Bool) throws {
+        mapView.gestures.options.simultaneousRotateAndPinchZoomEnabled = value
+    }
+
+    func getPinchPanEnabled() throws -> Bool { mapView.gestures.options.pinchPanEnabled }
+    func setPinchPanEnabled(value: Bool) throws { mapView.gestures.options.pinchPanEnabled = value }
+
+    func getIncreasePinchToZoomThresholdWhenRotating() throws -> Bool {
+        throw Self.unsupported("increasePinchToZoomThresholdWhenRotating")
+    }
+    func setIncreasePinchToZoomThresholdWhenRotating(value: Bool) throws {
+        throw Self.unsupported("increasePinchToZoomThresholdWhenRotating")
+    }
+
+    func getIncreaseRotateThresholdWhenPinchingToZoom() throws -> Bool {
+        throw Self.unsupported("increaseRotateThresholdWhenPinchingToZoom")
+    }
+    func setIncreaseRotateThresholdWhenPinchingToZoom(value: Bool) throws {
+        throw Self.unsupported("increaseRotateThresholdWhenPinchingToZoom")
     }
 }

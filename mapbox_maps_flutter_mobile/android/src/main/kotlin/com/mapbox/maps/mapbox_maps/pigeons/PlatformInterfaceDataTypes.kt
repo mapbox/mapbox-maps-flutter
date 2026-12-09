@@ -922,7 +922,7 @@ enum class OrnamentPosition(val raw: Int) {
  * Configures the directions in which the map is allowed to move during a scroll gesture.
  * Default value: "horizontal-and-vertical".
  */
-enum class ScrollMode(val raw: Int) {
+enum class PanMode(val raw: Int) {
   /** The map may only move horizontally. */
   HORIZONTAL(0),
   /** The map may only move vertically. */
@@ -931,7 +931,7 @@ enum class ScrollMode(val raw: Int) {
   HORIZONTAL_AND_VERTICAL(2);
 
   companion object {
-    fun ofRaw(raw: Int): ScrollMode? {
+    fun ofRaw(raw: Int): PanMode? {
       return values().firstOrNull { it.raw == raw }
     }
   }
@@ -2735,6 +2735,8 @@ data class TransitionOptions(
 /**
  * Gesture configuration allows to control the user touch interaction.
  *
+ * Deprecated: Use the get and set methods on `GesturesSettingsManager` and its gesture objects instead.
+ *
  * Generated class from Pigeon that represents data sent in messages.
  */
 data class GesturesSettings(
@@ -2770,7 +2772,7 @@ data class GesturesSettings(
    */
   val pitchEnabled: Boolean? = null,
   /** Configures the directions in which the map is allowed to move during a scroll gesture. */
-  val scrollMode: ScrollMode? = null,
+  val scrollMode: PanMode? = null,
   /** Whether double tapping the map with one touch results in a zoom-in animation. */
   val doubleTapToZoomInEnabled: Boolean? = null,
   /** Whether single tapping the map with two touches results in a zoom-out animation. */
@@ -2826,7 +2828,7 @@ data class GesturesSettings(
       val scrollEnabled = pigeonVar_list[2] as Boolean?
       val simultaneousRotateAndPinchToZoomEnabled = pigeonVar_list[3] as Boolean?
       val pitchEnabled = pigeonVar_list[4] as Boolean?
-      val scrollMode = pigeonVar_list[5] as ScrollMode?
+      val scrollMode = pigeonVar_list[5] as PanMode?
       val doubleTapToZoomInEnabled = pigeonVar_list[6] as Boolean?
       val doubleTouchToZoomOutEnabled = pigeonVar_list[7] as Boolean?
       val quickZoomEnabled = pigeonVar_list[8] as Boolean?

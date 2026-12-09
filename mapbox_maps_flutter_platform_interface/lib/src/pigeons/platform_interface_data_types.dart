@@ -645,7 +645,7 @@ enum OrnamentPosition { TOP_LEFT, TOP_RIGHT, BOTTOM_RIGHT, BOTTOM_LEFT }
 
 /// Configures the directions in which the map is allowed to move during a scroll gesture.
 /// Default value: "horizontal-and-vertical".
-enum ScrollMode {
+enum PanMode {
   /// The map may only move horizontally.
   HORIZONTAL,
 
@@ -2672,6 +2672,11 @@ class TransitionOptions {
 }
 
 /// Gesture configuration allows to control the user touch interaction.
+///
+/// Deprecated: Use the get and set methods on `GesturesSettingsManager` and its gesture objects instead.
+@Deprecated(
+  "Use the get and set methods on GesturesSettingsManager and its gesture objects instead.",
+)
 class GesturesSettings {
   GesturesSettings({
     this.rotateEnabled,
@@ -2725,7 +2730,7 @@ class GesturesSettings {
   bool? pitchEnabled;
 
   /// Configures the directions in which the map is allowed to move during a scroll gesture.
-  ScrollMode? scrollMode;
+  PanMode? scrollMode;
 
   /// Whether double tapping the map with one touch results in a zoom-in animation.
   bool? doubleTapToZoomInEnabled;
@@ -2826,7 +2831,7 @@ class GesturesSettings {
       scrollEnabled: result[2] as bool?,
       simultaneousRotateAndPinchToZoomEnabled: result[3] as bool?,
       pitchEnabled: result[4] as bool?,
-      scrollMode: result[5] as ScrollMode?,
+      scrollMode: result[5] as PanMode?,
       doubleTapToZoomInEnabled: result[6] as bool?,
       doubleTouchToZoomOutEnabled: result[7] as bool?,
       quickZoomEnabled: result[8] as bool?,

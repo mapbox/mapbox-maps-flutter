@@ -555,7 +555,7 @@ enum OrnamentPosition: Int {
 
 /// Configures the directions in which the map is allowed to move during a scroll gesture.
 /// Default value: "horizontal-and-vertical".
-enum ScrollMode: Int {
+enum PanMode: Int {
   /// The map may only move horizontally.
   case hORIZONTAL = 0
   /// The map may only move vertically.
@@ -1919,6 +1919,8 @@ struct TransitionOptions {
 
 /// Gesture configuration allows to control the user touch interaction.
 ///
+/// Deprecated: Use the get and set methods on `GesturesSettingsManager` and its gesture objects instead.
+///
 /// Generated class from Pigeon that represents data sent in messages.
 struct GesturesSettings {
   /// Whether the rotate gesture is enabled.
@@ -1945,7 +1947,7 @@ struct GesturesSettings {
   /// affect ctrl+drag pitch; see [pitchWithRotateEnabled] for that.
   var pitchEnabled: Bool? = nil
   /// Configures the directions in which the map is allowed to move during a scroll gesture.
-  var scrollMode: ScrollMode? = nil
+  var scrollMode: PanMode? = nil
   /// Whether double tapping the map with one touch results in a zoom-in animation.
   var doubleTapToZoomInEnabled: Bool? = nil
   /// Whether single tapping the map with two touches results in a zoom-out animation.
@@ -1994,7 +1996,7 @@ struct GesturesSettings {
     let scrollEnabled: Bool? = nilOrValue(pigeonVar_list[2])
     let simultaneousRotateAndPinchToZoomEnabled: Bool? = nilOrValue(pigeonVar_list[3])
     let pitchEnabled: Bool? = nilOrValue(pigeonVar_list[4])
-    let scrollMode: ScrollMode? = nilOrValue(pigeonVar_list[5])
+    let scrollMode: PanMode? = nilOrValue(pigeonVar_list[5])
     let doubleTapToZoomInEnabled: Bool? = nilOrValue(pigeonVar_list[6])
     let doubleTouchToZoomOutEnabled: Bool? = nilOrValue(pigeonVar_list[7])
     let quickZoomEnabled: Bool? = nilOrValue(pigeonVar_list[8])

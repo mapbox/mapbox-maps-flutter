@@ -67,7 +67,7 @@ private open class SettingsPigeonCodec : StandardMessageCodec() {
       }
       130.toByte() -> {
         return (readValue(buffer) as Long?)?.let {
-          ScrollMode.ofRaw(it.toInt())
+          PanMode.ofRaw(it.toInt())
         }
       }
       131.toByte() -> {
@@ -154,7 +154,7 @@ private open class SettingsPigeonCodec : StandardMessageCodec() {
         stream.write(129)
         writeValue(stream, value.raw)
       }
-      is ScrollMode -> {
+      is PanMode -> {
         stream.write(130)
         writeValue(stream, value.raw)
       }
@@ -223,73 +223,6 @@ private open class SettingsPigeonCodec : StandardMessageCodec() {
   }
 }
 
-/**
- * Gesture configuration allows to control the user touch interaction.
- *
- * `GesturesSettingsPlatformInterface` is implemented by the hand-written
- * `GesturesController` wrapper (which extends this pigeon-generated class
- * and adds the gesture-event streams), not by the pigeon class itself.
- *
- * Generated interface from Pigeon that represents a handler of messages from Flutter.
- */
-interface GesturesSettingsInterface {
-  /**
-   * Returns the currently applied settings, populated with default
-   * values for any fields not explicitly modified via [updateSettings].
-   */
-  fun getSettings(): GesturesSettings
-  /**
-   * Partially updates the configuration, modifying only explicitly provided fields in [settings] while preserving the rest.
-   *
-   * Call [getSettings] to retrieve the full resulting configuration.
-   */
-  fun updateSettings(settings: GesturesSettings)
-
-  companion object {
-    /** The codec used by GesturesSettingsInterface. */
-    val codec: MessageCodec<Any?> by lazy {
-      SettingsPigeonCodec()
-    }
-    /** Sets up an instance of `GesturesSettingsInterface` to handle messages through the `binaryMessenger`. */
-    @JvmOverloads
-    fun setUp(binaryMessenger: BinaryMessenger, api: GesturesSettingsInterface?, messageChannelSuffix: String = "") {
-      val separatedMessageChannelSuffix = if (messageChannelSuffix.isNotEmpty()) ".$messageChannelSuffix" else ""
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.mapbox_maps_flutter.GesturesSettingsInterface.getSettings$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { _, reply ->
-            val wrapped: List<Any?> = try {
-              listOf(api.getSettings())
-            } catch (exception: Throwable) {
-              wrapError(exception)
-            }
-            reply.reply(wrapped)
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
-      run {
-        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.mapbox_maps_flutter.GesturesSettingsInterface.updateSettings$separatedMessageChannelSuffix", codec)
-        if (api != null) {
-          channel.setMessageHandler { message, reply ->
-            val args = message as List<Any?>
-            val settingsArg = args[0] as GesturesSettings
-            val wrapped: List<Any?> = try {
-              api.updateSettings(settingsArg)
-              listOf(null)
-            } catch (exception: Throwable) {
-              wrapError(exception)
-            }
-            reply.reply(wrapped)
-          }
-        } else {
-          channel.setMessageHandler(null)
-        }
-      }
-    }
-  }
-}
 /**
  * Shows a location puck on the map.
  *

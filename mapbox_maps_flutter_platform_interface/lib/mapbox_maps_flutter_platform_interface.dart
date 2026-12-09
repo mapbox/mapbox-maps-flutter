@@ -23,6 +23,7 @@ export 'src/public/map_keyboard_gesture_context.dart';
 export 'src/public/offline_progress_listeners.dart';
 export 'src/public/performance_statistics_listener.dart';
 export 'src/public/platform_support.dart';
+export 'src/public/scroll_mode.dart';
 export 'src/public/style_image.dart';
 export 'src/public/style_projection.dart';
 export 'src/public/viewport/viewport_state.dart';

@@ -116,18 +116,24 @@ class _TransparencyExampleState extends State<TransparencyExample>
 
     if (_backdrop == _Backdrop.sea) {
       // Lock the camera so the coastline stays aligned with the waves.
-      await mapboxMap.gestures.updateSettings(
-        GesturesSettings(
-          rotateEnabled: false,
-          pinchToZoomEnabled: false,
-          scrollEnabled: false,
-          pitchEnabled: false,
-          doubleTapToZoomInEnabled: false,
-          doubleTouchToZoomOutEnabled: false,
-          quickZoomEnabled: false,
-          pinchPanEnabled: false,
-        ),
-      );
+      final gestures = mapboxMap.gestures;
+      await Future.wait([
+        gestures.rotate.setEnabled(false),
+        gestures.zoom.setPinchEnabled(false),
+        gestures.pan.setEnabled(false),
+        gestures.pitch.setEnabled(false),
+        gestures.zoom.setDoubleTapToZoomInEnabled(false),
+        gestures.zoom.setQuickZoomEnabled(false),
+        if (kIsWeb) ...[
+          gestures.keyboard.setPanEnabled(false),
+          gestures.keyboard.setZoomEnabled(false),
+          gestures.keyboard.setRotateEnabled(false),
+          gestures.keyboard.setPitchEnabled(false),
+        ] else ...[
+          gestures.zoom.setDoubleTapToZoomOutEnabled(false),
+          gestures.zoom.setSimultaneousPanEnabled(false),
+        ],
+      ]);
     }
   }
 

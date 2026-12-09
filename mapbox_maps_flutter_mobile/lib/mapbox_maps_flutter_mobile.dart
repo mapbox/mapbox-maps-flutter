@@ -42,6 +42,7 @@ part 'src/pigeons/polygon_annotation_messenger.dart';
 part 'src/pigeons/polyline_annotation_messenger.dart';
 part 'src/pigeons/map_interfaces.dart';
 part 'src/pigeons/settings.dart';
+part 'src/pigeons/gestures_settings.dart';
 part 'src/pigeons/gesture_listeners.dart';
 part 'src/pigeons/geofencing_messenger.dart';
 part 'src/pigeons/http_service_messenger.dart';

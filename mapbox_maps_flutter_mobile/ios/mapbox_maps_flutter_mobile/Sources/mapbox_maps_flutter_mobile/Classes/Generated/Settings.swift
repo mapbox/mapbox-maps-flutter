@@ -76,7 +76,7 @@ private class SettingsPigeonCodecReader: FlutterStandardReader {
     case 130:
       let enumResultAsInt: Int? = nilOrValue(self.readValue() as! Int?)
       if let enumResultAsInt = enumResultAsInt {
-        return ScrollMode(rawValue: enumResultAsInt)
+        return PanMode(rawValue: enumResultAsInt)
       }
       return nil
     case 131:
@@ -136,7 +136,7 @@ private class SettingsPigeonCodecWriter: FlutterStandardWriter {
     if let value = value as? OrnamentPosition {
       super.writeByte(129)
       super.writeValue(value.rawValue)
-    } else if let value = value as? ScrollMode {
+    } else if let value = value as? PanMode {
       super.writeByte(130)
       super.writeValue(value.rawValue)
     } else if let value = value as? PuckBearing {
@@ -204,64 +204,6 @@ class SettingsPigeonCodec: FlutterStandardMessageCodec, @unchecked Sendable {
   static let shared = SettingsPigeonCodec(readerWriter: SettingsPigeonCodecReaderWriter())
 }
 
-/// Gesture configuration allows to control the user touch interaction.
-///
-/// `GesturesSettingsPlatformInterface` is implemented by the hand-written
-/// `GesturesController` wrapper (which extends this pigeon-generated class
-/// and adds the gesture-event streams), not by the pigeon class itself.
-///
-/// Generated protocol from Pigeon that represents a handler of messages from Flutter.
-protocol GesturesSettingsInterface {
-  /// Returns the currently applied settings, populated with default
-  /// values for any fields not explicitly modified via [updateSettings].
-  func getSettings() throws -> GesturesSettings
-  /// Partially updates the configuration, modifying only explicitly provided fields in [settings] while preserving the rest.
-  ///
-  /// Call [getSettings] to retrieve the full resulting configuration.
-  func updateSettings(settings: GesturesSettings) throws
-}
-
-/// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
-class GesturesSettingsInterfaceSetup {
-  static var codec: FlutterStandardMessageCodec { SettingsPigeonCodec.shared }
-  /// Sets up an instance of `GesturesSettingsInterface` to handle messages through the `binaryMessenger`.
-  static func setUp(binaryMessenger: FlutterBinaryMessenger, api: GesturesSettingsInterface?, messageChannelSuffix: String = "") {
-    let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
-    /// Returns the currently applied settings, populated with default
-    /// values for any fields not explicitly modified via [updateSettings].
-    let getSettingsChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.mapbox_maps_flutter.GesturesSettingsInterface.getSettings\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
-    if let api = api {
-      getSettingsChannel.setMessageHandler { _, reply in
-        do {
-          let result = try api.getSettings()
-          reply(wrapResult(result))
-        } catch {
-          reply(wrapError(error))
-        }
-      }
-    } else {
-      getSettingsChannel.setMessageHandler(nil)
-    }
-    /// Partially updates the configuration, modifying only explicitly provided fields in [settings] while preserving the rest.
-    ///
-    /// Call [getSettings] to retrieve the full resulting configuration.
-    let updateSettingsChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.mapbox_maps_flutter.GesturesSettingsInterface.updateSettings\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
-    if let api = api {
-      updateSettingsChannel.setMessageHandler { message, reply in
-        let args = message as! [Any?]
-        let settingsArg = args[0] as! GesturesSettings
-        do {
-          try api.updateSettings(settings: settingsArg)
-          reply(wrapResult(nil))
-        } catch {
-          reply(wrapError(error))
-        }
-      }
-    } else {
-      updateSettingsChannel.setMessageHandler(nil)
-    }
-  }
-}
 /// Shows a location puck on the map.
 ///
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.

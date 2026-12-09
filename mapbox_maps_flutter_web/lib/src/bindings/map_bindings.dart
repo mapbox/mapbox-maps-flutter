@@ -205,7 +205,7 @@ extension type JSMap._(JSObject _) implements JSObject {
   external void triggerRepaint();
 
   /// One-finger pan handler.
-  external JSGestureHandler get dragPan;
+  external JSDragPanHandler get dragPan;
 
   /// Right-click / two-finger rotate handler.
   external JSDragRotateHandler get dragRotate;
@@ -546,6 +546,24 @@ extension type JSGestureHandler._(JSObject _) implements JSObject {
   external bool isEnabled();
 }
 
+/// `dragPan` handler. Adds read and write access to the pan inertia options.
+@JS()
+extension type JSDragPanHandler._(JSObject _) implements JSGestureHandler {
+  /// Enables drag pan and replaces the inertia options with [options].
+  /// Without [options], the inertia options reset to the defaults.
+  external void enable([JSDragPanOptions? options]);
+  external JSDragPanOptions getInertiaOptions();
+  external void setInertiaOptions(JSDragPanOptions options);
+}
+
+/// GL JS `DragPanOptions`. An option that is not set uses its default value.
+@JS()
+@anonymous
+extension type JSDragPanOptions._(JSObject _) implements JSObject {
+  external num? get maxSpeed;
+  external set maxSpeed(num? value);
+}
+
 /// `touchZoomRotate` handler — adds `disableRotation`/`enableRotation` for
 /// turning off the rotate portion of pinch while keeping pinch-zoom on, and
 /// `disableTapDragZoom`/`enableTapDragZoom` for turning off double-tap-and-
@@ -574,15 +592,16 @@ extension type JSDragRotateHandler._(JSObject _) implements JSGestureHandler {
   external bool isRotationEnabled();
 }
 
-/// Keyboard handler — adds independent `disablePan`/`enablePan`,
-/// `disableBearing`/`enableBearing`, and `disablePitch`/`enablePitch` so
-/// arrow-key pan, Shift+arrow rotate, and Shift+arrow pitch can each be
-/// toggled without affecting the other two (or `+`/`-` zoom).
+/// Keyboard handler. Adds independent toggles for arrow-key pan, `+`/`-`
+/// zoom, Shift+arrow rotate and Shift+arrow pitch.
 @JS()
 extension type JSKeyboardHandler._(JSObject _) implements JSGestureHandler {
   external void disablePan();
   external void enablePan();
   external bool isPanEnabled();
+  external void disableZoom();
+  external void enableZoom();
+  external bool isZoomEnabled();
   external void disableBearing();
   external void enableBearing();
   external bool isBearingEnabled();

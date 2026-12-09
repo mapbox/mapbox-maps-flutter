@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show PlatformException;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
@@ -263,15 +264,20 @@ class _MapInterfaceExampleState extends State<MapInterfaceExample> {
       _dragCurrent = null;
     });
     if (map == null) return;
-    await map.gestures.updateSettings(
-      GesturesSettings(
-        scrollEnabled: !active,
-        pinchToZoomEnabled: !active,
-        rotateEnabled: !active,
-        pitchEnabled: !active,
-        doubleTapToZoomInEnabled: !active,
-      ),
-    );
+    final gestures = map.gestures;
+    await Future.wait([
+      gestures.pan.setEnabled(!active),
+      gestures.zoom.setPinchEnabled(!active),
+      gestures.rotate.setEnabled(!active),
+      gestures.pitch.setEnabled(!active),
+      gestures.zoom.setDoubleTapToZoomInEnabled(!active),
+      if (kIsWeb) ...[
+        gestures.keyboard.setPanEnabled(!active),
+        gestures.keyboard.setZoomEnabled(!active),
+        gestures.keyboard.setRotateEnabled(!active),
+        gestures.keyboard.setPitchEnabled(!active),
+      ],
+    ]);
   }
 
   void _onDragStart(Offset position) {

@@ -1,3 +1,5 @@
+// The settings bag tests cover the deprecated GesturesSettings API.
+// ignore_for_file: deprecated_member_use
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -47,7 +49,342 @@ class MockGesturesSettingsPlatformInterface
     updateSettingsCallCount++;
     lastUpdatedSettings = settings;
   }
+
+  /// Values received by setters and returned by getters, keyed by the
+  /// setting name without the `get` / `set` prefix.
+  final Map<String, Object?> values = {};
+  final Map<String, int> setCallCounts = {};
+  Object? errorToThrow;
+
+  Future<T> _get<T>(String name) async {
+    final error = errorToThrow;
+    if (error != null) throw error;
+    return values[name] as T;
+  }
+
+  Future<void> _set(String name, Object? value) async {
+    final error = errorToThrow;
+    if (error != null) throw error;
+    values[name] = value;
+    setCallCounts[name] = (setCallCounts[name] ?? 0) + 1;
+  }
+
+  @override
+  Future<bool> getPanEnabled() => _get('PanEnabled');
+
+  @override
+  Future<void> setPanEnabled(bool value) => _set('PanEnabled', value);
+
+  @override
+  Future<bool> getPanDecelerationEnabled() => _get('PanDecelerationEnabled');
+
+  @override
+  Future<void> setPanDecelerationEnabled(bool value) =>
+      _set('PanDecelerationEnabled', value);
+
+  @override
+  Future<PanMode> getPanMode() => _get('PanMode');
+
+  @override
+  Future<void> setPanMode(PanMode value) => _set('PanMode', value);
+
+  @override
+  Future<bool> getZoomPinchEnabled() => _get('ZoomPinchEnabled');
+
+  @override
+  Future<void> setZoomPinchEnabled(bool value) =>
+      _set('ZoomPinchEnabled', value);
+
+  @override
+  Future<bool> getZoomDoubleTapToZoomInEnabled() =>
+      _get('ZoomDoubleTapToZoomInEnabled');
+
+  @override
+  Future<void> setZoomDoubleTapToZoomInEnabled(bool value) =>
+      _set('ZoomDoubleTapToZoomInEnabled', value);
+
+  @override
+  Future<bool> getZoomQuickZoomEnabled() => _get('ZoomQuickZoomEnabled');
+
+  @override
+  Future<void> setZoomQuickZoomEnabled(bool value) =>
+      _set('ZoomQuickZoomEnabled', value);
+
+  @override
+  Future<bool> getZoomDoubleTapToZoomOutEnabled() =>
+      _get('ZoomDoubleTapToZoomOutEnabled');
+
+  @override
+  Future<void> setZoomDoubleTapToZoomOutEnabled(bool value) =>
+      _set('ZoomDoubleTapToZoomOutEnabled', value);
+
+  @override
+  Future<bool> getZoomScrollZoomEnabled() => _get('ZoomScrollZoomEnabled');
+
+  @override
+  Future<void> setZoomScrollZoomEnabled(bool value) =>
+      _set('ZoomScrollZoomEnabled', value);
+
+  @override
+  Future<bool> getZoomBoxZoomEnabled() => _get('ZoomBoxZoomEnabled');
+
+  @override
+  Future<void> setZoomBoxZoomEnabled(bool value) =>
+      _set('ZoomBoxZoomEnabled', value);
+
+  @override
+  Future<bool> getZoomPinchDecelerationEnabled() =>
+      _get('ZoomPinchDecelerationEnabled');
+
+  @override
+  Future<void> setZoomPinchDecelerationEnabled(bool value) =>
+      _set('ZoomPinchDecelerationEnabled', value);
+
+  @override
+  Future<double> getZoomDoubleTapZoomAmount() =>
+      _get('ZoomDoubleTapZoomAmount');
+
+  @override
+  Future<void> setZoomDoubleTapZoomAmount(double value) =>
+      _set('ZoomDoubleTapZoomAmount', value);
+
+  @override
+  Future<bool> getRotateEnabled() => _get('RotateEnabled');
+
+  @override
+  Future<void> setRotateEnabled(bool value) => _set('RotateEnabled', value);
+
+  @override
+  Future<bool> getRotateDecelerationEnabled() =>
+      _get('RotateDecelerationEnabled');
+
+  @override
+  Future<void> setRotateDecelerationEnabled(bool value) =>
+      _set('RotateDecelerationEnabled', value);
+
+  @override
+  Future<bool> getPitchEnabled() => _get('PitchEnabled');
+
+  @override
+  Future<void> setPitchEnabled(bool value) => _set('PitchEnabled', value);
+
+  @override
+  Future<bool> getKeyboardPanEnabled() => _get('KeyboardPanEnabled');
+
+  @override
+  Future<void> setKeyboardPanEnabled(bool value) =>
+      _set('KeyboardPanEnabled', value);
+
+  @override
+  Future<bool> getKeyboardZoomEnabled() => _get('KeyboardZoomEnabled');
+
+  @override
+  Future<void> setKeyboardZoomEnabled(bool value) =>
+      _set('KeyboardZoomEnabled', value);
+
+  @override
+  Future<bool> getKeyboardRotateEnabled() => _get('KeyboardRotateEnabled');
+
+  @override
+  Future<void> setKeyboardRotateEnabled(bool value) =>
+      _set('KeyboardRotateEnabled', value);
+
+  @override
+  Future<bool> getKeyboardPitchEnabled() => _get('KeyboardPitchEnabled');
+
+  @override
+  Future<void> setKeyboardPitchEnabled(bool value) =>
+      _set('KeyboardPitchEnabled', value);
+
+  @override
+  Future<ScreenCoordinate?> getZoomFocalPoint() => _get('ZoomFocalPoint');
+
+  @override
+  Future<void> setZoomFocalPoint(ScreenCoordinate? value) =>
+      _set('ZoomFocalPoint', value);
+
+  @override
+  Future<bool> getRotateSimultaneousPinchZoomEnabled() =>
+      _get('RotateSimultaneousPinchZoomEnabled');
+
+  @override
+  Future<void> setRotateSimultaneousPinchZoomEnabled(bool value) =>
+      _set('RotateSimultaneousPinchZoomEnabled', value);
+
+  @override
+  Future<bool> getZoomSimultaneousPanEnabled() =>
+      _get('ZoomSimultaneousPanEnabled');
+
+  @override
+  Future<void> setZoomSimultaneousPanEnabled(bool value) =>
+      _set('ZoomSimultaneousPanEnabled', value);
+
+  @override
+  Future<bool> getPitchSimultaneousRotateEnabled() =>
+      _get('PitchSimultaneousRotateEnabled');
+
+  @override
+  Future<void> setPitchSimultaneousRotateEnabled(bool value) =>
+      _set('PitchSimultaneousRotateEnabled', value);
+
+  @override
+  Future<bool> getZoomIncreasePinchThresholdWhenRotating() =>
+      _get('ZoomIncreasePinchThresholdWhenRotating');
+
+  @override
+  Future<void> setZoomIncreasePinchThresholdWhenRotating(bool value) =>
+      _set('ZoomIncreasePinchThresholdWhenRotating', value);
 }
+
+class _Setting {
+  const _Setting(this.name, this.value, this.get, this.set);
+
+  final String name;
+  final Object? value;
+  final Future<Object?> Function(GesturesSettingsManager) get;
+  final Future<void> Function(GesturesSettingsManager, Object?) set;
+}
+
+final _settings = <_Setting>[
+  _Setting(
+    'PanEnabled',
+    true,
+    (g) => g.pan.getEnabled(),
+    (g, v) => g.pan.setEnabled(v as bool),
+  ),
+  _Setting(
+    'PanDecelerationEnabled',
+    true,
+    (g) => g.pan.getDecelerationEnabled(),
+    (g, v) => g.pan.setDecelerationEnabled(v as bool),
+  ),
+  _Setting(
+    'PanMode',
+    PanMode.HORIZONTAL,
+    (g) => g.pan.getMode(),
+    (g, v) => g.pan.setMode(v as PanMode),
+  ),
+  _Setting(
+    'ZoomPinchEnabled',
+    true,
+    (g) => g.zoom.getPinchEnabled(),
+    (g, v) => g.zoom.setPinchEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomDoubleTapToZoomInEnabled',
+    true,
+    (g) => g.zoom.getDoubleTapToZoomInEnabled(),
+    (g, v) => g.zoom.setDoubleTapToZoomInEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomQuickZoomEnabled',
+    true,
+    (g) => g.zoom.getQuickZoomEnabled(),
+    (g, v) => g.zoom.setQuickZoomEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomDoubleTapToZoomOutEnabled',
+    true,
+    (g) => g.zoom.getDoubleTapToZoomOutEnabled(),
+    (g, v) => g.zoom.setDoubleTapToZoomOutEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomScrollZoomEnabled',
+    true,
+    (g) => g.zoom.getScrollZoomEnabled(),
+    (g, v) => g.zoom.setScrollZoomEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomBoxZoomEnabled',
+    true,
+    (g) => g.zoom.getBoxZoomEnabled(),
+    (g, v) => g.zoom.setBoxZoomEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomPinchDecelerationEnabled',
+    true,
+    (g) => g.zoom.getPinchDecelerationEnabled(),
+    (g, v) => g.zoom.setPinchDecelerationEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomDoubleTapZoomAmount',
+    1.5,
+    (g) => g.zoom.getDoubleTapZoomAmount(),
+    (g, v) => g.zoom.setDoubleTapZoomAmount(v as double),
+  ),
+  _Setting(
+    'RotateEnabled',
+    true,
+    (g) => g.rotate.getEnabled(),
+    (g, v) => g.rotate.setEnabled(v as bool),
+  ),
+  _Setting(
+    'RotateDecelerationEnabled',
+    true,
+    (g) => g.rotate.getDecelerationEnabled(),
+    (g, v) => g.rotate.setDecelerationEnabled(v as bool),
+  ),
+  _Setting(
+    'PitchEnabled',
+    true,
+    (g) => g.pitch.getEnabled(),
+    (g, v) => g.pitch.setEnabled(v as bool),
+  ),
+  _Setting(
+    'KeyboardPanEnabled',
+    true,
+    (g) => g.keyboard.getPanEnabled(),
+    (g, v) => g.keyboard.setPanEnabled(v as bool),
+  ),
+  _Setting(
+    'KeyboardZoomEnabled',
+    true,
+    (g) => g.keyboard.getZoomEnabled(),
+    (g, v) => g.keyboard.setZoomEnabled(v as bool),
+  ),
+  _Setting(
+    'KeyboardRotateEnabled',
+    true,
+    (g) => g.keyboard.getRotateEnabled(),
+    (g, v) => g.keyboard.setRotateEnabled(v as bool),
+  ),
+  _Setting(
+    'KeyboardPitchEnabled',
+    true,
+    (g) => g.keyboard.getPitchEnabled(),
+    (g, v) => g.keyboard.setPitchEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomFocalPoint',
+    ScreenCoordinate(x: 1, y: 2),
+    (g) => g.zoom.getFocalPoint(),
+    (g, v) => g.zoom.setFocalPoint(v as ScreenCoordinate?),
+  ),
+  _Setting(
+    'RotateSimultaneousPinchZoomEnabled',
+    true,
+    (g) => g.rotate.getSimultaneousPinchZoomEnabled(),
+    (g, v) => g.rotate.setSimultaneousPinchZoomEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomSimultaneousPanEnabled',
+    true,
+    (g) => g.zoom.getSimultaneousPanEnabled(),
+    (g, v) => g.zoom.setSimultaneousPanEnabled(v as bool),
+  ),
+  _Setting(
+    'PitchSimultaneousRotateEnabled',
+    true,
+    (g) => g.pitch.getSimultaneousRotateEnabled(),
+    (g, v) => g.pitch.setSimultaneousRotateEnabled(v as bool),
+  ),
+  _Setting(
+    'ZoomIncreasePinchThresholdWhenRotating',
+    true,
+    (g) => g.zoom.getIncreasePinchThresholdWhenRotating(),
+    (g, v) => g.zoom.setIncreasePinchThresholdWhenRotating(v as bool),
+  ),
+];
 
 void main() {
   late MockGesturesSettingsPlatformInterface mockImpl;
@@ -79,6 +416,12 @@ void main() {
 
       expect(mockImpl.updateSettingsCallCount, 1);
       expect(mockImpl.lastUpdatedSettings, same(settings));
+    });
+
+    test('ScrollMode is a deprecated alias of PanMode', () {
+      const ScrollMode legacy = ScrollMode.HORIZONTAL;
+
+      expect(identical(legacy, PanMode.HORIZONTAL), isTrue);
     });
 
     test('getSettings can be called multiple times', () async {
@@ -170,5 +513,36 @@ void main() {
         expect(await received, same(pushed));
       },
     );
+  });
+
+  group('per-setting members', () {
+    test('cover the supported settings', () {
+      expect(_settings.map((s) => s.name), hasLength(23));
+      expect(
+        _settings.map((s) => s.name),
+        isNot(contains('IncreaseRotateThresholdWhenPinchingToZoom')),
+      );
+    });
+
+    for (final setting in _settings) {
+      test('${setting.name} setter forwards the value once', () async {
+        await setting.set(gesturesSettings, setting.value);
+
+        expect(mockImpl.values[setting.name], setting.value);
+        expect(mockImpl.setCallCounts[setting.name], 1);
+      });
+
+      test('${setting.name} getter returns the interface value', () async {
+        mockImpl.values[setting.name] = setting.value;
+
+        expect(await setting.get(gesturesSettings), setting.value);
+      });
+
+      test('${setting.name} getter passes UnsupportedError through', () {
+        mockImpl.errorToThrow = UnsupportedError(setting.name);
+
+        expect(setting.get(gesturesSettings), throwsUnsupportedError);
+      });
+    }
   });
 }

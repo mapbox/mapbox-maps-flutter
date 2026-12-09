@@ -20,13 +20,13 @@ import com.mapbox.maps.MapboxMap
 import com.mapbox.maps.mapbox_maps.annotation.AnnotationController
 import com.mapbox.maps.mapbox_maps.pigeons.AttributionSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons.CompassSettingsInterface
-import com.mapbox.maps.mapbox_maps.pigeons.GesturesSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons.IndoorSelectorSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons.LogoSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons.ScaleBarSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons.StyleManager
 import com.mapbox.maps.mapbox_maps.pigeons._AnimationManager
 import com.mapbox.maps.mapbox_maps.pigeons._CameraManager
+import com.mapbox.maps.mapbox_maps.pigeons._GesturesSettingsMessenger
 import com.mapbox.maps.mapbox_maps.pigeons._IndoorMessenger
 import com.mapbox.maps.mapbox_maps.pigeons._LocationComponentSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons._MapInterface
@@ -194,7 +194,7 @@ class MapboxMapController(
     annotationController.setup()
     _LocationComponentSettingsInterface.setUp(messenger, locationComponentController, this.channelSuffix)
     LogoSettingsInterface.setUp(messenger, logoController, this.channelSuffix)
-    GesturesSettingsInterface.setUp(messenger, gestureController, this.channelSuffix)
+    _GesturesSettingsMessenger.setUp(messenger, gestureController, this.channelSuffix)
     AttributionSettingsInterface.setUp(messenger, attributionController, this.channelSuffix)
     ScaleBarSettingsInterface.setUp(messenger, scaleBarController, this.channelSuffix)
     CompassSettingsInterface.setUp(messenger, compassController, this.channelSuffix)
@@ -269,7 +269,7 @@ class MapboxMapController(
     annotationController.dispose()
     _LocationComponentSettingsInterface.setUp(messenger, null, channelSuffix)
     LogoSettingsInterface.setUp(messenger, null, channelSuffix)
-    GesturesSettingsInterface.setUp(messenger, null, channelSuffix)
+    _GesturesSettingsMessenger.setUp(messenger, null, channelSuffix)
     CompassSettingsInterface.setUp(messenger, null, channelSuffix)
     IndoorSelectorSettingsInterface.setUp(messenger, null, channelSuffix)
     _IndoorMessenger.setUp(messenger, null, channelSuffix)

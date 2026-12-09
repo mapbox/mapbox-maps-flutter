@@ -7,18 +7,17 @@ import com.mapbox.android.gestures.ShoveGestureDetector
 import com.mapbox.android.gestures.StandardScaleGestureDetector
 import com.mapbox.geojson.Point
 import com.mapbox.maps.MapView
-import com.mapbox.maps.mapbox_maps.mapping.applyFromFLT
-import com.mapbox.maps.mapbox_maps.mapping.toFLT
 import com.mapbox.maps.mapbox_maps.pigeons.GestureState
-import com.mapbox.maps.mapbox_maps.pigeons.GesturesSettings
-import com.mapbox.maps.mapbox_maps.pigeons.GesturesSettingsInterface
 import com.mapbox.maps.mapbox_maps.pigeons.MapContentGestureContext
 import com.mapbox.maps.mapbox_maps.pigeons.PanEventsStreamHandler
+import com.mapbox.maps.mapbox_maps.pigeons.PanMode
 import com.mapbox.maps.mapbox_maps.pigeons.PigeonEventSink
 import com.mapbox.maps.mapbox_maps.pigeons.PitchEventsStreamHandler
 import com.mapbox.maps.mapbox_maps.pigeons.RotateEventsStreamHandler
 import com.mapbox.maps.mapbox_maps.pigeons.ScreenCoordinate
 import com.mapbox.maps.mapbox_maps.pigeons.ZoomEventsStreamHandler
+import com.mapbox.maps.mapbox_maps.pigeons._GesturesSettingsMessenger
+import com.mapbox.maps.plugin.ScrollMode
 import com.mapbox.maps.plugin.gestures.OnMoveListener
 import com.mapbox.maps.plugin.gestures.OnRotateListener
 import com.mapbox.maps.plugin.gestures.OnScaleListener
@@ -31,12 +30,83 @@ class GestureController(
   private val context: Context,
   private val messenger: BinaryMessenger,
   private val channelSuffix: String,
-) : GesturesSettingsInterface {
+) : _GesturesSettingsMessenger {
 
-  override fun getSettings(): GesturesSettings = mapView.gestures.toFLT(mapView.context)
+  override fun getPanEnabled(): Boolean = mapView.gestures.scrollEnabled
+  override fun setPanEnabled(value: Boolean) { mapView.gestures.scrollEnabled = value }
 
-  override fun updateSettings(settings: GesturesSettings) {
-    mapView.gestures.applyFromFLT(settings, mapView.context)
+  override fun getPanDecelerationEnabled(): Boolean = mapView.gestures.scrollDecelerationEnabled
+  override fun setPanDecelerationEnabled(value: Boolean) { mapView.gestures.scrollDecelerationEnabled = value }
+
+  override fun getPanMode(): PanMode = when (mapView.gestures.scrollMode) {
+    ScrollMode.HORIZONTAL -> PanMode.HORIZONTAL
+    ScrollMode.VERTICAL -> PanMode.VERTICAL
+    ScrollMode.HORIZONTAL_AND_VERTICAL -> PanMode.HORIZONTAL_AND_VERTICAL
+  }
+  override fun setPanMode(value: PanMode) {
+    mapView.gestures.scrollMode = when (value) {
+      PanMode.HORIZONTAL -> ScrollMode.HORIZONTAL
+      PanMode.VERTICAL -> ScrollMode.VERTICAL
+      PanMode.HORIZONTAL_AND_VERTICAL -> ScrollMode.HORIZONTAL_AND_VERTICAL
+    }
+  }
+
+  override fun getPinchToZoomEnabled(): Boolean = mapView.gestures.pinchToZoomEnabled
+  override fun setPinchToZoomEnabled(value: Boolean) { mapView.gestures.pinchToZoomEnabled = value }
+
+  override fun getDoubleTapToZoomInEnabled(): Boolean = mapView.gestures.doubleTapToZoomInEnabled
+  override fun setDoubleTapToZoomInEnabled(value: Boolean) { mapView.gestures.doubleTapToZoomInEnabled = value }
+
+  override fun getQuickZoomEnabled(): Boolean = mapView.gestures.quickZoomEnabled
+  override fun setQuickZoomEnabled(value: Boolean) { mapView.gestures.quickZoomEnabled = value }
+
+  override fun getDoubleTouchToZoomOutEnabled(): Boolean = mapView.gestures.doubleTouchToZoomOutEnabled
+  override fun setDoubleTouchToZoomOutEnabled(value: Boolean) { mapView.gestures.doubleTouchToZoomOutEnabled = value }
+
+  override fun getPinchToZoomDecelerationEnabled(): Boolean = mapView.gestures.pinchToZoomDecelerationEnabled
+  override fun setPinchToZoomDecelerationEnabled(value: Boolean) { mapView.gestures.pinchToZoomDecelerationEnabled = value }
+
+  override fun getZoomAnimationAmount(): Double = mapView.gestures.zoomAnimationAmount.toDouble()
+  override fun setZoomAnimationAmount(value: Double) { mapView.gestures.zoomAnimationAmount = value.toFloat() }
+
+  override fun getRotateEnabled(): Boolean = mapView.gestures.rotateEnabled
+  override fun setRotateEnabled(value: Boolean) { mapView.gestures.rotateEnabled = value }
+
+  override fun getRotateDecelerationEnabled(): Boolean = mapView.gestures.rotateDecelerationEnabled
+  override fun setRotateDecelerationEnabled(value: Boolean) { mapView.gestures.rotateDecelerationEnabled = value }
+
+  override fun getPitchEnabled(): Boolean = mapView.gestures.pitchEnabled
+  override fun setPitchEnabled(value: Boolean) { mapView.gestures.pitchEnabled = value }
+
+  // The native focal point is in device pixels; Flutter uses logical pixels.
+  override fun getFocalPoint(): ScreenCoordinate? = mapView.gestures.focalPoint?.let {
+    ScreenCoordinate(x = it.x.toLogicalPixels(context), y = it.y.toLogicalPixels(context))
+  }
+  override fun setFocalPoint(value: ScreenCoordinate?) {
+    mapView.gestures.focalPoint = value?.let {
+      com.mapbox.maps.ScreenCoordinate(it.x.toDevicePixels(context).toDouble(), it.y.toDevicePixels(context).toDouble())
+    }
+  }
+
+  override fun getSimultaneousRotateAndPinchZoomEnabled(): Boolean =
+    mapView.gestures.simultaneousRotateAndPinchToZoomEnabled
+  override fun setSimultaneousRotateAndPinchZoomEnabled(value: Boolean) {
+    mapView.gestures.simultaneousRotateAndPinchToZoomEnabled = value
+  }
+
+  override fun getPinchPanEnabled(): Boolean = mapView.gestures.pinchScrollEnabled
+  override fun setPinchPanEnabled(value: Boolean) { mapView.gestures.pinchScrollEnabled = value }
+
+  override fun getIncreasePinchToZoomThresholdWhenRotating(): Boolean =
+    mapView.gestures.increasePinchToZoomThresholdWhenRotating
+  override fun setIncreasePinchToZoomThresholdWhenRotating(value: Boolean) {
+    mapView.gestures.increasePinchToZoomThresholdWhenRotating = value
+  }
+
+  override fun getIncreaseRotateThresholdWhenPinchingToZoom(): Boolean =
+    mapView.gestures.increaseRotateThresholdWhenPinchingToZoom
+  override fun setIncreaseRotateThresholdWhenPinchingToZoom(value: Boolean) {
+    mapView.gestures.increaseRotateThresholdWhenPinchingToZoom = value
   }
 
   init {
