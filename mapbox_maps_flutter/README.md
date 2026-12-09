@@ -21,7 +21,7 @@ This is the app-facing plugin package. It endorses:
 
 ```yaml
 dependencies:
-  mapbox_maps_flutter: ^3.37.0-rc.2
+  mapbox_maps_flutter: ^3.37.0-rc.2-SNAPSHOT-12-09--08-10.git-832c0c2
 ```
 
 Then run `flutter pub get`.
