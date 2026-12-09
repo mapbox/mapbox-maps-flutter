@@ -929,22 +929,23 @@ void main() {
 ///
 /// `onSourceDataLoaded.future` resolves on the first `SourceDataLoaded` event
 /// after the last reset, which can belong to any source already streaming
-/// tiles in the background - not necessarily [sourceId]. This waits for the
-/// specific source instead.
+/// tiles in the background - not necessarily [sourceId]. This waits for a
+/// loaded tile of the specific source instead: its metadata event comes
+/// first, before any feature can be queried.
 Future<void> _waitForSourceDataLoaded(
   app.Events events,
   String sourceId, {
   Duration timeout = const Duration(seconds: 5),
 }) async {
   final deadline = DateTime.now().add(timeout);
-  while (!events.loadedSourceIds.contains(sourceId) &&
+  while (!events.sourcesWithLoadedTiles.contains(sourceId) &&
       DateTime.now().isBefore(deadline)) {
     await Future.delayed(const Duration(milliseconds: 50));
   }
-  if (!events.loadedSourceIds.contains(sourceId)) {
+  if (!events.sourcesWithLoadedTiles.contains(sourceId)) {
     fail(
-      'No SourceDataLoaded event for "$sourceId" after ${timeout.inSeconds}s - '
-      'observed sources: ${events.loadedSourceIds}, '
+      'No loaded tile for "$sourceId" after ${timeout.inSeconds}s - '
+      'sources with loaded tiles: ${events.sourcesWithLoadedTiles}, '
       'mapLoadingErrors: ${_describeMapLoadingErrors(events)}',
     );
   }

@@ -14,7 +14,7 @@ class Events {
   var onStyleImageMissing = Completer<String>();
   List<MapContentGestureContext> mapInteractions = [];
   var sourceDataIDs = [""];
-  List<String> loadedSourceIds = [];
+  Set<String> sourcesWithLoadedTiles = {};
   List<MapLoadingErrorEventData> mapLoadingErrors = [];
 
   void resetOnMapLoaded() => onMapLoaded = Completer();
@@ -22,7 +22,7 @@ class Events {
   void resetOnStyleDataLoaded() => onStyleDataLoaded = Completer();
   void resetOnSourceDataLoaded() => {
     sourceDataIDs.clear(),
-    loadedSourceIds.clear(),
+    sourcesWithLoadedTiles.clear(),
     onSourceDataLoaded = Completer(),
   };
   void resetOnCameraChanged() => onCameraChanged = Completer();
@@ -214,7 +214,9 @@ Future<MapboxMap?> _pumpMapApp({
       if (dataID != null) {
         events.sourceDataIDs.add(dataID);
       }
-      events.loadedSourceIds.add(data.id);
+      if (data.type == SourceDataType.TILE && data.loaded == true) {
+        events.sourcesWithLoadedTiles.add(data.id);
+      }
       if (!events.onSourceDataLoaded.isCompleted) {
         events.onSourceDataLoaded.complete();
       }
