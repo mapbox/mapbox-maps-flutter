@@ -3,7 +3,7 @@
 
 import PackageDescription
 
-let mapboxMapsVersion: Version = "11.37.0-rc.2-SNAPSHOT-12-09--08-10.git-832c0c2"
+let mapboxMapsVersion: Version = "11.37.0"
 
 let mapboxMapsPackage = mapboxMapsVersion.description.contains("SNAPSHOT")
     ? "mapbox-maps-ios-binary"
