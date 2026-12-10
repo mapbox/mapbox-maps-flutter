@@ -3,36 +3,93 @@ import Foundation
 import Flutter
 @_implementationOnly import MapboxCommon_Private.MBXLog_Internal
 
-final class ViewportController: _ViewportMessenger {
+private final class ViewportUserInteractionStream: ViewportUserInteractionEventsStreamHandler {
+    var sink: PigeonEventSink<Bool>?
+
+    override func onListen(withArguments _: Any?, sink: PigeonEventSink<Bool>) {
+        self.sink = sink
+    }
+
+    override func onCancel(withArguments _: Any?) {
+        sink = nil
+    }
+}
+
+final class ViewportController: NSObject, _ViewportMessenger, ViewportStatusObserver {
     private let viewportManager: ViewportManager
     private let cameraManager: CameraAnimationsManager
     private let mapboxMap: MapboxMap
+    private let userInteractionStream = ViewportUserInteractionStream()
+    // The reply of a failed transition. The viewport manager calls the
+    // transition completion before it notifies its status observers, so the
+    // reply waits for the next status change. Dart then gets the user
+    // interaction event first.
+    private var pendingFailedReply: ((Result<Bool, any Error>) -> Void)?
 
     init(
         viewportManager: ViewportManager,
         cameraManager: CameraAnimationsManager,
-        mapboxMap: MapboxMap
+        mapboxMap: MapboxMap,
+        messenger: SuffixBinaryMessenger
     ) {
         self.viewportManager = viewportManager
         self.cameraManager = cameraManager
         self.mapboxMap = mapboxMap
+        super.init()
+        ViewportUserInteractionEventsStreamHandler.register(
+            with: messenger.messenger,
+            instanceName: messenger.suffix,
+            streamHandler: userInteractionStream
+        )
+        viewportManager.addStatusObserver(self)
+    }
+
+    func tearDown() {
+        viewportManager.removeStatusObserver(self)
+        userInteractionStream.sink = nil
+        flushFailedReply()
+    }
+
+    func setTransitionsToIdleUponUserInteraction(value: Bool) throws {
+        viewportManager.options.transitionsToIdleUponUserInteraction = value
+    }
+
+    // MARK: - ViewportStatusObserver
+
+    func viewportStatusDidChange(from fromStatus: ViewportStatus, to toStatus: ViewportStatus, reason: ViewportStatusChangeReason) {
+        if reason == .userInteraction {
+            userInteractionStream.sink?.success(true)
+        }
+        flushFailedReply()
+    }
+
+    private func flushFailedReply() {
+        guard let reply = pendingFailedReply else { return }
+        pendingFailedReply = nil
+        reply(.success(false))
     }
 
     // MARK: - ViewportManager
 
     func transition(stateStorage: _ViewportStateStorage, transitionStorage: _ViewportTransitionStorage?, completion: @escaping (Result<Bool, any Error>) -> Void) {
+        flushFailedReply()
         do {
             guard let state = try viewportManager.viewportStateFromFLTState(stateStorage, mapboxMap: mapboxMap) else {
                 completion(.success(true))
                 return
             }
             let transition = viewportManager.transitionFromFLTTransition(transitionStorage, camera: cameraManager)
-            viewportManager.transition(to: state, transition: transition) { success in
-                completion(.success(success))
+            viewportManager.transition(to: state, transition: transition) { [weak self] success in
+                guard !success, let self else {
+                    completion(.success(success))
+                    return
+                }
+                self.pendingFailedReply = completion
             }
         } catch {
             viewportManager.idle()
             Log.error(forMessage: "Viewport", category: error.localizedDescription)
+            completion(.success(false))
         }
     }
 }

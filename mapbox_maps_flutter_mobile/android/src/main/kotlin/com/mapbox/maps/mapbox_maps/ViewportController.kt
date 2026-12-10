@@ -5,6 +5,10 @@ import android.animation.AnimatorListenerAdapter
 import android.content.Context
 import android.view.animation.PathInterpolator
 import com.google.gson.GsonBuilder
+import com.mapbox.android.gestures.MoveGestureDetector
+import com.mapbox.android.gestures.RotateGestureDetector
+import com.mapbox.android.gestures.ShoveGestureDetector
+import com.mapbox.android.gestures.StandardScaleGestureDetector
 import com.mapbox.common.Cancelable
 import com.mapbox.geojson.Polygon
 import com.mapbox.geojson.gson.GeoJsonAdapterFactory
@@ -12,6 +16,8 @@ import com.mapbox.maps.CameraOptions
 import com.mapbox.maps.MapboxMap
 import com.mapbox.maps.ScreenCoordinate
 import com.mapbox.maps.logE
+import com.mapbox.maps.mapbox_maps.pigeons.PigeonEventSink
+import com.mapbox.maps.mapbox_maps.pigeons.ViewportUserInteractionEventsStreamHandler
 import com.mapbox.maps.mapbox_maps.pigeons._DefaultViewportTransitionOptions
 import com.mapbox.maps.mapbox_maps.pigeons._EasingViewportTransitionOptions
 import com.mapbox.maps.mapbox_maps.pigeons._FlyViewportTransitionOptions
@@ -25,28 +31,133 @@ import com.mapbox.maps.mapbox_maps.pigeons._ViewportTransitionStorage
 import com.mapbox.maps.mapbox_maps.pigeons._ViewportTransitionType
 import com.mapbox.maps.plugin.animation.CameraAnimationsPlugin
 import com.mapbox.maps.plugin.animation.MapAnimationOptions
+import com.mapbox.maps.plugin.gestures.GesturesPlugin
+import com.mapbox.maps.plugin.gestures.OnMoveListener
+import com.mapbox.maps.plugin.gestures.OnRotateListener
+import com.mapbox.maps.plugin.gestures.OnScaleListener
+import com.mapbox.maps.plugin.gestures.OnShoveListener
 import com.mapbox.maps.plugin.viewport.CompletionListener
 import com.mapbox.maps.plugin.viewport.ViewportPlugin
+import com.mapbox.maps.plugin.viewport.ViewportStatus
+import com.mapbox.maps.plugin.viewport.ViewportStatusObserver
 import com.mapbox.maps.plugin.viewport.data.DefaultViewportTransitionOptions
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateBearing
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import com.mapbox.maps.plugin.viewport.data.OverviewViewportStateOptions
+import com.mapbox.maps.plugin.viewport.data.ViewportStatusChangeReason
 import com.mapbox.maps.plugin.viewport.state.ViewportState
 import com.mapbox.maps.plugin.viewport.state.ViewportStateDataObserver
 import com.mapbox.maps.plugin.viewport.transition.ViewportTransition
+import io.flutter.plugin.common.BinaryMessenger
 
 class ViewportController(
   private val viewportPlugin: ViewportPlugin,
   private val cameraPlugin: CameraAnimationsPlugin,
+  private val gesturesPlugin: GesturesPlugin,
   private val context: Context,
-  private val mapboxMap: MapboxMap
+  private val mapboxMap: MapboxMap,
+  messenger: BinaryMessenger,
+  channelSuffix: String,
 ) : _ViewportMessenger {
+
+  private var userInteractionSink: PigeonEventSink<Boolean>? = null
+
+  // The reply of a failed transition. It waits for the next status change or
+  // gesture begin, so Dart gets the user interaction event first.
+  private var pendingFailedReply: ((Result<Boolean>) -> Unit)? = null
+
+  // The viewport plugin reports a gesture that stops a state or a transition
+  // with USER_INTERACTION. A gesture that stops a transition cancels the
+  // transition animators first, so the plugin reports TRANSITION_FAILED
+  // instead. The gesture begin listeners below catch that case.
+  private val statusObserver = ViewportStatusObserver { _, _, reason ->
+    if (reason == ViewportStatusChangeReason.USER_INTERACTION) reportUserInteraction()
+    flushFailedReply()
+  }
+
+  private val moveListener = object : OnMoveListener {
+    override fun onMoveBegin(detector: MoveGestureDetector) = onGestureBegin()
+    override fun onMove(detector: MoveGestureDetector) = false
+    override fun onMoveEnd(detector: MoveGestureDetector) = Unit
+  }
+
+  private val rotateListener = object : OnRotateListener {
+    override fun onRotateBegin(detector: RotateGestureDetector) = onGestureBegin()
+    override fun onRotate(detector: RotateGestureDetector) = Unit
+    override fun onRotateEnd(detector: RotateGestureDetector) = Unit
+  }
+
+  private val scaleListener = object : OnScaleListener {
+    override fun onScaleBegin(detector: StandardScaleGestureDetector) = onGestureBegin()
+    override fun onScale(detector: StandardScaleGestureDetector) = Unit
+    override fun onScaleEnd(detector: StandardScaleGestureDetector) = Unit
+  }
+
+  private val shoveListener = object : OnShoveListener {
+    override fun onShoveBegin(detector: ShoveGestureDetector) = onGestureBegin()
+    override fun onShove(detector: ShoveGestureDetector) = Unit
+    override fun onShoveEnd(detector: ShoveGestureDetector) = Unit
+  }
+
+  private fun onGestureBegin() {
+    if (viewportPlugin.status == ViewportStatus.Idle && pendingFailedReply == null) return
+    if (viewportPlugin.options.transitionsToIdleUponUserInteraction) reportUserInteraction()
+    flushFailedReply()
+  }
+
+  private fun reportUserInteraction() {
+    userInteractionSink?.success(true)
+  }
+
+  private fun flushFailedReply() {
+    val reply = pendingFailedReply ?: return
+    pendingFailedReply = null
+    reply(Result.success(false))
+  }
+
+  init {
+    ViewportUserInteractionEventsStreamHandler.register(
+      messenger,
+      object : ViewportUserInteractionEventsStreamHandler() {
+        override fun onListen(p0: Any?, sink: PigeonEventSink<Boolean>) {
+          userInteractionSink = sink
+        }
+
+        override fun onCancel(p0: Any?) {
+          userInteractionSink = null
+        }
+      },
+      channelSuffix
+    )
+    viewportPlugin.addStatusObserver(statusObserver)
+    gesturesPlugin.addOnMoveListener(moveListener)
+    gesturesPlugin.addOnRotateListener(rotateListener)
+    gesturesPlugin.addOnScaleListener(scaleListener)
+    gesturesPlugin.addOnShoveListener(shoveListener)
+  }
+
+  fun dispose() {
+    viewportPlugin.removeStatusObserver(statusObserver)
+    gesturesPlugin.removeOnMoveListener(moveListener)
+    gesturesPlugin.removeOnRotateListener(rotateListener)
+    gesturesPlugin.removeOnScaleListener(scaleListener)
+    gesturesPlugin.removeOnShoveListener(shoveListener)
+    flushFailedReply()
+    userInteractionSink = null
+  }
+
+  override fun setTransitionsToIdleUponUserInteraction(value: Boolean) {
+    viewportPlugin.options = viewportPlugin.options.toBuilder()
+      .transitionsToIdleUponUserInteraction(value)
+      .build()
+  }
 
   override fun transition(
     stateStorage: _ViewportStateStorage,
     transitionStorage: _ViewportTransitionStorage?,
     callback: (Result<Boolean>) -> Unit
   ) {
+    flushFailedReply()
     try {
       val state = viewportPlugin.viewportStateFromFLTState(stateStorage, context, mapboxMap)
       if (state == null) {
@@ -56,8 +167,14 @@ class ViewportController(
       val transition = viewportPlugin.transitionFromFLTTransition(transitionStorage, cameraPlugin)
       var callbackCopy: ((Result<Boolean>) -> Unit)? = callback
       viewportPlugin.transitionTo(state, transition) { success ->
-        callbackCopy?.invoke(Result.success(success))
+        val reply = callbackCopy ?: return@transitionTo
         callbackCopy = null
+        if (success || viewportPlugin.status != ViewportStatus.Idle) {
+          reply(Result.success(success))
+        } else {
+          // The status observer or a gesture begin listener sends the reply.
+          pendingFailedReply = reply
+        }
       }
     } catch (error: Exception) {
       logE("Viewport", "Could not create viewport state ouf of options: $stateStorage")

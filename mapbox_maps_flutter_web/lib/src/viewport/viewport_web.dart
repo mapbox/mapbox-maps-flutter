@@ -1,6 +1,6 @@
 import 'dart:js_interop';
 
-import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface.dart';
+import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface_internal.dart';
 import 'package:web/web.dart' show GeolocationCoordinates;
 
 import '../bindings/map_bindings.dart';
@@ -18,8 +18,22 @@ import 'viewport_handler.dart';
 /// Also observes user-driven map gestures (pan/zoom/rotate/pitch) for the
 /// active viewport and transitions to [IdleViewportState], matching the
 /// `transitionsToIdleUponUserInteraction == true` default on iOS/Android.
+///
+/// Reports each viewport status change to [onStatusChanged].
 class ViewportWeb {
   JSMap? _nativeMap;
+
+  /// Receives each viewport status change.
+  ViewportStatusChangedCallback? onStatusChanged;
+
+  /// When [ViewportOptions.transitionsToIdleUponUserInteraction] is `false`,
+  /// a user gesture does not stop the active viewport.
+  ViewportOptions options = const ViewportOptions();
+
+  late final ViewportStatusTracker _statusTracker = ViewportStatusTracker(
+    onStatusChanged: (from, to, reason) =>
+        onStatusChanged?.call(from, to, reason),
+  );
 
   // Pending viewport to apply once the map is created.
   ViewportState? _pendingViewport;
@@ -28,6 +42,7 @@ class ViewportWeb {
 
   // Last applied viewport for deduplication.
   ViewportState? _lastViewport;
+  int? _lastRequestId;
 
   // The handler currently driving the camera. Cancelled on transition.
   WebViewportStateHandler? _activeHandler;
@@ -50,6 +65,7 @@ class ViewportWeb {
     _pendingTransition = null;
     _pendingCompletion = null;
     _lastViewport = null;
+    _lastRequestId = null;
   }
 
   /// Called when the native map instance is ready.
@@ -59,14 +75,16 @@ class ViewportWeb {
   }
 
   /// Applies a viewport change, queuing it if the map isn't ready yet.
-  /// Returns true if the viewport was new and will be applied.
+  /// Returns true if the viewport or [requestId] was new and will be applied.
   bool applyIfChanged(
     ViewportState viewport,
     ViewportTransition? transition,
-    void Function(bool)? completion,
-  ) {
-    if (viewport == _lastViewport) return false;
+    void Function(bool)? completion, {
+    int? requestId,
+  }) {
+    if (viewport == _lastViewport && requestId == _lastRequestId) return false;
     _lastViewport = viewport;
+    _lastRequestId = requestId;
 
     if (_nativeMap == null) {
       _pendingViewport = viewport;
@@ -101,17 +119,21 @@ class ViewportWeb {
     // already fired it with `false`. Also scopes the new gesture
     // listener so older ones self-remove on their next fire.
     final gen = ++_generation;
+    final token = _statusTracker.apply(viewport, transition);
 
     final handler = _handlerFor(viewport);
     if (handler == null) {
       if (viewport is IdleViewportState) map.stop();
-      completion?.call(viewport is IdleViewportState);
+      final result = viewport is IdleViewportState;
+      _statusTracker.reply(token, result);
+      completion?.call(result);
       return;
     }
 
     _activeHandler = handler;
     _attachGestureListener(map, gen);
     handler.apply(map, transition).then((result) {
+      _statusTracker.reply(token, result);
       if (gen == _generation) {
         completion?.call(result);
       }
@@ -147,11 +169,13 @@ class ViewportWeb {
       // originalEvent null; resize-induced moves are not gestures.
       final origin = event.originalEvent;
       if (origin == null || origin.type == 'resize') return;
+      if (!options.transitionsToIdleUponUserInteraction) return;
 
       map.off('movestart', listener);
 
       _cancelActiveViewport();
       _lastViewport = const IdleViewportState();
+      _statusTracker.userInteraction();
     }).toJS;
     map.on('movestart', listener);
   }

@@ -21,6 +21,7 @@ import '../public/events.dart'
         OnStyleImageMissingListener,
         OnStyleLoadedListener;
 import '../public/viewport/viewport_state.dart';
+import '../public/viewport/viewport_status.dart';
 import '../public/viewport/viewport_transition.dart';
 
 abstract base class MapboxMapsFlutterPlatform {
@@ -81,6 +82,11 @@ abstract base class MapboxMapsFlutterPlatform {
   /// [onMapCreated] is called once the underlying map view is ready, providing
   /// a [MapboxMapPlatformInterface] that callers use to interact with the map.
   ///
+  /// [onViewportStatusChanged] receives each change of the viewport status.
+  /// [viewportOptions] changes how the viewport reacts to gestures.
+  /// A new [viewportRequestId] applies [viewport] again when [viewport] did
+  /// not change.
+  ///
   /// [mapOptions], [textureView], [androidHostingMode] and [gestureRecognizers]
   /// are forwarded to the platform implementation when supported. The web
   /// implementation ignores them.
@@ -90,6 +96,9 @@ abstract base class MapboxMapsFlutterPlatform {
     ViewportState? viewport,
     ViewportTransition? viewportTransition,
     void Function(bool)? viewportTransitionCompletion,
+    int? viewportRequestId,
+    ViewportStatusChangedCallback? onViewportStatusChanged,
+    ViewportOptions viewportOptions = const ViewportOptions(),
     void Function(MapEvent)? onMapEvent,
     MapOptions? mapOptions,
     bool? textureView,

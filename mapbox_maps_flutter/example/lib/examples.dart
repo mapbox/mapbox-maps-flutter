@@ -68,7 +68,8 @@ final List<Example> examples = [
     title: 'Camera playground',
     subtitle:
         'Imperative animations, declarative viewport states, transition '
-        'options and a globe that spins on its own.',
+        'options, follow mode with its status, and a globe that spins on its '
+        'own.',
     builder: (_) => const CameraPlaygroundExample(),
   ),
   Example(

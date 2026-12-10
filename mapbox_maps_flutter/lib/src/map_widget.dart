@@ -3,6 +3,8 @@
 // experimental_member_use here.
 // ignore_for_file: experimental_member_use, deprecated_member_use_from_same_package
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/widgets.dart';
@@ -49,6 +51,30 @@ class MapWidget extends StatelessWidget {
   ///
   /// If not provided, the map can only be positioned via [viewport].
   final ViewportController? viewportController;
+
+  /// Called when the viewport status changes, with the old status, the new
+  /// status, and the reason.
+  ///
+  /// For example, a drag in [FollowPuckViewportState] gives the new status
+  /// [IdleViewportStatus] with the reason
+  /// [ViewportStatusChangeReason.userInteraction]. The map sends no event for
+  /// the initial status [IdleViewportStatus].
+  ///
+  /// On iOS, a tap on the map also stops the viewport and gives the reason
+  /// [ViewportStatusChangeReason.userInteraction]. On Android and web, only a
+  /// gesture that moves the camera stops the viewport.
+  ///
+  /// [viewportController] gets each change before this callback.
+  final ViewportStatusChangedCallback? onViewportStatusChanged;
+
+  /// Options that change how the viewport reacts to gestures.
+  ///
+  /// Set [ViewportOptions.transitionsToIdleUponUserInteraction] to `false` to
+  /// keep the active viewport state in control during gestures. For example,
+  /// [FollowPuckViewportState] then moves the camera back to the puck after a
+  /// drag, and [onViewportStatusChanged] gets no
+  /// [ViewportStatusChangeReason.userInteraction] event.
+  final ViewportOptions viewportOptions;
 
   /// Called when the map is created and ready for interaction.
   final MapCreatedCallback? onMapCreated;
@@ -179,6 +205,8 @@ class MapWidget extends StatelessWidget {
     this.styleUri = MapboxStyles.STANDARD,
     this.viewport,
     this.viewportController,
+    this.onViewportStatusChanged,
+    this.viewportOptions = const ViewportOptions(),
     this.onMapCreated,
     this.onStyleLoadedListener,
     this.onCameraChangeListener,
@@ -219,16 +247,18 @@ class MapWidget extends StatelessWidget {
           controller.state ?? viewport,
           controller.consumeTransition(),
           controller.consumeCompletion(),
+          controller.requestId,
         ),
       );
     }
-    return _buildMap(viewport, null, null);
+    return _buildMap(viewport, null, null, null);
   }
 
   Widget _buildMap(
     ViewportState? viewport,
     ViewportTransition? transition,
     void Function(bool)? completion,
+    int? requestId,
   ) {
     return MapboxMapsFlutterPlatform.instance.buildView(
       styleUri: styleUri,
@@ -250,6 +280,15 @@ class MapWidget extends StatelessWidget {
       viewport: viewport,
       viewportTransition: transition,
       viewportTransitionCompletion: completion,
+      viewportRequestId: requestId,
+      // A platform can report a change while the widget tree builds, for
+      // example when it applies a new viewport. A microtask delivers each
+      // change in order after the build, when the app can call setState.
+      onViewportStatusChanged: (from, to, reason) => scheduleMicrotask(() {
+        viewportController?.updateStatus(to);
+        onViewportStatusChanged?.call(from, to, reason);
+      }),
+      viewportOptions: viewportOptions,
       isOpaque: isOpaque,
       onMapEvent: (event) {
         switch (event) {

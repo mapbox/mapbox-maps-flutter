@@ -42,6 +42,9 @@ class MapWidget extends StatefulWidget {
     this._styleUri,
     this.viewportTransition,
     this.viewportTransitionCompletion,
+    this.viewportRequestId,
+    this.onViewportStatusChanged,
+    this.viewportOptions = const ViewportOptions(),
     this.isOpaque = true,
   }) : assert(
          isOpaque != false || textureView == true,
@@ -160,6 +163,16 @@ class MapWidget extends StatefulWidget {
   /// Called when a viewport transition completes.
   final void Function(bool)? viewportTransitionCompletion;
 
+  /// Change this value to apply [viewport] again when [viewport] did not
+  /// change.
+  final int? viewportRequestId;
+
+  /// Called when the viewport status changes.
+  final ViewportStatusChangedCallback? onViewportStatusChanged;
+
+  /// Options that change how the viewport reacts to gestures.
+  final ViewportOptions viewportOptions;
+
   /// Whether the map is rendered as opaque. Only has an effect on iOS —
   /// on Android, a transparent background additionally requires
   /// [MapWidget.textureView] to be `true`.
@@ -179,6 +192,13 @@ class _MapWidgetState extends State<MapWidget> {
   late final _MapEvents _events;
   bool _needsStateUpdate = false;
   int _viewportGeneration = 0;
+  late final ViewportStatusTracker _viewportStatusTracker =
+      ViewportStatusTracker(
+        onStatusChanged: (from, to, reason) {
+          if (mounted) widget.onViewportStatusChanged?.call(from, to, reason);
+        },
+      );
+  StreamSubscription<bool>? _viewportUserInteractionSubscription;
   MapboxMap? mapboxMap;
   GlobalKey key = GlobalKey();
 
@@ -206,6 +226,8 @@ class _MapWidgetState extends State<MapWidget> {
 
   @override
   void dispose() {
+    _viewportUserInteractionSubscription?.cancel();
+    _viewportUserInteractionSubscription = null;
     mapboxMap?.dispose();
     _suffixesRegistry.releaseSuffix(_suffix);
     _events.dispose();
@@ -239,7 +261,8 @@ class _MapWidgetState extends State<MapWidget> {
   }
 
   void _updateStateIfNeeded({MapWidget? oldWidget}) {
-    if (!_needsStateUpdate) {
+    // Without the native map, the update stays pending until the map exists.
+    if (!_needsStateUpdate || mapboxMap == null) {
       return;
     }
     _updateViewportState(oldWidget);
@@ -263,6 +286,14 @@ class _MapWidgetState extends State<MapWidget> {
     if (mapboxMap == null) {
       return;
     }
+    final options = widget.viewportOptions;
+    // The native default is the default of [ViewportOptions], so the first
+    // update sends the options only when they differ from it.
+    if (options != (oldWidget?.viewportOptions ?? const ViewportOptions())) {
+      mapboxMap._viewportMessenger.setTransitionsToIdleUponUserInteraction(
+        options.transitionsToIdleUponUserInteraction,
+      );
+    }
     final currentViewport = widget.viewport;
     if (currentViewport == null ||
         !viewportNeedsUpdate(
@@ -272,19 +303,27 @@ class _MapWidgetState extends State<MapWidget> {
           oldTransition: oldWidget?.viewportTransition,
           completion: widget.viewportTransitionCompletion,
           oldCompletion: oldWidget?.viewportTransitionCompletion,
+          requestId: widget.viewportRequestId,
+          oldRequestId: oldWidget?.viewportRequestId,
         )) {
       return;
     }
     final gen = ++_viewportGeneration;
     final viewportAnimation = widget.viewportTransition;
     final completion = widget.viewportTransitionCompletion;
+    final statusToken = _viewportStatusTracker.apply(
+      currentViewport,
+      viewportAnimation,
+    );
 
     final result = await mapboxMap._viewportMessenger.transition(
       currentViewport._toStorage(),
       viewportAnimation?._toStorage(),
     );
 
-    if (mounted && gen == _viewportGeneration) {
+    if (!mounted) return;
+    _viewportStatusTracker.reply(statusToken, result);
+    if (gen == _viewportGeneration) {
       completion?.call(result);
     }
   }
@@ -313,6 +352,12 @@ class _MapWidgetState extends State<MapWidget> {
     }
     final controller = MapboxMap._(mapboxMapsPlatform: _mapboxMapsPlatform);
     mapboxMap = controller;
+    _viewportUserInteractionSubscription =
+        _viewportUserInteractionEvents(instanceName: _suffix.toString()).listen(
+          (_) {
+            if (mounted) _viewportStatusTracker.userInteraction();
+          },
+        );
     try {
       widget.onMapCreated?.call(controller);
     } finally {

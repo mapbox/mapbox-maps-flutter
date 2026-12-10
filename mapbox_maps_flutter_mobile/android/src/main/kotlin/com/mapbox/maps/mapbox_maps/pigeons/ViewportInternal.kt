@@ -477,6 +477,7 @@ private open class ViewportInternalPigeonCodec : StandardMessageCodec() {
 /** Generated interface from Pigeon that represents a handler of messages from Flutter. */
 interface _ViewportMessenger {
   fun transition(stateStorage: _ViewportStateStorage, transitionStorage: _ViewportTransitionStorage?, callback: (Result<Boolean>) -> Unit)
+  fun setTransitionsToIdleUponUserInteraction(value: Boolean)
 
   companion object {
     /** The codec used by _ViewportMessenger. */
@@ -503,6 +504,24 @@ interface _ViewportMessenger {
                 reply.reply(wrapResult(data))
               }
             }
+          }
+        } else {
+          channel.setMessageHandler(null)
+        }
+      }
+      run {
+        val channel = BasicMessageChannel<Any?>(binaryMessenger, "dev.flutter.pigeon.mapbox_maps_flutter._ViewportMessenger.setTransitionsToIdleUponUserInteraction$separatedMessageChannelSuffix", codec)
+        if (api != null) {
+          channel.setMessageHandler { message, reply ->
+            val args = message as List<Any?>
+            val valueArg = args[0] as Boolean
+            val wrapped: List<Any?> = try {
+              api.setTransitionsToIdleUponUserInteraction(valueArg)
+              listOf(null)
+            } catch (exception: Throwable) {
+              wrapError(exception)
+            }
+            reply.reply(wrapped)
           }
         } else {
           channel.setMessageHandler(null)

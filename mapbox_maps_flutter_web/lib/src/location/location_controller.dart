@@ -5,6 +5,7 @@ import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platf
 import 'package:web/web.dart';
 
 import '../bindings/map_bindings.dart';
+import '../utils/latest_value_broadcast.dart';
 
 /// Web location component backed by GL JS's `GeolocateControl`. Puck
 /// imagery, pulsing, and ring colours are stored on Dart side only — GL
@@ -16,15 +17,14 @@ class LocationController
   LocationComponentSettings _current = LocationComponentSettings();
   JSGeolocateControl? _control;
 
-  late final _locationUpdates =
-      StreamController<GeolocationCoordinates>.broadcast(
-        onListen: _attachGeolocateListener,
-        onCancel: _detachGeolocateListener,
-      );
+  final _locationUpdates = LatestValueBroadcast<GeolocationCoordinates>();
   JSFunction? _geolocateListener;
 
   /// Stream of positions reported by the active `GeolocateControl`. Empty
   /// while `enabled = false`. Used by the viewport for follow-puck.
+  ///
+  /// A new listener gets the last known position first, so follow-puck can
+  /// start before the next position update.
   Stream<GeolocationCoordinates> get locationUpdates => _locationUpdates.stream;
 
   LocationController(this._map);
@@ -73,10 +73,7 @@ class LocationController
     );
     _map.addControl(control);
     _control = control;
-    // Only attach the geolocate listener if someone is already listening
-    // to the [locationUpdates] stream; otherwise leave it off until a
-    // subscriber appears (see [onListen] on `_locationUpdates`).
-    if (_locationUpdates.hasListener) _attachGeolocateListener();
+    _attachGeolocateListener();
     // `trigger()` before `'ready'` logs a warning; the control fires
     // `'ready'` exactly once, so a plain listener behaves like `once`.
     control.on(JSGeolocateEventType.ready, (() => control.trigger()).toJS);
@@ -103,6 +100,7 @@ class LocationController
     final control = _control;
     if (control == null) return;
     _detachGeolocateListener();
+    _locationUpdates.clear();
     _map.removeControl(control);
     _control = null;
   }

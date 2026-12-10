@@ -126,4 +126,77 @@ void main() {
       await tester.pumpAndSettle();
     });
   });
+
+  group('MapWidget viewport options', () {
+    testWidgets('a rebuild before the native map exists keeps the options', (
+      tester,
+    ) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final codec = const StandardMessageCodec();
+      int? suffix;
+      messenger.setMockMethodCallHandler(SystemChannels.platform_views, (
+        call,
+      ) async {
+        if (call.method == 'create') {
+          final args = call.arguments as Map<Object?, Object?>;
+          final params = args['params'] as Uint8List;
+          final creation =
+              codec.decodeMessage(ByteData.sublistView(params))
+                  as Map<Object?, Object?>;
+          suffix = creation['channelSuffix'] as int;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(
+          SystemChannels.platform_views,
+          null,
+        ),
+      );
+
+      final rebuild = ValueNotifier(0);
+      addTearDown(rebuild.dispose);
+      await tester.pumpWidget(
+        WidgetsApp(
+          color: const Color(0xFF000000),
+          builder: (context, child) => ValueListenableBuilder<int>(
+            valueListenable: rebuild,
+            builder: (context, _, _) => MapWidget(
+              androidHostingMode: AndroidPlatformViewHostingMode.HC,
+              viewportOptions: const ViewportOptions(
+                transitionsToIdleUponUserInteraction: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(suffix, isNotNull);
+
+      // A parent rebuild before the native map exists.
+      rebuild.value++;
+      await tester.pump();
+
+      final sent = <bool>[];
+      messenger.setMockMessageHandler(
+        'dev.flutter.pigeon.mapbox_maps_flutter._ViewportMessenger.'
+        'setTransitionsToIdleUponUserInteraction.$suffix',
+        (message) async {
+          final args = codec.decodeMessage(message) as List<Object?>;
+          sent.add(args.single as bool);
+          return codec.encodeMessage(<Object?>[]);
+        },
+      );
+      await messenger.handlePlatformMessage(
+        'plugins.flutter.io.$suffix',
+        const StandardMethodCodec().encodeMethodCall(
+          const MethodCall('mapView#onMapCreated'),
+        ),
+        (_) {},
+      );
+      await tester.pump();
+
+      expect(sent, [false]);
+    });
+  });
 }

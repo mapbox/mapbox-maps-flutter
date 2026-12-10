@@ -16,6 +16,7 @@ public final class MapboxMapController: NSObject, FlutterPlatformView {
     private let gesturesController: GesturesController?
     private let interactionsController: InteractionsController?
     private let indoorController: IndoorController?
+    private let viewportController: ViewportController
     private let eventHandler: MapboxEventHandler
     private let binaryMessenger: SuffixBinaryMessenger
 
@@ -99,10 +100,11 @@ public final class MapboxMapController: NSObject, FlutterPlatformView {
         annotationController = AnnotationController(withMapView: mapView, messenger: binaryMessenger)
         annotationController!.setup()
 
-        let viewportController = ViewportController(
+        viewportController = ViewportController(
             viewportManager: mapView.viewport,
             cameraManager: mapView.camera,
-            mapboxMap: mapboxMap
+            mapboxMap: mapboxMap,
+            messenger: binaryMessenger
         )
         _ViewportMessengerSetup.setUp(binaryMessenger: binaryMessenger.messenger, api: viewportController, messageChannelSuffix: binaryMessenger.suffix)
 
@@ -177,6 +179,7 @@ public final class MapboxMapController: NSObject, FlutterPlatformView {
         IndoorSelectorSettingsInterfaceSetup.setUp(binaryMessenger: binaryMessenger.messenger, api: nil, messageChannelSuffix: binaryMessenger.suffix)
         _IndoorMessengerSetup.setUp(binaryMessenger: binaryMessenger.messenger, api: nil, messageChannelSuffix: binaryMessenger.suffix)
         indoorController?.tearDown()
+        viewportController.tearDown()
         annotationController?.tearDown()
         _ViewportMessengerSetup.setUp(binaryMessenger: binaryMessenger.messenger, api: nil, messageChannelSuffix: binaryMessenger.suffix)
         _PerformanceStatisticsApiSetup.setUp(binaryMessenger: binaryMessenger.messenger, api: nil, messageChannelSuffix: binaryMessenger.suffix)

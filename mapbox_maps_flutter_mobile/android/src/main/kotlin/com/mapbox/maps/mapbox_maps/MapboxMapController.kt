@@ -34,6 +34,7 @@ import com.mapbox.maps.mapbox_maps.pigeons._MapRecorderMessenger
 import com.mapbox.maps.mapbox_maps.pigeons._PerformanceStatisticsApi
 import com.mapbox.maps.mapbox_maps.pigeons._ViewportMessenger
 import com.mapbox.maps.plugin.animation.camera
+import com.mapbox.maps.plugin.gestures.gestures
 import com.mapbox.maps.plugin.viewport.viewport
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.plugin.common.BinaryMessenger
@@ -182,7 +183,15 @@ class MapboxMapController(
     compassController = CompassController(mapView)
     indoorSelectorController = IndoorSelectorController(mapView)
     indoorController = IndoorController(mapboxMap, messenger, this.channelSuffix)
-    viewportController = ViewportController(mapView.viewport, mapView.camera, context, mapboxMap)
+    viewportController = ViewportController(
+      mapView.viewport,
+      mapView.camera,
+      mapView.gestures,
+      context,
+      mapboxMap,
+      messenger,
+      this.channelSuffix
+    )
     performanceStatisticsController = PerformanceStatisticsController(mapboxMap, this.messenger, this.channelSuffix)
     mapRecorderController = MapRecorderController(mapboxMap)
     changeUserAgent(pluginVersion)
@@ -277,6 +286,7 @@ class MapboxMapController(
     ScaleBarSettingsInterface.setUp(messenger, null, channelSuffix)
     AttributionSettingsInterface.setUp(messenger, null, channelSuffix)
     _ViewportMessenger.setUp(messenger, null, channelSuffix)
+    viewportController.dispose()
     _PerformanceStatisticsApi.setUp(messenger, null, channelSuffix)
     _MapRecorderMessenger.setUp(messenger, null, channelSuffix)
     mapRecorderController.dispose()

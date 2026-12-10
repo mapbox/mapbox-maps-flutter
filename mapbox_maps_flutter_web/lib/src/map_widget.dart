@@ -23,6 +23,9 @@ class MapWebWidget extends StatefulWidget {
   final ViewportState? viewport;
   final ViewportTransition? viewportTransition;
   final void Function(bool)? viewportTransitionCompletion;
+  final int? viewportRequestId;
+  final ViewportStatusChangedCallback? onViewportStatusChanged;
+  final ViewportOptions viewportOptions;
   final ValueListenable<String?>? language;
   final ValueListenable<String?>? worldview;
 
@@ -38,6 +41,9 @@ class MapWebWidget extends StatefulWidget {
     this.viewport,
     this.viewportTransition,
     this.viewportTransitionCompletion,
+    this.viewportRequestId,
+    this.onViewportStatusChanged,
+    this.viewportOptions = const ViewportOptions(),
     this.language,
     this.worldview,
     this.mapOptions,
@@ -161,6 +167,7 @@ class _MapWebWidgetState extends State<MapWebWidget> {
       mapOptions: widget.mapOptions,
       styleURI: widget.styleUri,
     );
+    _syncViewportCallbacks();
     mapboxMap.attachViewport(_viewport);
 
     _mapboxMap = mapboxMap;
@@ -189,6 +196,7 @@ class _MapWebWidgetState extends State<MapWebWidget> {
   @override
   void didUpdateWidget(MapWebWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
+    _syncViewportCallbacks();
     // Before the container is sized, the ResizeObserver applies the latest
     // viewport once it can; after, apply changes directly.
     if (_initialViewportApplied &&
@@ -199,6 +207,8 @@ class _MapWebWidgetState extends State<MapWebWidget> {
           oldTransition: oldWidget.viewportTransition,
           completion: widget.viewportTransitionCompletion,
           oldCompletion: oldWidget.viewportTransitionCompletion,
+          requestId: widget.viewportRequestId,
+          oldRequestId: oldWidget.viewportRequestId,
         )) {
       _applyViewport();
     }
@@ -211,7 +221,13 @@ class _MapWebWidgetState extends State<MapWebWidget> {
       viewport,
       widget.viewportTransition,
       widget.viewportTransitionCompletion,
+      requestId: widget.viewportRequestId,
     );
+  }
+
+  void _syncViewportCallbacks() {
+    _viewport.onStatusChanged = widget.onViewportStatusChanged;
+    _viewport.options = widget.viewportOptions;
   }
 
   @override
@@ -228,6 +244,9 @@ class _MapWebWidgetState extends State<MapWebWidget> {
     _currentMap = null;
     _mapboxMap?.dispose();
     _mapboxMap = null;
+    // The reset stops the active viewport. The widget reports no status
+    // change after dispose.
+    _viewport.onStatusChanged = null;
     _viewport.reset();
     super.dispose();
   }

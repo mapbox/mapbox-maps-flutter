@@ -409,6 +409,7 @@ class ViewportInternalPigeonCodec: FlutterStandardMessageCodec, @unchecked Senda
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol _ViewportMessenger {
   func transition(stateStorage: _ViewportStateStorage, transitionStorage: _ViewportTransitionStorage?, completion: @escaping (Result<Bool, Error>) -> Void)
+  func setTransitionsToIdleUponUserInteraction(value: Bool) throws
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
@@ -434,6 +435,21 @@ class _ViewportMessengerSetup {
       }
     } else {
       transitionChannel.setMessageHandler(nil)
+    }
+    let setTransitionsToIdleUponUserInteractionChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.mapbox_maps_flutter._ViewportMessenger.setTransitionsToIdleUponUserInteraction\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
+      setTransitionsToIdleUponUserInteractionChannel.setMessageHandler { message, reply in
+        let args = message as! [Any?]
+        let valueArg = args[0] as! Bool
+        do {
+          try api.setTransitionsToIdleUponUserInteraction(value: valueArg)
+          reply(wrapResult(nil))
+        } catch {
+          reply(wrapError(error))
+        }
+      }
+    } else {
+      setTransitionsToIdleUponUserInteractionChannel.setMessageHandler(nil)
     }
   }
 }

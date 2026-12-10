@@ -43,7 +43,16 @@ final class FollowPuckHandler extends WebViewportStateHandler {
           padding,
           transition ?? const DefaultViewportTransition(),
         );
-        await moveEnded(map);
+        try {
+          await moveEnded(map);
+        } catch (error) {
+          // A gesture or another camera animation stopped the entry, so
+          // follow mode ends and the transition fails.
+          _subscription?.cancel();
+          _subscription = null;
+          firstUpdate.completeError(error);
+          return;
+        }
 
         _subscription?.resume();
         firstUpdate.complete();

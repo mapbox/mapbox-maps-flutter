@@ -462,3 +462,17 @@ class GeofencingConsentChangesStreamHandler: PigeonEventChannelWrapper<Bool> {
   }
 }
       
+class ViewportUserInteractionEventsStreamHandler: PigeonEventChannelWrapper<Bool> {
+  static func register(with messenger: FlutterBinaryMessenger,
+                      instanceName: String = "",
+                      streamHandler: ViewportUserInteractionEventsStreamHandler) {
+    var channelName = "dev.flutter.pigeon.mapbox_maps_flutter.MapEventChannel._viewportUserInteractionEvents"
+    if !instanceName.isEmpty {
+      channelName += ".\(instanceName)"
+    }
+    let internalStreamHandler = PigeonStreamHandler<Bool>(wrapper: streamHandler)
+    let channel = FlutterEventChannel(name: channelName, binaryMessenger: messenger, codec: gestureListenersPigeonMethodCodec)
+    channel.setStreamHandler(internalStreamHandler)
+  }
+}
+      

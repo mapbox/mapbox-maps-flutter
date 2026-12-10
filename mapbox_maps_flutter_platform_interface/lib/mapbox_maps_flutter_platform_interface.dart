@@ -27,6 +27,7 @@ export 'src/public/scroll_mode.dart';
 export 'src/public/style_image.dart';
 export 'src/public/style_projection.dart';
 export 'src/public/viewport/viewport_state.dart';
+export 'src/public/viewport/viewport_status.dart';
 export 'src/public/viewport/viewport_transition.dart';
 
 export 'src/pigeons/annotation_data_types.dart';

@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:math' as math;
 
 import 'package:flutter/painting.dart';
 import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platform_interface.dart';
 import 'package:turf/turf.dart' as turf;
+import 'package:web/web.dart' as web;
 
 import '../bindings/map_bindings.dart';
 import 'default_transition_duration.dart';
@@ -70,8 +72,19 @@ void animateCamera(
 /// Call it after the move. A jump, a move that GL JS skipped and the stop of
 /// an earlier animation all fire `moveend` before the call returns, so only a
 /// running animation is awaited.
+///
+/// Throws a [StateError] when a user gesture or a new camera animation stops
+/// the animation. GL JS fires `moveend` for a stopped animation too. A gesture
+/// moves the camera on the next animation frame, so the check waits for it.
 Future<void> moveEnded(JSMap map) async {
-  if (map.isEasing()) await map.onceAsync('moveend').toDart;
+  if (!map.isEasing()) return;
+  await map.onceAsync('moveend').toDart;
+  final frame = Completer<void>();
+  web.window.requestAnimationFrame(((num _) => frame.complete()).toJS);
+  await frame.future;
+  if (map.isEasing() || map.isMoving()) {
+    throw StateError('The camera animation was interrupted');
+  }
 }
 
 /// Applies [options] at once and keeps [around] at its screen position.

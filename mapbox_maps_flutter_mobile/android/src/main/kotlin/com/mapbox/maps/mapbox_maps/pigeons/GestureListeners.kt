@@ -496,3 +496,16 @@ abstract class GeofencingConsentChangesStreamHandler : GestureListenersPigeonEve
     }
   }
 }
+
+abstract class ViewportUserInteractionEventsStreamHandler : GestureListenersPigeonEventChannelWrapper<Boolean> {
+  companion object {
+    fun register(messenger: BinaryMessenger, streamHandler: ViewportUserInteractionEventsStreamHandler, instanceName: String = "") {
+      var channelName: String = "dev.flutter.pigeon.mapbox_maps_flutter.MapEventChannel._viewportUserInteractionEvents"
+      if (instanceName.isNotEmpty()) {
+        channelName += ".$instanceName"
+      }
+      val internalStreamHandler = GestureListenersPigeonStreamHandler<Boolean>(streamHandler)
+      EventChannel(messenger, channelName, GestureListenersPigeonMethodCodec).setStreamHandler(internalStreamHandler)
+    }
+  }
+}

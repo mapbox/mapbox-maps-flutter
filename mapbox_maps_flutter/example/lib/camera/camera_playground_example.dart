@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart' show Geolocator;
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 
 import '../scene_scaffold.dart';
@@ -18,6 +19,8 @@ final bool _relativeCameraMovesSupported = kIsWeb || !Platform.isIOS;
 ///  * **Viewport** — declarative [ViewportState]s with a transition.
 ///  * **Transitions** — the viewport transition options and how long each
 ///    transition takes.
+///  * **Follow** — follows the location puck and shows each viewport status
+///    change. A gesture stops follow mode.
 ///  * **Auto-spin** — a continuous `easeTo` loop driven by camera changes.
 class CameraPlaygroundExample extends StatefulWidget {
   const CameraPlaygroundExample({super.key});
@@ -27,7 +30,7 @@ class CameraPlaygroundExample extends StatefulWidget {
       _CameraPlaygroundExampleState();
 }
 
-enum _Mode { animations, viewport, transitions, spin }
+enum _Mode { animations, viewport, transitions, follow, spin }
 
 enum _TransitionKind { defaultTransition, easing, fly, immediate }
 
@@ -53,6 +56,12 @@ const _scenes = [
     title: 'Transitions',
     subtitle: 'Transition options and their duration',
     icon: Icons.timer_outlined,
+  ),
+  Scene(
+    id: 'follow',
+    title: 'Follow',
+    subtitle: 'Follow the puck and track the viewport status',
+    icon: Icons.my_location,
   ),
   Scene(
     id: 'spin',
@@ -162,6 +171,11 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
   /// `easeTo` calls would fight the entry transition.
   var _spinReady = false;
 
+  // Follow state.
+  static const _maxLogLength = 100;
+  final _statusLog = <_StatusLogEntry>[];
+  var _stopOnGesture = true;
+
   final _gestureSubscriptions =
       <StreamSubscription<MapContentGestureContext>>[];
 
@@ -241,8 +255,14 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
   void _selectMode(String id) {
     _spinSubscription?.cancel();
     _spinCameras?.close();
+    final mode = _Mode.values.firstWhere((mode) => mode.name == id);
+    if (_mode == _Mode.follow && mode != _Mode.follow) {
+      _mapboxMap?.location.updateSettings(
+        LocationComponentSettings(enabled: false),
+      );
+    }
     setState(() {
-      _mode = _Mode.values.firstWhere((mode) => mode.name == id);
+      _mode = mode;
       _spinning = true;
       _spinReady = false;
     });
@@ -284,6 +304,8 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
             duration: const Duration(milliseconds: 1200),
           ),
         );
+      case _Mode.follow:
+        _startFollowing();
       case _Mode.spin:
         _viewportController.moveTo(
           CameraViewportState(
@@ -304,6 +326,58 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
         );
     }
   }
+
+  Future<void> _startFollowing() async {
+    await Geolocator.requestPermission();
+    if (!mounted || _mode != _Mode.follow) return;
+    await _mapboxMap?.location.updateSettings(
+      LocationComponentSettings(enabled: true),
+    );
+    _follow();
+  }
+
+  void _follow() {
+    _viewportController.moveTo(
+      const FollowPuckViewportState(zoom: 15, pitch: 0),
+      transition: const DefaultViewportTransition(),
+    );
+  }
+
+  void _onViewportStatusChanged(
+    ViewportStatus from,
+    ViewportStatus to,
+    ViewportStatusChangeReason reason,
+  ) {
+    if (!mounted) return;
+    setState(() {
+      _statusLog.add(
+        _StatusLogEntry(DateTime.now(), reason, _describe(from), _describe(to)),
+      );
+      if (_statusLog.length > _maxLogLength) _statusLog.removeAt(0);
+    });
+  }
+
+  static String _describe(ViewportStatus status) => switch (status) {
+    IdleViewportStatus() => 'idle',
+    StateViewportStatus(:final state) => _stateName(state),
+    TransitionViewportStatus(:final toState) => 'to ${_stateName(toState)}',
+  };
+
+  static String _stateName(ViewportState state) => switch (state) {
+    CameraViewportState() => 'camera',
+    OverviewViewportState() => 'overview',
+    FollowPuckViewportState() => 'follow puck',
+    StyleDefaultViewportState() => 'style default',
+    IdleViewportState() => 'idle',
+  };
+
+  static bool _isFollowing(ViewportStatus status) => switch (status) {
+    StateViewportStatus(:final state) ||
+    TransitionViewportStatus(
+      toState: final state,
+    ) => state is FollowPuckViewportState,
+    IdleViewportStatus() => false,
+  };
 
   _City get _nextCity => _cities[(_cityIndex + 1) % _cities.length];
 
@@ -632,6 +706,62 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
             onPressed: () => _zoomAtAnchor(-1),
           ),
         ];
+      case _Mode.follow:
+        return [
+          ValueListenableBuilder<ViewportStatus>(
+            valueListenable: _viewportController.status,
+            builder: (context, status, _) {
+              final following = _isFollowing(status);
+              return ControlAction(
+                key: const ValueKey('followButton'),
+                label: following ? 'Following' : 'Follow location',
+                icon: following ? Icons.my_location : Icons.location_searching,
+                onPressed: following ? null : _follow,
+              );
+            },
+          ),
+          const SizedBox(height: 8),
+          ControlSwitch(
+            key: const ValueKey('stopOnGesture'),
+            label: 'Stop on gesture',
+            icon: Icons.pan_tool_outlined,
+            value: _stopOnGesture,
+            onChanged: (value) => setState(() => _stopOnGesture = value),
+          ),
+          const SizedBox(height: 4),
+          const Text(
+            'Drag the map to stop follow mode. The status log shows each '
+            'change and its reason. With "Stop on gesture" off, the camera '
+            'goes back to the puck after a drag.',
+            style: TextStyle(
+              fontSize: 11,
+              height: 1.35,
+              color: MapboxGlass.labelFaint,
+            ),
+          ),
+          const SizedBox(height: 8),
+          const Text('Status log', style: TextStyle(fontSize: 12)),
+          const SizedBox(height: 4),
+          if (_statusLog.isEmpty)
+            const Text(
+              'No changes yet',
+              style: TextStyle(fontSize: 11, color: MapboxGlass.labelFaint),
+            )
+          else
+            SizedBox(
+              height: 160,
+              child: ListView.builder(
+                key: const ValueKey('statusLog'),
+                // A reversed list starts at the bottom and keeps the newest
+                // entry in view.
+                reverse: true,
+                itemCount: _statusLog.length,
+                itemBuilder: (context, index) => _StatusLogRow(
+                  entry: _statusLog[_statusLog.length - 1 - index],
+                ),
+              ),
+            ),
+        ];
       case _Mode.spin:
         return [
           ControlSwitch(
@@ -688,6 +818,10 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
             viewportController: _viewportController,
             onMapCreated: _onMapCreated,
             onCameraChangeListener: _onCameraChanged,
+            onViewportStatusChanged: _onViewportStatusChanged,
+            viewportOptions: ViewportOptions(
+              transitionsToIdleUponUserInteraction: _stopOnGesture,
+            ),
           ),
           if (_mode == _Mode.transitions) ...[
             if (_anchored)
@@ -715,6 +849,67 @@ class _CameraPlaygroundExampleState extends State<CameraPlaygroundExample> {
         ],
       ),
       controlsBuilder: _buildControls,
+    );
+  }
+}
+
+/// One viewport status change in the follow scene's log.
+class _StatusLogEntry {
+  const _StatusLogEntry(this.time, this.reason, this.from, this.to);
+
+  final DateTime time;
+  final ViewportStatusChangeReason reason;
+  final String from;
+  final String to;
+}
+
+class _StatusLogRow extends StatelessWidget {
+  const _StatusLogRow({required this.entry});
+
+  final _StatusLogEntry entry;
+
+  static String _pad(int value, [int width = 2]) =>
+      value.toString().padLeft(width, '0');
+
+  String get _time {
+    final t = entry.time;
+    return '${_pad(t.hour)}:${_pad(t.minute)}:${_pad(t.second)}'
+        '.${_pad(t.millisecond, 3)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 3),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(
+                _time,
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                  color: MapboxGlass.labelFaint,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Text(
+                entry.reason.name,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          Text(
+            '${entry.from} → ${entry.to}',
+            style: const TextStyle(fontSize: 11, height: 1.35),
+          ),
+        ],
+      ),
     );
   }
 }

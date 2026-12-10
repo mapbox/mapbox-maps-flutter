@@ -164,6 +164,9 @@ extension type JSMap._(JSObject _) implements JSObject {
 
   /// Whether a camera animation is running.
   external bool isEasing();
+
+  /// Whether a camera animation or a user gesture moves the camera.
+  external bool isMoving();
   external bool getRenderWorldCopies();
 
   /// Returns the map's current center as a LngLat object.

@@ -42,12 +42,45 @@ import 'package:mapbox_maps_flutter_platform_interface/mapbox_maps_flutter_platf
 /// }
 /// ```
 class ViewportController extends ChangeNotifier {
+  final ValueNotifier<ViewportStatus> _status = ValueNotifier(
+    const IdleViewportStatus(),
+  );
   ViewportState? _state;
+  bool _disposed = false;
+  int? _requestId;
+
+  /// Shared by all controllers, so a map that gets another controller never
+  /// sees an old request id again.
+  static int _lastRequestId = 0;
   ViewportTransition? _pendingTransition;
   void Function(bool)? _pendingCompletion;
 
   /// The current viewport state, or `null` if [moveTo] has not been called yet.
+  ///
+  /// The value stays the requested state when a gesture or a camera animation
+  /// stops the viewport. Read [status] to get the active viewport status.
   ViewportState? get state => _state;
+
+  /// The current viewport status of the map that uses this controller.
+  ///
+  /// The value is [IdleViewportStatus] until the map reports a change. A
+  /// change notifies the listeners of [status] only, not the listeners of this
+  /// controller.
+  ValueListenable<ViewportStatus> get status => _status;
+
+  /// Sets [status]. [MapWidget] calls this for each status change.
+  @internal
+  void updateStatus(ViewportStatus status) {
+    if (_disposed) return;
+    _status.value = status;
+  }
+
+  @override
+  void dispose() {
+    _disposed = true;
+    _status.dispose();
+    super.dispose();
+  }
 
   /// Animates the map camera to the given [state].
   ///
@@ -67,10 +100,17 @@ class ViewportController extends ChangeNotifier {
   }) {
     _pendingCompletion?.call(false);
     _state = state;
+    _requestId = ++_lastRequestId;
     _pendingTransition = transition;
     _pendingCompletion = completion;
     notifyListeners();
   }
+
+  /// Identifies the latest [moveTo] call, or is `null` before the first call.
+  /// [MapWidget] applies the state again for each new value, also when the
+  /// state is equal to the previous one.
+  @internal
+  int? get requestId => _requestId;
 
   /// Consumes the pending transition, returning it and clearing the internal reference.
   ///

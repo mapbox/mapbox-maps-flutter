@@ -392,3 +392,18 @@ Stream<bool> _geofencingConsentChanges({String instanceName = ''}) {
     return event as bool;
   });
 }
+
+Stream<bool> _viewportUserInteractionEvents({String instanceName = ''}) {
+  if (instanceName.isNotEmpty) {
+    instanceName = '.$instanceName';
+  }
+  final EventChannel _viewportUserInteractionEventsChannel = EventChannel(
+    'dev.flutter.pigeon.mapbox_maps_flutter.MapEventChannel._viewportUserInteractionEvents$instanceName',
+    pigeonMethodCodec,
+  );
+  return _viewportUserInteractionEventsChannel.receiveBroadcastStream().map((
+    dynamic event,
+  ) {
+    return event as bool;
+  });
+}

@@ -1,5 +1,22 @@
 ### main
 
+* Add `MapWidget.onViewportStatusChanged` and `ViewportController.status` to get each change of the viewport status, for example when a drag stops `FollowPuckViewportState`. Each change has the old status, the new status, and a `ViewportStatusChangeReason`.
+  ```dart
+  MapWidget(
+    viewportController: controller,
+    onViewportStatusChanged: (from, to, reason) {
+      if (reason == ViewportStatusChangeReason.userInteraction) {
+        // The user moved the map. Show a button to follow the puck again.
+      }
+    },
+  );
+  ```
+* Add `MapWidget.viewportOptions`. Set `ViewportOptions(transitionsToIdleUponUserInteraction: false)` to keep the viewport state active during gestures.
+* [Web] `FollowPuckViewportState` moves the camera to the last known location at once. Before, it waited for the next location update, which can take many seconds when the device does not move.
+* Each `ViewportController.moveTo` call now moves the camera. Before, a call with a state equal to the previous one did nothing, for example after a drag stopped follow mode.
+* [Web] A gesture that stops a viewport transition now completes it with `false`. Before, the transition completed with `true`.
+* [iOS] Fix a `MapWidget.viewport` state that the SDK cannot create, which did not call `viewportTransitionCompletion`. It now gets `false`.
+
 ### 3.37.0
 
 ### 3.37.0-rc.2
