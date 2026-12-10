@@ -1,15 +1,6 @@
 ### main
 
-* Add the experimental `SupportedOn` annotation and the `MapboxPlatform` enum. Each public API that only some platforms support now carries `@SupportedOn`, and its doc ends with a "Supported platforms" line, so you can see where an API works.
-* [Web] APIs that web does not support now throw `UnsupportedError` instead of `UnimplementedError`. `setSnapshotLegacyMode` has no effect on web.
-* Add a get and a set method for each gesture setting on the `pan`, `zoom`, `rotate`, `pitch` and `keyboard` gesture objects of `GesturesSettingsManager`. A method throws `UnsupportedError` when the platform does not have the setting.
-  ```dart
-  await mapboxMap.gestures.pan.setEnabled(false);
-  await mapboxMap.gestures.pan.setMode(PanMode.HORIZONTAL);
-  final scrollZoom = await mapboxMap.gestures.zoom.getScrollZoomEnabled(); // Web only.
-  ```
-* Deprecate `GesturesSettings`, `GesturesSettingsManager.getSettings` and `GesturesSettingsManager.updateSettings`. Use the get and set methods on the gesture objects instead.
-* Rename `ScrollMode` to `PanMode`. `ScrollMode` is a deprecated alias.
+### 3.37.0
 
 ### 3.37.0-rc.2
 
