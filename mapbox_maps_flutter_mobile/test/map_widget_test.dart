@@ -199,4 +199,91 @@ void main() {
       expect(sent, [false]);
     });
   });
+
+  group('MapWidget channel suffix reuse', () {
+    // Regression test: a disposed map used to clear the method call handler
+    // of its channel only after `platform#releaseMethodChannels` replied. A
+    // map built in the meantime takes the released suffix, so that late
+    // clear removed the new map's handler and its `onMapCreated` never fired.
+    testWidgets('a map that takes the suffix of a map still releasing its '
+        'channels gets onMapCreated', (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final codec = const StandardMessageCodec();
+      final suffixes = <int>[];
+      messenger.setMockMethodCallHandler(SystemChannels.platform_views, (
+        call,
+      ) async {
+        if (call.method == 'create') {
+          final args = call.arguments as Map<Object?, Object?>;
+          final params = args['params'] as Uint8List;
+          final creation =
+              codec.decodeMessage(ByteData.sublistView(params))
+                  as Map<Object?, Object?>;
+          suffixes.add(creation['channelSuffix'] as int);
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(
+          SystemChannels.platform_views,
+          null,
+        ),
+      );
+
+      Widget app(Widget child) => WidgetsApp(
+        color: const Color(0xFF000000),
+        builder: (context, _) => child,
+      );
+      Future<void> sendMapCreated(int suffix) =>
+          messenger.handlePlatformMessage(
+            'plugins.flutter.io.$suffix',
+            const StandardMethodCodec().encodeMethodCall(
+              const MethodCall('mapView#onMapCreated'),
+            ),
+            (_) {},
+          );
+
+      // The first map is created, so it releases its channels on dispose.
+      await tester.pumpWidget(
+        app(
+          const MapWidget(
+            androidHostingMode: AndroidPlatformViewHostingMode.HC,
+          ),
+        ),
+      );
+      final suffix = suffixes.single;
+      await sendMapCreated(suffix);
+
+      final release = Completer<void>();
+      final channel = MethodChannel('plugins.flutter.io.$suffix');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'platform#releaseMethodChannels') {
+          await release.future;
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      // Dispose the first map and hold its release reply.
+      await tester.pumpWidget(app(const SizedBox()));
+
+      MapboxMap? created;
+      await tester.pumpWidget(
+        app(
+          MapWidget(
+            androidHostingMode: AndroidPlatformViewHostingMode.HC,
+            onMapCreated: (map) => created = map,
+          ),
+        ),
+      );
+      expect(suffixes.last, suffix);
+
+      release.complete();
+      await tester.pump();
+
+      await sendMapCreated(suffix);
+      expect(created, isNotNull);
+    });
+  });
 }
