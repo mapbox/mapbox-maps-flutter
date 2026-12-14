@@ -187,7 +187,11 @@ class MapWidget extends StatefulWidget {
 
 class _MapWidgetState extends State<MapWidget> {
   late final _MapboxMapsPlatform _mapboxMapsPlatform =
-      _MapboxMapsPlatform.instance(_suffix);
+      _MapboxMapsPlatform.instance(
+        _suffix,
+        // Only now can another map take this suffix and its channels.
+        onReleased: () => _suffixesRegistry.releaseSuffix(_suffix),
+      );
   final int _suffix = _suffixesRegistry.getSuffix();
   late final _MapEvents _events;
   bool _needsStateUpdate = false;
