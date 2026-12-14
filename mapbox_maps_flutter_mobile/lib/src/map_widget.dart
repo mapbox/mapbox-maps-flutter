@@ -229,7 +229,8 @@ class _MapWidgetState extends State<MapWidget> {
     _viewportUserInteractionSubscription?.cancel();
     _viewportUserInteractionSubscription = null;
     mapboxMap?.dispose();
-    _suffixesRegistry.releaseSuffix(_suffix);
+    // Gives the suffix back once the native map is released.
+    _mapboxMapsPlatform.dispose();
     _events.dispose();
     _needsStateUpdate = false;
 

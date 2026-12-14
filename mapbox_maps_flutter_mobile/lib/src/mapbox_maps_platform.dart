@@ -19,6 +19,9 @@ class _MapboxMapsPlatform {
   /// and all Pigeon channels are registered.
   void Function()? onNativeMapCreated;
 
+  bool _nativeMapCreated = false;
+  bool _disposed = false;
+
   _MapboxMapsPlatform({
     required this.binaryMessenger,
     required this.channelSuffix,
@@ -35,7 +38,13 @@ class _MapboxMapsPlatform {
   Future<dynamic> _handleMethodCall(MethodCall call) async {
     switch (call.method) {
       case 'mapView#onMapCreated':
-        onNativeMapCreated?.call();
+        _nativeMapCreated = true;
+        if (_disposed) {
+          // Disposed before the native map was created: release it now.
+          _release();
+        } else {
+          onNativeMapCreated?.call();
+        }
         return null;
       default:
         debugPrint(
@@ -145,16 +154,30 @@ class _MapboxMapsPlatform {
     );
   }
 
-  void dispose() async {
+  /// Releases the native map, then gives the channel suffix back.
+  ///
+  /// If the native map is not created yet, this happens when it is.
+  void dispose() {
+    if (_disposed) {
+      return;
+    }
+    _disposed = true;
     onNativeMapCreated = null;
-    // Clear the handler before waiting for the release: a map built in the
-    // meantime can take this channel suffix and set its own handler.
-    _channel.setMethodCallHandler(null);
+    if (_nativeMapCreated) {
+      _release();
+    }
+  }
+
+  void _release() async {
     try {
       await _channel.invokeMethod('platform#releaseMethodChannels');
     } catch (e) {
       debugPrint("Error releasing method channels: $e");
     }
+
+    _channel.setMethodCallHandler(null);
+    // Only now can another map take this suffix and its channels.
+    _suffixesRegistry.releaseSuffix(channelSuffix);
   }
 
   Future<dynamic> createAnnotationManager(

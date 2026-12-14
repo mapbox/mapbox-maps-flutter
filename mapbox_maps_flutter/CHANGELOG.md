@@ -16,7 +16,7 @@
 * Each `ViewportController.moveTo` call now moves the camera. Before, a call with a state equal to the previous one did nothing, for example after a drag stopped follow mode.
 * [Web] A gesture that stops a viewport transition now completes it with `false`. Before, the transition completed with `true`.
 * [iOS] Fix a `MapWidget.viewport` state that the SDK cannot create, which did not call `viewportTransitionCompletion`. It now gets `false`.
-* Fix `MapWidget.onMapCreated` not being called for a map built shortly after another map was disposed, for example when switching between two screens that each show a map.
+* Fix `MapWidget.onMapCreated` not being called, or being called before the native map existed, for a map built shortly after another map was disposed, for example when switching between two screens that each show a map. A map disposed before it was created now also releases its native map.
 
 ### 3.37.0
 
