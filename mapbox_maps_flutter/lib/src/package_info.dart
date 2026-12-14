@@ -1,4 +1,4 @@
 // This file is generated
 
 /// Version of the `mapbox_maps_flutter` plugin.
-const String mapboxPluginVersion = '3.39.0';
+const String mapboxPluginVersion = '3.39.0-SNAPSHOT-12-14--11-20.git-ad7788f';
