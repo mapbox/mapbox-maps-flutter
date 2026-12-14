@@ -1,5 +1,7 @@
 ### main
 
+### 3.38.0-rc.1
+
 * Add `MapWidget.onViewportStatusChanged` and `ViewportController.status` to get each change of the viewport status, for example when a drag stops `FollowPuckViewportState`. Each change has the old status, the new status, and a `ViewportStatusChangeReason`.
   ```dart
   MapWidget(
