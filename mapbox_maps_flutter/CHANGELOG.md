@@ -21,6 +21,8 @@
 * [Web] A gesture that stops a viewport transition now completes it with `false`. Before, the transition completed with `true`.
 * [iOS] Fix a `MapWidget.viewport` state that the SDK cannot create, which did not call `viewportTransitionCompletion`. It now gets `false`.
 
+### 3.37.1
+
 ### 3.37.0
 
 ### 3.37.0-rc.2
