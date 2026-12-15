@@ -5,6 +5,23 @@
 An analyzer plugin for the Mapbox Maps SDK for Flutter.
 The plugin gives a warning when your app uses an API that one of its target platforms does not support.
 
+## Install
+
+The plugin needs Dart 3.12 or later.
+
+Add the plugin to the `analysis_options.yaml` file of your app:
+
+```yaml
+plugins:
+  mapbox_maps_flutter_lints: ^3.39.0
+```
+
+Use the same version as your `mapbox_maps_flutter` dependency.
+Restart the analysis server of your IDE after you change this file.
+
+To see the warnings on the command line, run `dart analyze`.
+`flutter analyze` does not show plugin diagnostics on Flutter 3.49 and earlier.
+
 ## Rules
 
 | Rule | Reports |

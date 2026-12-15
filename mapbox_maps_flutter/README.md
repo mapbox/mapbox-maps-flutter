@@ -85,6 +85,10 @@ class MapScreen extends StatelessWidget {
 
 For the full API surface — camera, gestures, styles, sources and layers, annotations, viewport, location component — see the platform package READMEs linked above.
 
+## Find unsupported APIs with the analyzer plugin
+
+Some APIs are not available on all platforms. If your app has more than one target platform, add the experimental [mapbox_maps_flutter_lints](https://pub.dev/packages/mapbox_maps_flutter_lints) analyzer plugin. The plugin gives a warning in your IDE and in `dart analyze` when your code uses an API that one of the platforms does not support.
+
 ## Migrating from v2
 
 If you are upgrading from mapbox_maps_flutter v2.x, see the [v3 migration guide](./MIGRATION.md).
