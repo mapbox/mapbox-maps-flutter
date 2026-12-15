@@ -1,5 +1,7 @@
 ### main
 
+* [Web] `coordinateBoundsForCamera`, `coordinateBoundsForCameraUnwrapped`, `coordinateBoundsZoomForCamera` and `coordinateBoundsZoomForCameraUnwrapped` now give the same results as on Android and iOS. The bounds cover the full map view, including the area under the camera padding, and terrain has no effect.
+
 ### 3.38.0-rc.1
 
 * Add `MapWidget.onViewportStatusChanged` and `ViewportController.status` to get each change of the viewport status, for example when a drag stops `FollowPuckViewportState`. Each change has the old status, the new status, and a `ViewportStatusChangeReason`.

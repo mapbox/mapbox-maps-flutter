@@ -1,4 +1,6 @@
 // ignore_for_file: experimental_member_use, invalid_use_of_visible_for_testing_member
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
@@ -280,7 +282,7 @@ void main() {
     $,
   ) async {
     final tester = $.tester;
-    // A style without terrain, because on web terrain changes the bounds.
+    // A style without terrain, because terrain moves the projected corners.
     // A fixed map size, because MapboxMap.getSize() is not supported on iOS.
     final size = Size(width: 300, height: 400);
     final mapboxMap = await app.pumpMap(
@@ -365,6 +367,140 @@ void main() {
         );
       }
     }
+  });
+
+  patrolTest('coordinateBoundsZoomForCamera covers the full map view', (
+    $,
+  ) async {
+    final mapboxMap = await app.pumpMap(
+      tester: $.tester,
+      styleJson: _flatStyle,
+      width: 300,
+      height: 400,
+    );
+    await $.tester.pumpAndSettle();
+
+    // The padding moves the center of the camera, but the bounds cover the
+    // full 300x400 map view. Expected values come from Web Mercator.
+    final result = await mapboxMap.coordinateBoundsZoomForCamera(
+      CameraOptions(
+        center: Point(coordinates: Position(8, 46.5)),
+        zoom: 12,
+        bearing: 0,
+        pitch: 0,
+        padding: MbxEdgeInsets(top: 100, left: 50, bottom: 0, right: 0),
+      ),
+    );
+    expect(result.zoom, closeTo(12, 1e-4));
+    _expectBoundsCloseTo(
+      result.bounds,
+      west: 7.969959,
+      south: 46.482273,
+      east: 8.021458,
+      north: 46.529533,
+      tolerance: 1e-4,
+    );
+  });
+
+  patrolTest('coordinateBoundsZoomForCamera with pitch, bearing and padding', (
+    $,
+  ) async {
+    final mapboxMap = await app.pumpMap(
+      tester: $.tester,
+      styleJson: _flatStyle,
+      width: 300,
+      height: 400,
+    );
+    await $.tester.pumpAndSettle();
+
+    final result = await mapboxMap.coordinateBoundsZoomForCamera(_tiltedCamera);
+    // Expected values come from Android and iOS.
+    expect(result.zoom, closeTo(12, 1e-4));
+    _expectBoundsCloseTo(
+      result.bounds,
+      west: 7.966677,
+      south: 46.471929,
+      east: 8.075810,
+      north: 46.559449,
+      tolerance: 1e-4,
+    );
+  });
+
+  patrolTest('coordinateBoundsZoomForCamera ignores terrain', ($) async {
+    final mapboxMap = await app.pumpMap(
+      tester: $.tester,
+      styleJson: _flatStyle,
+      width: 300,
+      height: 400,
+    );
+    await $.tester.pumpAndSettle();
+    await mapboxMap.setCamera(_tiltedCamera);
+    await $.tester.pumpAndSettle();
+    final flat = await mapboxMap.coordinateBoundsZoomForCamera(_tiltedCamera);
+
+    await mapboxMap.addSource(
+      RasterDemSource(
+        id: 'terrain-dem',
+        url: 'mapbox://mapbox.mapbox-terrain-dem-v1',
+      ),
+    );
+    await mapboxMap.setStyleTerrain(
+      json.encode({'source': 'terrain-dem', 'exaggeration': 3}),
+    );
+    // Wait until terrain is active at the center, so that it can change the
+    // camera. The Alps are well above sea level.
+    final center = _tiltedCamera.center!;
+    double? elevation;
+    for (var i = 0; i < 100 && (elevation ?? 0) <= 0; i++) {
+      await $.tester.pump(const Duration(milliseconds: 100));
+      elevation = await mapboxMap.getElevation(center);
+    }
+    expect(elevation, greaterThan(0));
+
+    final withTerrain = await mapboxMap.coordinateBoundsZoomForCamera(
+      _tiltedCamera,
+    );
+    expect(withTerrain.zoom, closeTo(flat.zoom, 1e-6));
+    _expectBoundsEqual(withTerrain.bounds, flat.bounds, tolerance: 1e-6);
+  });
+
+  patrolTest('coordinateBoundsZoomForCamera keeps unset camera fields', (
+    $,
+  ) async {
+    final mapboxMap = await app.pumpMap(
+      tester: $.tester,
+      styleJson: _flatStyle,
+      width: 300,
+      height: 400,
+    );
+    await $.tester.pumpAndSettle();
+    await mapboxMap.setCamera(_tiltedCamera);
+    await $.tester.pumpAndSettle();
+
+    final expected = await mapboxMap.coordinateBoundsZoomForCamera(
+      _tiltedCamera,
+    );
+    final actual = await mapboxMap.coordinateBoundsZoomForCamera(
+      CameraOptions(zoom: _tiltedCamera.zoom),
+    );
+    expect(actual.zoom, closeTo(expected.zoom, 1e-6));
+    _expectBoundsEqual(actual.bounds, expected.bounds, tolerance: 1e-6);
+  });
+
+  patrolTest('coordinateBoundsZoomForCamera returns the constrained zoom', (
+    $,
+  ) async {
+    final mapboxMap = await app.pumpMap(
+      tester: $.tester,
+      styleJson: _flatStyle,
+    );
+    await $.tester.pumpAndSettle();
+    await mapboxMap.setBounds(CameraBoundsOptions(maxZoom: 10));
+
+    final result = await mapboxMap.coordinateBoundsZoomForCamera(
+      CameraOptions(center: Point(coordinates: Position(8, 46.5)), zoom: 14),
+    );
+    expect(result.zoom, closeTo(10, 1e-6));
   });
 
   patrolTest('pixelForCoordinate', ($) async {
@@ -550,6 +686,42 @@ const _flatStyle =
     '{"version":8,"projection":{"name":"mercator"},"sources":{},"layers":[]}';
 const _globeStyle =
     '{"version":8,"projection":{"name":"globe"},"sources":{},"layers":[]}';
+
+/// A camera with every field set and a different padding on each side.
+final _tiltedCamera = CameraOptions(
+  center: Point(coordinates: Position(8, 46.5)),
+  zoom: 12,
+  bearing: 30,
+  pitch: 45,
+  padding: MbxEdgeInsets(top: 40, left: 10, bottom: 20, right: 30),
+);
+
+void _expectBoundsCloseTo(
+  CoordinateBounds bounds, {
+  required double west,
+  required double south,
+  required double east,
+  required double north,
+  required double tolerance,
+}) {
+  expect(bounds.southwest.coordinates.lng, closeTo(west, tolerance));
+  expect(bounds.southwest.coordinates.lat, closeTo(south, tolerance));
+  expect(bounds.northeast.coordinates.lng, closeTo(east, tolerance));
+  expect(bounds.northeast.coordinates.lat, closeTo(north, tolerance));
+}
+
+void _expectBoundsEqual(
+  CoordinateBounds actual,
+  CoordinateBounds expected, {
+  required double tolerance,
+}) => _expectBoundsCloseTo(
+  actual,
+  west: expected.southwest.coordinates.lng.toDouble(),
+  south: expected.southwest.coordinates.lat.toDouble(),
+  east: expected.northeast.coordinates.lng.toDouble(),
+  north: expected.northeast.coordinates.lat.toDouble(),
+  tolerance: tolerance,
+);
 
 void _expectBoundsAroundCenter(CoordinateBounds bounds) {
   final southwest = bounds.southwest.coordinates;

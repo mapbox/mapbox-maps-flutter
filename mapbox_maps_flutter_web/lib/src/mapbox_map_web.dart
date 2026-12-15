@@ -171,14 +171,17 @@ base class MapboxMapWeb implements MapboxMapPlatformInterface {
   @override
   Future<CameraState> getCameraState() async => _map.getCameraState();
 
+  static JSCameraOptions _toJSCameraOptions(CameraOptions cameraOptions) =>
+      JSCameraOptions()
+        ..withCenter(cameraOptions.center?.toJSLngLat())
+        ..withZoom(cameraOptions.zoom)
+        ..withBearing(cameraOptions.bearing)
+        ..withPitch(cameraOptions.pitch)
+        ..withPadding(cameraOptions.padding?.toJSPadding());
+
   @override
   Future<void> setCamera(CameraOptions cameraOptions) async {
-    final options = JSCameraOptions()
-      ..withCenter(cameraOptions.center?.toJSLngLat())
-      ..withZoom(cameraOptions.zoom)
-      ..withBearing(cameraOptions.bearing)
-      ..withPitch(cameraOptions.pitch)
-      ..withPadding(cameraOptions.padding?.toJSPadding());
+    final options = _toJSCameraOptions(cameraOptions);
     // As on mobile, a center takes precedence over the anchor.
     final anchor = cameraOptions.center == null ? cameraOptions.anchor : null;
     if (anchor == null) {
@@ -353,22 +356,15 @@ base class MapboxMapWeb implements MapboxMapPlatformInterface {
     CameraOptions camera,
   ) async => _coordinateBoundsZoomForCamera(camera, wrapped: false);
 
-  /// GL JS can only report the bounds of the current camera, so [camera] is
-  /// applied to a copy of the map transform. Fields that [camera] leaves out
-  /// come from the current camera. The copy constrains the camera the same
-  /// as `jumpTo` does, and its zoom is the returned zoom.
+  /// Fields that [camera] leaves out come from the current camera. The camera
+  /// is constrained the same as `jumpTo` does, and the returned zoom is the
+  /// constrained zoom.
   CoordinateBoundsZoom _coordinateBoundsZoomForCamera(
     CameraOptions camera, {
     required bool wrapped,
   }) {
-    final transform = _map.transform.clone();
-    if (camera.padding case final p?) transform.padding = p.toJSPadding();
-    if (camera.zoom case final z?) transform.zoom = z;
-    if (camera.center case final c?) transform.center = c.toJSLngLat();
-    if (camera.bearing case final b?) transform.bearing = b;
-    if (camera.pitch case final p?) transform.pitch = p;
-
-    final bounds = transform.getBounds();
+    final result = _map.getBoundsForCamera(_toJSCameraOptions(camera));
+    final bounds = result.bounds;
     var west = bounds.getSouthWest().lng;
     var east = bounds.getNorthEast().lng;
     if (wrapped) {
@@ -384,7 +380,7 @@ base class MapboxMapWeb implements MapboxMapPlatformInterface {
         ),
         infiniteBounds: false,
       ),
-      zoom: transform.zoom,
+      zoom: result.zoom,
     );
   }
 

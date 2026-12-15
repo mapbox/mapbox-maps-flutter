@@ -88,8 +88,19 @@ extension MapCamera on JSMap {
   /// Sets the position and orientation of the camera without animation.
   external void setFreeCameraOptions(JSFreeCameraOptions options);
 
-  /// The camera state of the map.
-  external JSTransform get transform;
+  /// Returns the bounds and the zoom that the map shows for [camera], without
+  /// a camera change. The bounds cover the full map canvas and ignore terrain.
+  ///
+  /// This is not part of the documented GL JS API.
+  external JSBoundsForCamera getBoundsForCamera(JSCameraOptions camera);
+}
+
+/// The result of `JSMap.getBoundsForCamera`.
+extension type JSBoundsForCamera._(JSObject _) implements JSObject {
+  external JSLngLatBounds get bounds;
+
+  /// The zoom after the camera constraints are applied.
+  external double get zoom;
 }
 
 /// The position and orientation of the camera, as `mapboxgl.FreeCameraOptions`
@@ -124,23 +135,4 @@ extension type JSMercatorPosition._(JSObject _) implements JSObject {
   external double get x;
   external double get y;
   external double get z;
-}
-
-/// The GL JS `Transform`, which holds the camera state and geometry of a map.
-///
-/// This is not part of the documented GL JS API. The setters constrain the
-/// camera the same as `jumpTo` does.
-extension type JSTransform._(JSObject _) implements JSObject {
-  /// Returns a copy that changes without an effect on the map.
-  external JSTransform clone();
-
-  external double get zoom;
-  external set zoom(double value);
-  external set center(JSLngLat value);
-  external set bearing(double value);
-  external set pitch(double value);
-  external set padding(JSPadding value);
-
-  /// Returns the smallest bounds that contain the area inside the padding.
-  external JSLngLatBounds getBounds();
 }
