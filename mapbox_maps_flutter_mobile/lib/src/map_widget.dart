@@ -186,9 +186,16 @@ class MapWidget extends StatefulWidget {
 }
 
 class _MapWidgetState extends State<MapWidget> {
-  late final _MapboxMapsPlatform _mapboxMapsPlatform =
-      _MapboxMapsPlatform.instance(_suffix);
+  late final _MapboxMapsPlatform _mapboxMapsPlatform = _createPlatform(_suffix);
   final int _suffix = _suffixesRegistry.getSuffix();
+
+  /// Static, so that `onReleased` holds only [suffix] and not this state.
+  static _MapboxMapsPlatform _createPlatform(int suffix) =>
+      _MapboxMapsPlatform.instance(
+        suffix,
+        // Only now can another map take this suffix and its channels.
+        onReleased: () => _suffixesRegistry.releaseSuffix(suffix),
+      );
   late final _MapEvents _events;
   bool _needsStateUpdate = false;
   int _viewportGeneration = 0;
@@ -229,7 +236,8 @@ class _MapWidgetState extends State<MapWidget> {
     _viewportUserInteractionSubscription?.cancel();
     _viewportUserInteractionSubscription = null;
     mapboxMap?.dispose();
-    _suffixesRegistry.releaseSuffix(_suffix);
+    // Gives the suffix back once the native map is released.
+    _mapboxMapsPlatform.dispose();
     _events.dispose();
     _needsStateUpdate = false;
 

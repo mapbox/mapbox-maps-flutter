@@ -14,7 +14,11 @@ class MapboxMap extends ChangeNotifier implements MapboxMapPlatformInterface {
   /// and need to expose the standard [MapboxMap] API to Dart.
   static MapboxMap fromNativeController(int channelSuffix) {
     return MapboxMap._(
-      mapboxMapsPlatform: _MapboxMapsPlatform.instance(channelSuffix),
+      // The native map already exists, and the suffix stays the caller's.
+      mapboxMapsPlatform: _MapboxMapsPlatform.instance(
+        channelSuffix,
+        nativeMapCreated: true,
+      ),
     );
   }
 

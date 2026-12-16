@@ -1,5 +1,6 @@
 ### main
 
+* Fix `MapWidget.onMapCreated` not being called, or being called before the native map existed, for a map built shortly after another map was disposed, for example when switching between two screens that each show a map. A map disposed before it was created now also releases its native map.
 * [Web] `coordinateBoundsForCamera`, `coordinateBoundsForCameraUnwrapped`, `coordinateBoundsZoomForCamera` and `coordinateBoundsZoomForCameraUnwrapped` now give the same results as on Android and iOS. The bounds cover the full map view, including the area under the camera padding, and terrain has no effect.
 
 ### 3.38.0-rc.1

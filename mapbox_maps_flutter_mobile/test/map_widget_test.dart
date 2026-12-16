@@ -199,4 +199,124 @@ void main() {
       expect(sent, [false]);
     });
   });
+
+  group('MapWidget channel suffix reuse', () {
+    // Regression test: a disposed map gave its channel suffix back before
+    // `platform#releaseMethodChannels` replied, and cleared the method call
+    // handler only after the reply. A map built in the meantime took the
+    // suffix and lost its handler, so its `onMapCreated` never fired.
+    testWidgets('a map built while another map releases its channels gets '
+        'its own suffix and onMapCreated', (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final suffixes = _recordMapSuffixes(messenger);
+
+      // The first map is created, so it releases its channels on dispose.
+      await tester.pumpWidget(_app(_map()));
+      final suffix = suffixes.single;
+      await _sendMapCreated(messenger, suffix);
+
+      final release = Completer<void>();
+      final channel = MethodChannel('plugins.flutter.io.$suffix');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        if (call.method == 'platform#releaseMethodChannels') {
+          await release.future;
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      // Dispose the first map and hold its release reply.
+      await tester.pumpWidget(_app(const SizedBox()));
+
+      MapboxMap? created;
+      await tester.pumpWidget(_app(_map(onMapCreated: (map) => created = map)));
+      expect(suffixes.last, isNot(suffix));
+
+      release.complete();
+      await tester.pump();
+
+      await _sendMapCreated(messenger, suffixes.last);
+      expect(created, isNotNull);
+    });
+
+    // Regression test: a map disposed before its native map was created never
+    // released it, and its late `mapView#onMapCreated` reached the next map
+    // that took the suffix.
+    testWidgets('a map disposed before it is created is released when its '
+        'native map is created', (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      final suffixes = _recordMapSuffixes(messenger);
+
+      await tester.pumpWidget(_app(_map()));
+      final suffix = suffixes.single;
+
+      final calls = <String>[];
+      final channel = MethodChannel('plugins.flutter.io.$suffix');
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+      // Dispose the map before its native map is created.
+      await tester.pumpWidget(_app(const SizedBox()));
+
+      MapboxMap? created;
+      await tester.pumpWidget(_app(_map(onMapCreated: (map) => created = map)));
+      expect(suffixes.last, isNot(suffix));
+
+      // The native map of the disposed map is created late.
+      await _sendMapCreated(messenger, suffix);
+      await tester.pump();
+
+      expect(calls, ['platform#releaseMethodChannels']);
+      expect(created, isNull);
+    });
+  });
 }
+
+Widget _app(Widget child) =>
+    WidgetsApp(color: const Color(0xFF000000), builder: (context, _) => child);
+
+MapWidget _map({void Function(MapboxMap)? onMapCreated}) => MapWidget(
+  androidHostingMode: AndroidPlatformViewHostingMode.HC,
+  onMapCreated: onMapCreated,
+);
+
+/// Records the channel suffix of each native map view that is created.
+List<int> _recordMapSuffixes(TestDefaultBinaryMessenger messenger) {
+  const codec = StandardMessageCodec();
+  final suffixes = <int>[];
+  messenger.setMockMethodCallHandler(SystemChannels.platform_views, (
+    call,
+  ) async {
+    if (call.method == 'create') {
+      final args = call.arguments as Map<Object?, Object?>;
+      final params = args['params'] as Uint8List;
+      final creation =
+          codec.decodeMessage(ByteData.sublistView(params))
+              as Map<Object?, Object?>;
+      suffixes.add(creation['channelSuffix'] as int);
+    }
+    return null;
+  });
+  addTearDown(
+    () =>
+        messenger.setMockMethodCallHandler(SystemChannels.platform_views, null),
+  );
+  return suffixes;
+}
+
+/// Sends `mapView#onMapCreated` from the native map on [suffix].
+Future<void> _sendMapCreated(
+  TestDefaultBinaryMessenger messenger,
+  int suffix,
+) => messenger.handlePlatformMessage(
+  'plugins.flutter.io.$suffix',
+  const StandardMethodCodec().encodeMethodCall(
+    const MethodCall('mapView#onMapCreated'),
+  ),
+  (_) {},
+);

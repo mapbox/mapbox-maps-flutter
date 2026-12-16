@@ -19,23 +19,43 @@ class _MapboxMapsPlatform {
   /// and all Pigeon channels are registered.
   void Function()? onNativeMapCreated;
 
+  /// Called once the native map is released after [dispose].
+  final void Function()? onReleased;
+
+  bool _nativeMapCreated;
+  bool _disposed = false;
+
   _MapboxMapsPlatform({
     required this.binaryMessenger,
     required this.channelSuffix,
+    this._nativeMapCreated = false,
+    this.onReleased,
   }) {
     _channel.setMethodCallHandler(_handleMethodCall);
   }
 
-  _MapboxMapsPlatform.instance(int channelSuffix)
-    : this(
-        binaryMessenger: ServicesBinding.instance.defaultBinaryMessenger,
-        channelSuffix: channelSuffix,
-      );
+  _MapboxMapsPlatform.instance(
+    int channelSuffix, {
+    bool nativeMapCreated = false,
+    void Function()? onReleased,
+  }) : this(
+         binaryMessenger: ServicesBinding.instance.defaultBinaryMessenger,
+         channelSuffix: channelSuffix,
+         nativeMapCreated: nativeMapCreated,
+         onReleased: onReleased,
+       );
 
   Future<dynamic> _handleMethodCall(MethodCall call) async {
     switch (call.method) {
       case 'mapView#onMapCreated':
-        onNativeMapCreated?.call();
+        if (!_disposed) {
+          _nativeMapCreated = true;
+          onNativeMapCreated?.call();
+        } else if (!_nativeMapCreated) {
+          // Disposed before the native map was created: release it now.
+          _nativeMapCreated = true;
+          _release();
+        }
         return null;
       default:
         debugPrint(
@@ -145,8 +165,21 @@ class _MapboxMapsPlatform {
     );
   }
 
-  void dispose() async {
+  /// Releases the native map, then calls [onReleased].
+  ///
+  /// If the native map is not created yet, this happens when it is.
+  void dispose() {
+    if (_disposed) {
+      return;
+    }
+    _disposed = true;
     onNativeMapCreated = null;
+    if (_nativeMapCreated) {
+      _release();
+    }
+  }
+
+  void _release() async {
     try {
       await _channel.invokeMethod('platform#releaseMethodChannels');
     } catch (e) {
@@ -154,6 +187,7 @@ class _MapboxMapsPlatform {
     }
 
     _channel.setMethodCallHandler(null);
+    onReleased?.call();
   }
 
   Future<dynamic> createAnnotationManager(
