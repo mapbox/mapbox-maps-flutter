@@ -13,7 +13,7 @@ Add the plugin to the `analysis_options.yaml` file of your app:
 
 ```yaml
 plugins:
-  mapbox_maps_flutter_lints: ^3.39.0-SNAPSHOT-12-15--01-29.git-1716273
+  mapbox_maps_flutter_lints: ^3.39.0-SNAPSHOT-12-16--01-23.git-178159d
 ```
 
 Use the same version as your `mapbox_maps_flutter` dependency.

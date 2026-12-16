@@ -4,6 +4,6 @@ The web platform implementation of the `mapbox_maps_flutter` plugin, powered by 
 
 ## Mapbox GL JS version
 
-This package loads **Mapbox GL JS v3.39.0-SNAPSHOT-12-15--01-29.git-1716273** from the Mapbox CDN at runtime, injecting the `<script>`/`<link>` tags into the page automatically on first use.
+This package loads **Mapbox GL JS v3.39.0-SNAPSHOT-12-16--01-23.git-178159d** from the Mapbox CDN at runtime, injecting the `<script>`/`<link>` tags into the page automatically on first use.
 
 If your app has a strict Content-Security-Policy, allow script/style sources from `api.mapbox.com`.
