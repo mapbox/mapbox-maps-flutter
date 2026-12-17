@@ -36,6 +36,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Patrol stores Dart coverage in the JaCoCo file of the test run, so collecting it
+            // needs JaCoCo. Set -PandroidTestCoverage=true (or ORG_GRADLE_PROJECT_androidTestCoverage)
+            // only for coverage runs, because instrumentation slows the app.
+            enableAndroidTestCoverage = providers.gradleProperty("androidTestCoverage").orNull == "true"
+        }
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
