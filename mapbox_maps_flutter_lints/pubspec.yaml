@@ -1,6 +1,6 @@
 name: mapbox_maps_flutter_lints
 description: "Experimental analyzer plugin for the Mapbox Maps SDK for Flutter. Reports uses of APIs that a target platform of the app does not support."
-version: 3.39.0-SNAPSHOT-12-18--01-24.git-f1c15dc
+version: 3.39.0-SNAPSHOT-12-18--09-02.git-7fa17fc
 homepage: https://www.mapbox.com/maps
 repository: https://github.com/mapbox/mapbox-maps-flutter
 issue_tracker: https://github.com/mapbox/mapbox-maps-flutter/issues
