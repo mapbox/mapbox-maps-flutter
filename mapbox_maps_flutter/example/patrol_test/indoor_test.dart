@@ -38,6 +38,13 @@ void main() {
     });
     addTearDown(subscription.cancel);
 
+    // Subscribe first: on web, the stream does not replay earlier updates.
+    // The showIndoor change reloads indoor data. Wait until all tiles load,
+    // so that the closest building does not change after a floor is picked.
+    app.events.resetOnMapIdle();
+    await mapboxMap.triggerRepaint();
+    await app.waitForEvent(tester, app.events.onMapIdle.future);
+
     Future<IndoorState> waitForState(
       bool Function(IndoorState) test,
       String description,
@@ -48,7 +55,7 @@ void main() {
       return app.waitForEvent(
         tester,
         waiter!.future,
-        description: () => description,
+        description: () => '$description. Last state: ${_describe(latest)}',
       );
     }
 
@@ -78,6 +85,11 @@ void main() {
     expect(afterClear.selectedFloorId, isNull);
   });
 }
+
+String _describe(IndoorState? state) => state == null
+    ? 'none'
+    : 'floors ${state.floors.map((f) => f.id).toList()}, '
+          'selected ${state.selectedFloorId}';
 
 // The Standard style's "basemap" import may still be loading when this
 // runs, so the very first write can silently not take (web) or throw
