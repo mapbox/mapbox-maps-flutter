@@ -1,34 +1,6 @@
-### 3.38.0-rc.1
+### 3.35.6
 
-* See the changelog for 3.38.0-rc.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.38.0-rc.1/changelog).
-
-### 3.37.1
-
-* See the changelog for 3.37.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.37.1/changelog).
-
-### 3.37.0
-
-* See the changelog for 3.37.0 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.37.0/changelog).
-
-### 3.37.0-rc.2
-
-* See the changelog for 3.37.0-rc.2 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.37.0-rc.2/changelog).
-
-### 3.37.0-rc.1
-
-* See the changelog for 3.37.0-rc.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.37.0-rc.1/changelog).
-
-### 3.36.1
-
-* See the changelog for 3.36.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.36.1/changelog).
-
-### 3.36.0
-
-* See the changelog for 3.36.0 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.36.0/changelog).
-
-### 3.36.0-rc.1
-
-* See the changelog for 3.36.0-rc.1 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.36.0-rc.1/changelog).
+* See the changelog for 3.35.6 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.35.6/changelog).
 
 ### 3.35.5
 
