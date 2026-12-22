@@ -1,3 +1,7 @@
+### 3.35.6
+
+* See the changelog for 3.35.6 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.35.6/changelog).
+
 ### 3.35.5
 
 * See the changelog for 3.35.5 in [mapbox_maps_flutter](https://pub.dev/packages/mapbox_maps_flutter/versions/3.35.5/changelog).
