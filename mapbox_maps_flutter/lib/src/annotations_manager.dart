@@ -9,6 +9,12 @@ import 'annotation/polygon_annotation_manager_facade.dart';
 import 'annotation/polyline_annotation_manager_facade.dart';
 
 /// Factory for creating typed annotation managers.
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Add layers and sources directly instead.')
 class AnnotationManager {
   final AnnotationManagerPlatformInterface _impl;
 
@@ -16,12 +22,6 @@ class AnnotationManager {
   AnnotationManager(this._impl);
 
   /// Creates a [PointAnnotationManager] for point annotations.
-  ///
-  /// Supported platforms: Android, iOS.
-  @SupportedOn({
-    MapboxPlatform.android,
-    MapboxPlatform.ios,
-  }, reason: 'Add layers and sources directly instead.')
   Future<PointAnnotationManager> createPointAnnotationManager({
     String? id,
     String? below,
@@ -31,12 +31,6 @@ class AnnotationManager {
   }
 
   /// Creates a [CircleAnnotationManager] for circle annotations.
-  ///
-  /// Supported platforms: Android, iOS.
-  @SupportedOn({
-    MapboxPlatform.android,
-    MapboxPlatform.ios,
-  }, reason: 'Add layers and sources directly instead.')
   Future<CircleAnnotationManager> createCircleAnnotationManager({
     String? id,
     String? below,
@@ -49,12 +43,6 @@ class AnnotationManager {
   }
 
   /// Creates a [PolylineAnnotationManager] for polyline annotations.
-  ///
-  /// Supported platforms: Android, iOS.
-  @SupportedOn({
-    MapboxPlatform.android,
-    MapboxPlatform.ios,
-  }, reason: 'Add layers and sources directly instead.')
   Future<PolylineAnnotationManager> createPolylineAnnotationManager({
     String? id,
     String? below,
@@ -67,12 +55,6 @@ class AnnotationManager {
   }
 
   /// Creates a [PolygonAnnotationManager] for polygon (fill) annotations.
-  ///
-  /// Supported platforms: Android, iOS.
-  @SupportedOn({
-    MapboxPlatform.android,
-    MapboxPlatform.ios,
-  }, reason: 'Add layers and sources directly instead.')
   Future<PolygonAnnotationManager> createPolygonAnnotationManager({
     String? id,
     String? below,
@@ -85,22 +67,10 @@ class AnnotationManager {
   }
 
   /// Removes an annotation manager and all annotations created by it.
-  ///
-  /// Supported platforms: Android, iOS.
-  @SupportedOn({
-    MapboxPlatform.android,
-    MapboxPlatform.ios,
-  }, reason: 'Add layers and sources directly instead.')
   Future<void> removeAnnotationManager(BaseAnnotationManager manager) =>
       _impl.removeAnnotationManager(manager._impl);
 
   /// Removes the annotation manager with the given [id].
-  ///
-  /// Supported platforms: Android, iOS.
-  @SupportedOn({
-    MapboxPlatform.android,
-    MapboxPlatform.ios,
-  }, reason: 'Add layers and sources directly instead.')
   Future<void> removeAnnotationManagerById(String id) =>
       _impl.removeAnnotationManagerById(id);
 }
@@ -110,6 +80,12 @@ class AnnotationManager {
 /// Parameterized on the platform-interface type so subclasses can read
 /// [impl] already typed as their concrete `XxxAnnotationManagerPlatformInterface`
 /// without holding a duplicate field.
+///
+/// Supported platforms: Android, iOS.
+@SupportedOn({
+  MapboxPlatform.android,
+  MapboxPlatform.ios,
+}, reason: 'Add layers and sources directly instead.')
 abstract base class BaseAnnotationManager<
   T extends BaseAnnotationManagerPlatformInterface
 > {

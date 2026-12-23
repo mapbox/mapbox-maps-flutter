@@ -13,7 +13,8 @@ typedef PlatformGap = ({
   String? reason,
 });
 
-typedef _Annotation = ({
+/// The content of a `@SupportedOn` annotation.
+typedef PlatformAnnotation = ({
   Set<SdkPlatform> supported,
   Set<SdkPlatform> planned,
   String? reason,
@@ -60,6 +61,34 @@ abstract final class SupportedOnReader {
     );
   }
 
+  /// Returns the annotation on [element] itself, or on the variable of an
+  /// accessor.
+  ///
+  /// An annotation on the enclosing type does not count. Returns `null` when
+  /// there is no annotation.
+  static PlatformAnnotation? ownAnnotationOf(Element element) {
+    PlatformAnnotation? result;
+    void collect(Element? annotated) {
+      if (annotated == null) return;
+      for (final annotation in annotated.metadata.annotations) {
+        final support = _read(annotation);
+        if (support == null) continue;
+        final current = result;
+        result = current == null
+            ? support
+            : (
+                supported: current.supported.intersection(support.supported),
+                planned: current.planned.union(support.planned),
+                reason: current.reason ?? support.reason,
+              );
+      }
+    }
+
+    collect(element);
+    if (element is PropertyAccessorElement) collect(element.variable);
+    return result;
+  }
+
   /// Returns the platforms that the annotations of [node] list as supported.
   ///
   /// Returns all platforms when [node] has no annotation.
@@ -73,7 +102,7 @@ abstract final class SupportedOnReader {
     return supported;
   }
 
-  static _Annotation? _read(ElementAnnotation annotation) {
+  static PlatformAnnotation? _read(ElementAnnotation annotation) {
     final constructor = annotation.element;
     if (constructor is! ConstructorElement) return null;
     if (constructor.enclosingElement.name != _annotationName) return null;
